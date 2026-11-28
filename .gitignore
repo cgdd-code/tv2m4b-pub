@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+vendor/
+/archiv/
+/arbeit/
+/logs/
+/tv2m4b.ini
+.pytest_cache/
+.DS_Store
+
+# Claude Code (lokale Einstellungen) – nie veröffentlichen
+.claude/

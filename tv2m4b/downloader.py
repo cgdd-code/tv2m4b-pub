@@ -1,0 +1,151 @@
+"""Download der Videodatei (kleinste Variante), der Untertitel und der Webseitenbilder.
+
+Auswahl der Videovariante:
+    MediathekViewWeb liefert bis zu drei URLs (``url_video_low``, ``url_video``,
+    ``url_video_hd``). Gesucht ist die **kleinste Datei**. Dazu fragen wir per
+    HEAD-Anfrage die Dateigröße jeder MP4-Variante ab und nehmen die kleinste.
+    Ist keine Größe ermittelbar, gilt die Reihenfolge low → normal → hd.
+    HLS-Streams (``.m3u8``) werden über ffmpeg geladen; bei einer
+    Master-Playlist wählen wir die Variante mit der geringsten Bandbreite.
+
+Fortsetzen:
+    Direkte MP4-Downloads werden in ``<name>.part`` geschrieben und bei einem
+    erneuten Versuch per HTTP-``Range`` fortgesetzt.
+"""
+
+from __future__ import annotations
+
+import logging
+import re
+import threading
+from pathlib import Path
+from typing import Callable
+from urllib.parse import urljoin
+
+import httpx
+
+from .ffmpeg_tools import Cancelled, download_hls
+from .models import Episode
+from .mvw_api import USER_AGENT
+
+log = logging.getLogger(__name__)
+
+CHUNK = 1024 * 256
+
+
+class DownloadError(Exception):
+    pass
+
+
+def _client(timeout: float = 30.0) -> httpx.Client:
+    return httpx.Client(timeout=httpx.Timeout(timeout, read=60.0), headers={"User-Agent": USER_AGENT},
+                        follow_redirects=True)
+
+
+def is_hls(url: str) -> bool:
+    return ".m3u8" in url.lower()
+
+
+def choose_video_url(ep: Episode) -> str:
+    """URL der kleinsten verfügbaren Videovariante bestimmen."""
+    urls = [u for u in (ep.url_video_low, ep.url_video, ep.url_video_hd) if u]
+    if not urls:
+        raise DownloadError("Keine Video-URL vorhanden")
+    mp4 = [u for u in urls if not is_hls(u)]
+    if not mp4:
+        return urls[0]
+    sizes: dict[str, int] = {}
+    with _client(15) as c:
+        for u in dict.fromkeys(mp4):  # Reihenfolge erhalten, Duplikate entfernen
+            try:
+                r = c.head(u)
+                if r.status_code < 400:
+                    sizes[u] = int(r.headers.get("content-length") or 0)
+            except (httpx.HTTPError, ValueError):
+                continue
+    known = {u: s for u, s in sizes.items() if s > 0}
+    if known:
+        return min(known, key=known.get)
+    reachable = [u for u in mp4 if u in sizes]
+    return (reachable or mp4)[0]
+
+
+def lowest_hls_variant(url: str) -> str:
+    """Bei einer HLS-Master-Playlist die Variante mit der geringsten Bandbreite wählen."""
+    try:
+        with _client(15) as c:
+            r = c.get(url)
+            r.raise_for_status()
+            text = r.text
+    except httpx.HTTPError:
+        return url
+    if "#EXT-X-STREAM-INF" not in text:
+        return url
+    best_bw, best_url = None, url
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        if ln.startswith("#EXT-X-STREAM-INF"):
+            m = re.search(r"BANDWIDTH=(\d+)", ln)
+            nxt = next((x for x in lines[i + 1 :] if x and not x.startswith("#")), None)
+            if m and nxt and (best_bw is None or int(m.group(1)) < best_bw):
+                best_bw, best_url = int(m.group(1)), urljoin(url, nxt.strip())
+    return best_url
+
+
+def download_video(
+    ep: Episode,
+    target: Path,
+    cancel: threading.Event,
+    progress: Callable[[float], None],
+    url: str | None = None,
+) -> str:
+    """Video herunterladen (mit Fortsetzen). Rückgabe: verwendete URL."""
+    url = url or choose_video_url(ep)
+    log.info("Lade %s → %s", url, target.name)
+    if is_hls(url):
+        tmp = target.with_suffix(".hls.mp4")
+        download_hls(lowest_hls_variant(url), tmp, cancel, progress, ep.duration)
+        tmp.replace(target)
+        return url
+
+    part = target.with_suffix(target.suffix + ".part")
+    done = part.stat().st_size if part.exists() else 0
+    headers = {"Range": f"bytes={done}-"} if done else {}
+    with _client() as c, c.stream("GET", url, headers=headers) as r:
+        if r.status_code == 416:  # schon vollständig
+            part.replace(target)
+            return url
+        if r.status_code not in (200, 206):
+            raise DownloadError(f"HTTP {r.status_code} beim Laden von {url}")
+        if r.status_code == 200 and done:
+            log.info("Server unterstützt kein Fortsetzen – starte neu")
+            done = 0
+        total = done + int(r.headers.get("content-length") or 0)
+        mode = "ab" if r.status_code == 206 else "wb"
+        with open(part, mode) as fh:
+            received = done
+            for chunk in r.iter_bytes(CHUNK):
+                if cancel.is_set():
+                    raise Cancelled()
+                fh.write(chunk)
+                received += len(chunk)
+                if total:
+                    progress(received / total)
+    if total and part.stat().st_size < total:
+        raise DownloadError("Download unvollständig – wird beim nächsten Versuch fortgesetzt")
+    part.replace(target)
+    return url
+
+
+def download_subtitle(url: str) -> bytes | None:
+    """Untertiteldatei laden (``None`` bei Fehler – Untertitel sind optional)."""
+    if not url:
+        return None
+    try:
+        with _client(20) as c:
+            r = c.get(url)
+            r.raise_for_status()
+            return r.content if r.content.strip() else None
+    except httpx.HTTPError as e:
+        log.warning("Untertitel nicht ladbar (%s): %s", url, e)
+        return None

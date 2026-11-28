@@ -1,0 +1,64 @@
+name: Fehlerbericht
+description: Etwas funktioniert nicht wie erwartet
+title: "[Fehler] "
+labels: ["Fehler"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für die Meldung! Am schnellsten geht es so: In tv2m4b **tv2m4b → Über tv2m4b** (oder
+        *Einstellungen → Über tv2m4b …*) öffnen, auf **Diagnose kopieren** klicken und den Text unten einfügen.
+        Die Diagnose enthält Versionen, Pfade und die letzten Protokollzeilen – bitte vor dem Absenden
+        auf persönliche Angaben durchsehen.
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du erwartet, und was ist stattdessen passiert?
+      placeholder: "Beim Klick auf „Abarbeitung starten“ bleibt die Warteliste bei „lädt“ stehen …"
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: So lässt sich der Fehler nachstellen
+      description: Schritt für Schritt – gern mit Suchbegriff bzw. Sendungstitel.
+      placeholder: |
+        1. Suche nach „…“
+        2. Erste Sendung anhaken, zur Warteliste hinzufügen
+        3. „Abarbeitung starten“
+    validations:
+      required: true
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      options:
+        - Suche
+        - Warteliste / Umwandlung
+        - Archiv / Metadaten
+        - Cover-Editor
+        - WebDAV
+        - Audiobookshelf
+        - Einstellungen / Erster Start
+        - Darstellung (Fenster, Farben, Bedienelemente)
+        - Sonstiges
+    validations:
+      required: true
+  - type: textarea
+    id: diagnose
+    attributes:
+      label: Diagnose (aus „Über tv2m4b → Diagnose kopieren“)
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: macos
+    attributes:
+      label: macOS-Version (falls keine Diagnose)
+      placeholder: "z. B. macOS 27.0"
+  - type: textarea
+    id: bilder
+    attributes:
+      label: Bildschirmfotos
+      description: Bei Darstellungsfehlern hilft ein Bildschirmfoto (⇧⌘4) sehr – einfach hierher ziehen.
