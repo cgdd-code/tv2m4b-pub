@@ -46,6 +46,7 @@ Die App enthält zusätzlich Bestandteile unter der GNU General Public License:
 Wer diese DMG weitergibt, gibt bitte diesen Ordner mit.
 Übersicht aller Bestandteile: Dokumentation/Technik, Abschnitt „Lizenzen der Komponenten“.
 TXT
-hdiutil create -volname "tv2m4b $VERSION" -srcfolder "$STAGE" -ov -format UDZO "dist/tv2m4b-$VERSION.dmg" >/dev/null
+# Fenster mit Pfeil „tv2m4b → Programme“ und Hinweis zur Notarisierung (seit 0.3.5)
+scripts/make_dmg.sh "$STAGE" "dist/tv2m4b-$VERSION.dmg"
 echo "Fertig: $APP und dist/tv2m4b-$VERSION.dmg"
 echo "DMG-Inhalt: $(ls "$STAGE" | tr '\n' ' ')"

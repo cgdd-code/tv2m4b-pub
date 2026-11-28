@@ -8,4 +8,5 @@ h2==4.4.1  # HTTP/2 – nötig für DNS-over-HTTPS bei Quad9 (4.4.1: Sicherheits
 keyring==25.7.0
 # Build & Test
 pyinstaller==6.22.3
+dmgbuild==1.6.7  # DMG mit Fenster-Layout (2.0.0 erst 11/2026 erschienen)
 pytest==9.2.0

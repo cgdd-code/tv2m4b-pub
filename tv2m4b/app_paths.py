@@ -1,24 +1,38 @@
-"""Ermittlung aller Pfade der Anwendung („portabler Modus“).
+"""Ermittlung aller Pfade der Anwendung.
 
-Grundidee: Alles, was das Programm schreibt (INI-Datei, Arbeitsdateien, Logs,
-Archiv), liegt standardmäßig **neben** der Anwendung:
+Zwei Arten von Orten (seit 0.3.1):
 
-    Irgendein Ordner/
-    ├── tv2m4b.app          ← die Anwendung
-    ├── tv2m4b.ini          ← Konfiguration
+* **Basisordner** (:func:`base_dir`) – der Ordner, in dem die Anwendung liegt; nach der
+  Installation aus der DMG also ``/Applications``. Dort steht nur die Konfiguration
+  ``tv2m4b.ini``; außerdem beziehen sich relative Pfade aus der INI auf ihn.
+* **Datenordner** – Archiv, Arbeitsordner und Protokolle. Sie legt der Willkommensdialog
+  beim ersten Start fest (Vorschlag ``~/Documents/tv2m4b/…``, bei iCloud-synchronisierten
+  Dokumenten ``~/Music`` bzw. ``~/Library``, siehe :func:`documents_in_icloud`) und
+  ``config.Settings`` löst sie auf.
+
+Typisch nach der Installation::
+
+    /Applications/
+    ├── tv2m4b.app          ← die Anwendung (wird nie beschrieben)
+    └── tv2m4b.ini          ← Konfiguration
+    ~/Documents/tv2m4b/
     ├── archiv/             ← fertige .m4b-Dateien
-    ├── arbeit/             ← temporäre Dateien, Warteliste (queue.json)
+    ├── arbeit/             ← temporäre Dateien, Warteliste (queue.json), Cover-Bilder
     └── logs/               ← Logdateien
+
+Mit relativen Datenordnern (``archiv``, ``arbeit``, ``logs``) liegt weiterhin alles neben
+der App – der „portable“ Betrieb, z. B. auf einem USB-Stick (bis 0.3.0 die Vorgabe).
 
 Warum nicht *im* .app-Bundle? Schreiben ins Bundle zerstört die Code-Signatur
 (wichtig für die spätere Notarisierung) und ist unter /Applications ohnehin
 nicht erlaubt.
 
-Sonderfall „App Translocation“: Startet man eine heruntergeladene, noch unter
+Sonderfälle für den Basisordner: Startet man eine heruntergeladene, noch unter
 Quarantäne stehende App direkt aus dem Download-Ordner, führt macOS sie aus
-einem zufälligen, schreibgeschützten Pfad aus. Das erkennen wir und weichen
-dann auf ``~/Library/Application Support/tv2m4b`` aus (die GUI zeigt einen
-Hinweis, wie man das behebt).
+einem zufälligen, schreibgeschützten Pfad aus („App Translocation“). Das erkennen
+wir und weichen dann auf ``~/Library/Application Support/tv2m4b`` aus (die GUI
+zeigt einen Hinweis, wie man das behebt). Dasselbe gilt, wenn der Ordner der App
+nicht beschreibbar ist (z. B. ``/Applications`` bei einem Standardkonto).
 """
 
 from __future__ import annotations
@@ -97,11 +111,12 @@ def _writable(path: Path) -> bool:
 
 
 def base_dir() -> Path:
-    """Basisverzeichnis für INI, Arbeits-, Log- und Archivordner.
+    """Basisverzeichnis: Ort der ``tv2m4b.ini`` und Bezug für relative Pfade.
 
-    Relative Pfade in der INI-Datei werden relativ zu diesem Verzeichnis
-    aufgelöst – so bleibt der ganze Ordner verschiebbar (z. B. auf einen
-    USB-Stick).
+    Die Datenordner liegen normalerweise woanders (absolute Pfade aus dem
+    Willkommensdialog). Nur relative Angaben in der INI werden relativ zu diesem
+    Verzeichnis aufgelöst – so bleibt im portablen Betrieb der ganze Ordner
+    verschiebbar (z. B. auf einen USB-Stick).
     """
     override = os.environ.get("TV2M4B_HOME")  # für Tests und Sonderfälle
     if override:

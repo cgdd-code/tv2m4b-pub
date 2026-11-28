@@ -1,5 +1,14 @@
 # Änderungen an tv2m4b
 
+## 0.3.5 – 28.11.2026
+
+### Neu
+- **Installationsfenster im DMG**: Beim Öffnen der DMG erscheint ein Fenster „tv2m4b installieren“ – die App einfach dem Pfeil nach auf den Ordner **Programme** ziehen. Darunter liegen Dokumentation und Quellcode; ein gelber Kasten erklärt kurz, was beim ersten Öffnen wegen der fehlenden Notarisierung zu tun ist.
+
+### Geändert
+- **Dokumentation der Speicherorte**: Handbuch („Wo liegen meine Dateien?“) und Technik-Beschreibung erklären jetzt den Normalfall seit 0.3.1 – Einstellungsdatei neben der App (meist im Ordner Programme), Hörbücher, Zwischendateien und Protokolle in den beim ersten Start gewählten Ordnern – mit einer Übersicht, was wo liegt. Der portable Betrieb (alles in einem Ordner) ist nur noch als Sonderfall beschrieben.
+- Einstellungen: Die Ordner-Gruppe heißt „Ordner (relative Angaben beziehen sich auf den Basisordner)“ statt „relativ = neben der App“.
+
 ## 0.3.4 – 28.11.2026
 
 ### Geändert

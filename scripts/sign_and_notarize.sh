@@ -42,7 +42,7 @@ echo "→ DMG neu erzeugen, signieren, notarisieren …"
 STAGE=build/dmg; rm -rf "$STAGE"; mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"; scripts/stage_docs.sh "$STAGE"   # Dokumentation (PDF + Markdown)
 DMG="dist/tv2m4b-$VERSION.dmg"
-hdiutil create -volname "tv2m4b $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
+scripts/make_dmg.sh "$STAGE" "$DMG"   # gleiches Fenster wie build_app.sh
 codesign --force --timestamp --sign "$SIGN_ID" "$DMG"
 xcrun notarytool submit "$DMG" --keychain-profile "$PROFILE" --wait
 xcrun stapler staple "$DMG"

@@ -107,7 +107,7 @@ class SettingsTab(QWidget):
             layout.addWidget(warn)
 
         # Pfade
-        g = QGroupBox("Ordner (relativ = neben der App)")
+        g = QGroupBox("Ordner (relative Angaben beziehen sich auf den Basisordner)")
         f = form(g)
         self.archive = PathEdit(settings.archive_dir, settings.base)
         self.work = PathEdit(settings.work_dir, settings.base)

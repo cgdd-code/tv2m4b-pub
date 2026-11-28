@@ -14,8 +14,8 @@ Voraussetzungen: ein Mac mit Apple-Chip (M1 oder neuer) und **macOS 15 (Sequoia)
 
 tv2m4b ist nicht bei Apple registriert („notarisiert“). macOS fragt deshalb beim **ersten** Öffnen einmal nach. Schritt für Schritt:
 
-1. **DMG öffnen**: Doppelklick auf `tv2m4b-<version>.dmg`. Es öffnet sich ein Fenster mit **tv2m4b.app** und den Ordnern **Dokumentation** (dieses Handbuch und die Technik-Beschreibung als PDF und Markdown) und **Quellcode**.
-2. **App kopieren**: Ziehe **tv2m4b.app** in den Ordner **Programme** (im Finder links in der Seitenleiste) oder in einen eigenen Ordner. Starte die App *nicht* direkt aus dem DMG-Fenster – sonst führt macOS sie aus einem geschützten Ordner aus (siehe Hinweis unten).
+1. **DMG öffnen**: Doppelklick auf `tv2m4b-<version>.dmg`. Es öffnet sich ein Fenster „tv2m4b installieren“: oben **tv2m4b**, ein Pfeil und der Ordner **Programme**, darunter die Ordner **Dokumentation** (dieses Handbuch und die Technik-Beschreibung als PDF und Markdown) und **Quellcode**. Ein gelber Kasten weist auf die fehlende Notarisierung hin (Schritte 3 und 4).
+2. **App kopieren**: Ziehe **tv2m4b** im DMG-Fenster auf den Ordner **Programme** (dem Pfeil nach). Alternativ geht auch ein eigener Ordner. Starte die App *nicht* direkt aus dem DMG-Fenster – sonst führt macOS sie aus einem geschützten Ordner aus (siehe Hinweis unten).
 3. **Erstes Öffnen**: Doppelklick auf tv2m4b. macOS meldet, dass die App nicht überprüft werden konnte. Klicke auf **Fertig** – *nicht* auf „In den Papierkorb legen“.
 4. **Freigeben**: Öffne **Systemeinstellungen → Datenschutz & Sicherheit** und scrolle ganz nach unten. Dort steht „tv2m4b wurde blockiert …“. Klicke auf **Dennoch öffnen** und bestätige mit deinem Passwort oder Touch ID. Im nächsten Fenster noch einmal **Dennoch öffnen**.
    Alternativ im Terminal: `xattr -dr com.apple.quarantine /Applications/tv2m4b.app` (Pfad ggf. anpassen).
@@ -37,20 +37,37 @@ Beim ersten Start – und immer dann, wenn die Einstellungsdatei `tv2m4b.ini` fe
 
 ### Wo liegen meine Dateien?
 
-Die **Einstellungsdatei** `tv2m4b.ini` (Textdatei, auch von Hand änderbar) liegt **neben der App**. Die Ordner für Hörbücher, Zwischendateien und Protokolle wählst du im Willkommensdialog; vorgeschlagen ist (bei iCloud-synchronisierten Dokumenten: Musik und Library, siehe oben):
+tv2m4b speichert an zwei Arten von Orten:
+
+* Die **Einstellungsdatei** `tv2m4b.ini` liegt immer im **Basisordner**: dem Ordner, in dem die App liegt. Nach der normalen Installation ist das der Ordner **Programme**, die Datei heißt dann `/Programme/tv2m4b.ini` (im Terminal `/Applications/tv2m4b.ini`). Die Datei ist eine Textdatei und darf auch von Hand geändert werden. Ausnahme: Darf dein Benutzerkonto dort nicht schreiben (Standardkonto ohne Administratorrechte) oder startet macOS die App aus einem geschützten Ordner (siehe Hinweis unten), liegt sie in `~/Library/Application Support/tv2m4b`.
+* **Hörbücher, Zwischendateien und Protokolle** liegen in den Ordnern, die du im [Willkommensdialog](#willkommensdialog-beim-ersten-start) festlegst. Die Vorschläge:
+
+| Was | Vorschlag | Vorschlag, wenn „Dokumente“ in iCloud liegt |
+|---|---|---|
+| Fertige Hörbücher (*Archiv*) | `Dokumente/tv2m4b/archiv` | `Musik/tv2m4b` |
+| Zwischendateien und Warteliste (*Arbeitsordner*) | `Dokumente/tv2m4b/arbeit` | `~/Library/Application Support/tv2m4b/arbeit` |
+| Protokolle | `Dokumente/tv2m4b/logs` | `~/Library/Logs/tv2m4b` |
+
+Im Normalfall sieht das so aus:
 
 ```
+Programme/
+├── tv2m4b.app     ← die App (wird nie verändert)
+└── tv2m4b.ini     ← Einstellungen
+
 Dokumente/tv2m4b/
-├── archiv/        ← die fertigen Hörbücher (.m4b)
-├── arbeit/        ← Zwischendateien und die gespeicherte Warteliste
-└── logs/          ← Protokolle für die Fehlersuche
+├── archiv/        ← die fertigen Hörbücher (.m4b) und die Freigaben (.tv2m4b-status.json)
+├── arbeit/        ← Zwischendateien, gespeicherte Warteliste, Cover-Bilder (cover/)
+└── logs/          ← Protokolle für die Fehlersuche (tv2m4b.log, absturz.log)
 ```
 
-In der INI steht dafür `~/Documents/tv2m4b/…` – das passt für jeden Benutzer des Macs. Alle drei Ordner lassen sich in den Einstellungen ändern.
+In der INI steht `~/Documents/tv2m4b/…` – das passt für jeden Benutzer des Macs. Alle drei Ordner lassen sich jederzeit in den [Einstellungen](#9-einstellungen) ändern; dort stehen auch Basisordner und Pfad der Einstellungsdatei. **Passwörter und Schlüssel** (WebDAV, Audiobookshelf) liegen im macOS-Schlüsselbund, sofern du das nicht abschaltest.
 
-**Portabler Modus** (z. B. USB-Stick): Trägst du relative Ordner ein (`archiv`, `arbeit`, `logs`), legt tv2m4b sie neben der App an. Dann lässt sich der ganze Ordner samt App verschieben oder kopieren. So verhielten sich die Versionen bis 0.3.0.
+**Sonderfall: alles in einem Ordner** (z. B. auf einem USB-Stick). Liegt die App in einem eigenen, beschreibbaren Ordner und trägst du in den Einstellungen **relative** Ordner ein (`archiv`, `arbeit`, `logs`), legt tv2m4b sie neben der App an. Dann lässt sich der ganze Ordner samt App, Einstellungen und Hörbüchern verschieben oder kopieren („portabler Betrieb“). Bis Version 0.3.0 war das die Vorgabe.
 
 > **Hinweis:** Startest du die App direkt aus dem DMG oder dem Download-Ordner, ohne sie vorher zu verschieben, führt macOS sie aus einem schreibgeschützten Ordner aus („App Translocation“). Willkommensdialog und Einstellungen zeigen dann einen Hinweis; die Einstellungsdatei liegt so lange in `~/Library/Application Support/tv2m4b`.
+
+> **Neuer Mac oder App verschoben?** Fehlt im neuen Basisordner die `tv2m4b.ini`, erscheint der Willkommensdialog erneut. Trage dort die bisherigen Ordner ein (oder kopiere die alte `tv2m4b.ini` neben die App) – Hörbücher und Warteliste sind dann wieder da.
 
 ### Das Programmfenster
 
@@ -554,7 +571,7 @@ Bereich **Einstellungen**. Änderungen gelten nach **Einstellungen speichern** u
 
 | Bereich | Einstellung | Vorgabe |
 |---|---|---|
-| Ordner | Archiv, Arbeitsordner, Protokolle | Vorschlag beim ersten Start: `~/Documents/tv2m4b/archiv`, `…/arbeit`, `…/logs` (relative Angaben: neben der App) |
+| Ordner | Archiv, Arbeitsordner, Protokolle | Vorschlag beim ersten Start: `~/Documents/tv2m4b/archiv`, `…/arbeit`, `…/logs` (bei iCloud: Musik/Library); relative Angaben beziehen sich auf den Basisordner. Darunter stehen Basisordner und Pfad der Einstellungsdatei – siehe [Wo liegen meine Dateien?](#wo-liegen-meine-dateien) |
 | Verarbeitung | Kapitel und Kapitelbild alle | 10 min |
 | | Cover-Screenshot bei | 5 s (nur ohne Bild der Mediathek-Seite) |
 | | Versuche pro Schritt | 3 |

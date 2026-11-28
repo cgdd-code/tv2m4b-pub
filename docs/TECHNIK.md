@@ -1,6 +1,6 @@
 # tv2m4b – Technische Dokumentation
 
-Stand: Version 0.3.4 (Änderungen siehe `CHANGELOG.md`). Dieses Dokument beschreibt den aktuellen Aufbau, die verwendeten Komponenten und Formate. **Es wird bei jeder Änderung am Programm mit aktualisiert**, ebenso wie `BENUTZERHANDBUCH.md`.
+Stand: Version 0.3.5 (Änderungen siehe `CHANGELOG.md`). Dieses Dokument beschreibt den aktuellen Aufbau, die verwendeten Komponenten und Formate. **Es wird bei jeder Änderung am Programm mit aktualisiert**, ebenso wie `BENUTZERHANDBUCH.md`.
 
 ---
 
@@ -45,7 +45,7 @@ tv2m4b/
 ├── tv2m4b/                    Programmpaket
 │   ├── __init__.py            Version, Namen
 │   ├── __main__.py            python -m tv2m4b
-│   ├── app_paths.py           Basisordner (portabel), Ressourcen, Suche nach ffmpeg/afconvert
+│   ├── app_paths.py           Basisordner (INI), iCloud-Erkennung, Ressourcen, Suche nach ffmpeg/afconvert
 │   ├── config.py              Settings-Dataclass, INI lesen/schreiben, Passwort (Keyring/INI)
 │   ├── logging_setup.py       rotierende Logdatei im Log-Ordner
 │   ├── models.py              Episode, EpisodeJob, QueueGroup, Zustände, JSON-(De)Serialisierung
@@ -81,27 +81,51 @@ tv2m4b/
 │                              welcome_dialog.py (erster Start), about_dialog.py (Über tv2m4b)
 ├── resources/                 tv2m4b.icns / .png (App-Symbol, erzeugt von scripts/make_icon.py)
 │   └── fonts/                 26 freie Schriften (OFL) + Lizenztexte + LIZENZEN.md
-├── packaging/                 tv2m4b.spec (PyInstaller), entitlements.plist
+├── packaging/                 tv2m4b.spec (PyInstaller), entitlements.plist, dmg_settings.py (DMG-Fenster)
 ├── .github/ISSUE_TEMPLATE/    fehlerbericht.yml (Vorlage für Fehlerberichte)
 ├── docs/screenshots/          README-Bilder (erzeugt von scripts/make_screenshots.py)
 ├── LICENSE                    MIT (eigener Code) + Hinweis auf GPL-Bestandteile der App
 ├── scripts/                   fetch_ffmpeg.sh, build_app.sh, sign_and_notarize.sh, make_screenshots.py,
 │                              make_icon.py, verify_chapters.swift,
-│                              build_docs.py (Doku → PDF), stage_docs.sh (Doku ins DMG)
+│                              build_docs.py (Doku → PDF), stage_docs.sh (Doku ins DMG),
+│                              make_dmg.sh + make_dmg_background.py (DMG mit Fenster)
 ├── tests/                     pytest-Tests (inkl. Prüfung mit AVFoundation)
 ├── vendor/bin/                ffmpeg, ffprobe (nicht im Git; per fetch_ffmpeg.sh)
 └── docs/                      BENUTZERHANDBUCH.md, TECHNIK.md (PDFs entstehen beim Bauen in build/docs)
 ```
 
-## 3. Laufzeit-Verzeichnisse („portabler Modus“)
+## 3. Laufzeit-Verzeichnisse
 
-`app_paths.base_dir()` bestimmt das Basisverzeichnis:
+Seit 0.3.1 sind zwei Dinge getrennt: der **Basisordner** (nur für die INI-Datei und als Bezug relativer Pfade) und die drei **Datenordner** (Archiv, Arbeitsordner, Protokolle), die beim ersten Start im Willkommensdialog festgelegt werden. Bis 0.3.0 lag alles im Basisordner („portabler Modus“); das geht weiterhin mit relativen Pfaden, ist aber nicht mehr die Vorgabe.
+
+**Basisordner** – `app_paths.base_dir()`:
 
 1. Umgebungsvariable `TV2M4B_HOME` (für Tests).
-2. Gebündelt: der Ordner, der `tv2m4b.app` enthält. In der Entwicklung: das Projektverzeichnis.
-3. Wird die App von macOS transloziert (Pfad enthält `/AppTranslocation/`) oder ist der Ordner schreibgeschützt, gilt `~/Library/Application Support/tv2m4b`. Die GUI zeigt dann einen Hinweis.
+2. Gebündelt: der Ordner, der `tv2m4b.app` enthält – nach der Installation aus der DMG also `/Applications`. In der Entwicklung: das Projektverzeichnis.
+3. Wird die App von macOS transloziert (Pfad enthält `/AppTranslocation/`) oder ist der Ordner nicht beschreibbar (`_writable`: Probedatei anlegen; z. B. `/Applications` bei einem Standardkonto ohne Administratorrechte), gilt `~/Library/Application Support/tv2m4b`. Bei Translokation zeigen Willkommensdialog und Einstellungen einen Hinweis.
 
-Relative Pfade aus der INI-Datei (`archiv`, `arbeit`, `logs`) werden relativ zum Basisverzeichnis aufgelöst. Ins `.app`-Bundle wird nie geschrieben, damit die Code-Signatur intakt bleibt (Voraussetzung für die Notarisierung).
+Dort liegt `tv2m4b.ini` (`Settings.ini_path`). Fehlt sie, gilt der Start als erster Start (siehe [Erster Start](#erster-start-über-dialog-projekt-link-seit-031)).
+
+**Datenordner** – `[paths]` in der INI (`archive_dir`, `work_dir`, `log_dir`), aufgelöst von `Settings.resolve`: `~` wird expandiert, relative Pfade beziehen sich auf den Basisordner. Vorgaben:
+
+| Ordner | Willkommensdialog (`DEFAULT_DIRS`) | bei „Dokumente“ in iCloud (`ICLOUD_DIRS`) | ohne Dialog (`Settings`, z. B. Tests) |
+|---|---|---|---|
+| Archiv | `~/Documents/tv2m4b/archiv` | `~/Music/tv2m4b` | `archiv` (relativ) |
+| Arbeitsordner | `~/Documents/tv2m4b/arbeit` | `~/Library/Application Support/tv2m4b/arbeit` | `arbeit` |
+| Protokolle | `~/Documents/tv2m4b/logs` | `~/Library/Logs/tv2m4b` | `logs` |
+
+Was wo liegt:
+
+| Datei | Ort |
+|---|---|
+| `tv2m4b.ini` | Basisordner |
+| fertige `.m4b`, Freigaben `.tv2m4b-status.json` (`release_state.py`) | Archiv |
+| `queue.json`, `jobs/`, `groups/`, Cover-Bilder `cover/` (`cover_cache.cache_root`) | Arbeitsordner |
+| `tv2m4b.log` (rotierend), `absturz.log` (`faulthandler`) | Protokolle |
+| Passwörter/API-Schlüssel (Dienste `tv2m4b-webdav`, `tv2m4b-abs`, `tv2m4b-abs-upload`) | macOS-Schlüsselbund, ersatzweise Klartext in der INI |
+| Benutzerhandbuch-PDF | nur gelesen, im Bundle (`resources/docs`) |
+
+Ins `.app`-Bundle wird nie geschrieben, damit die Code-Signatur intakt bleibt (Voraussetzung für die Notarisierung). Bei einer Installation in `/Applications` liegt die INI-Datei als einzige tv2m4b-Datei neben dem Bundle, nicht darin.
 
 Arbeitsordner:
 
@@ -520,7 +544,8 @@ scripts/publish_release.sh   # DMG als GitHub-Release zum Tag vX.Y.Z veröffentl
 
 * **Reihenfolge in `build_app.sh`**: `build/` leeren → **PDFs erzeugen** (`build/docs`) → PyInstaller → Prüfen → DMG. Die PDFs müssen vor PyInstaller da sein, weil das Benutzerhandbuch in die App kommt; `packaging/tv2m4b.spec` bricht sonst mit Hinweis ab.
 * **Handbuch in der App**: Die Spezifikation legt `build/docs/Benutzerhandbuch.pdf` als `resources/docs/Benutzerhandbuch.pdf` ins Bundle (etwa 0,5 MB). **Hilfe → tv2m4b-Benutzerhandbuch** (`MainWindow.open_manual`, Kürzel `QKeySequence.StandardKey.HelpContents` = ⌘?) öffnet es mit `QDesktopServices.openUrl` im Standardprogramm (meist Vorschau). Das Bundle wird dabei nur gelesen (portabler Modus, Notarisierung). Den Pfad liefert `app_paths.manual_path()`: im Bundle über `resource_path`, in der Entwicklung `build/docs/Benutzerhandbuch.pdf` bzw. ersatzweise `docs/BENUTZERHANDBUCH.md`; fehlt alles, erscheint ein Hinweis auf das DMG.
-* **DMG-Inhalt**: `tv2m4b.app` und der Ordner **`Dokumentation/`** mit `Benutzerhandbuch.pdf`/`.md` und `Technik.pdf`/`.md`. Zusammengestellt von `scripts/stage_docs.sh <dmg-ordner>`, das `build_app.sh` **und** `sign_and_notarize.sh` aufrufen; so bleiben beide DMGs gleich. Die PDFs werden nicht ins Git eingecheckt; `stage_docs.sh` erzeugt sie neu, wenn sie fehlen oder eine Quelle (`docs/*.md`, Version, `build_docs.py`) neuer ist. `build_docs.py` setzt die Rechte auf 0644 (Qt schreibt 0600; sonst könnten andere Benutzer des Macs sie nicht lesen).
+* **DMG-Fenster** (seit 0.3.5, `scripts/make_dmg.sh <ordner> <dmg>`, aufgerufen von `build_app.sh` und `sign_and_notarize.sh`): Statt `hdiutil create` baut **dmgbuild** (1.6.7, MIT, nur Build-Abhängigkeit, nicht in der App) die DMG. Es schreibt das Finder-Layout (`.DS_Store`) direkt, ohne den Finder per AppleScript fernzusteuern – keine Automations-Freigabe, reproduzierbar. Einstellungen: `packaging/dmg_settings.py` (Verknüpfung **`Programme` → `/Applications`**, Symbolpositionen, Symbolgröße 96, keine Leisten, Volume-Symbol = App-Symbol). Hintergrund: `scripts/make_dmg_background.py` zeichnet mit Pillow und Lato Überschrift, Pfeil App → Programme und einen gelben Hinweiskasten zur fehlenden Notarisierung, in 1× und 2× (zu einer TIFF zusammengefasst mit `tiffutil -cathidpicheck`). Bild und Einstellungen teilen sich `LAYOUT`, `WIDTH`/`HEIGHT` und `ICON_SIZE`. Der Finder speichert die Fenstergröße **mit Titelleiste** (gemessen: `window_rect` 660×500 ergab ein Finder-Fenster von insgesamt 660×500 einschließlich Titelleiste); deshalb ist `window_rect` um `TITLEBAR` = 28 pt höher als der Inhaltsbereich, und das Bild hat unten 40 pt Reserve in Hintergrundfarbe. Test: `tests/test_dmg.py`. dmgbuild 2.0.0 (11/2026) bewusst noch nicht gepinnt.
+* **DMG-Inhalt**: `tv2m4b.app`, die Verknüpfung `Programme` und der Ordner **`Dokumentation/`** mit `Benutzerhandbuch.pdf`/`.md` und `Technik.pdf`/`.md`. Zusammengestellt von `scripts/stage_docs.sh <dmg-ordner>`, das `build_app.sh` **und** `sign_and_notarize.sh` aufrufen; so bleiben beide DMGs gleich. Die PDFs werden nicht ins Git eingecheckt; `stage_docs.sh` erzeugt sie neu, wenn sie fehlen oder eine Quelle (`docs/*.md`, Version, `build_docs.py`) neuer ist. `build_docs.py` setzt die Rechte auf 0644 (Qt schreibt 0600; sonst könnten andere Benutzer des Macs sie nicht lesen).
 * **PDF-Erzeugung** (`scripts/build_docs.py`), ohne zusätzliche Abhängigkeit:
   * **Markdown → HTML** mit einem eigenen kleinen Konverter (`markdown_to_html`). Er deckt genau die Elemente der Doku ab: Überschriften, Absätze, verschachtelte Listen (2er-Einzug wie GitHub), Tabellen (`|` in `Code` trennt nicht), Code-Blöcke, Zitate, Trennlinien, fett/kursiv/Code/Links. Sprungmarken wie bei GitHub (`slugify`: „8. Probleme lösen“ → `8-probleme-lösen`), damit die Querverweise der Markdown-Dateien auch im PDF funktionieren. Qt's eigenes `QTextDocument.setMarkdown` wurde verworfen: Es liefert keine Tabellenköpfe (`<th>`) und keine Sprungmarken. python-markdown wäre eine zusätzliche Build-Abhängigkeit.
   * **Aufbau**: Titelseite (Name, Untertitel, Version aus `tv2m4b.__version__`, Datum; der Text vor dem ersten Kapitel steht darunter), verlinktes Inhaltsverzeichnis (Kapitel und Unterkapitel), jedes Kapitel (H2) auf neuer Seite, Seitenzahlen „n / m“ im Fuß (CSS `@page { @bottom-center }`, ab der zweiten Seite).

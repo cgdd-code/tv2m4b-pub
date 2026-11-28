@@ -1,6 +1,7 @@
 """Willkommensdialog beim ersten Start (seit 0.3.1).
 
-Erscheint, wenn neben der App noch **keine** ``tv2m4b.ini`` liegt – also beim allerersten
+Erscheint, wenn im Basisordner (neben der App, siehe ``app_paths.base_dir``) noch **keine**
+``tv2m4b.ini`` liegt – also beim allerersten
 Start nach der Installation aus der DMG, aber auch, wenn die INI-Datei später fehlt (z. B.
 gelöscht oder App in einen neuen Ordner verschoben). Drei Schritte:
 

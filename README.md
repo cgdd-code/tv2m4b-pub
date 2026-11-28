@@ -2,7 +2,7 @@
 
 **Fernsehen zum Zuhören.** tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher für unterwegs – besonders gut aus **Hörfassungen** (Audiodeskription), in denen eine Stimme beschreibt, was im Bild passiert.
 
-Version 0.3.4 · macOS 15 oder neuer, Mac mit Apple-Chip · Änderungen: [CHANGELOG.md](CHANGELOG.md)
+Version 0.3.5 · macOS 15 oder neuer, Mac mit Apple-Chip · Änderungen: [CHANGELOG.md](CHANGELOG.md)
 
 ![Suche: Treffer aus den Mediatheken, Hörfassungen hervorgehoben](docs/screenshots/suche.png)
 
@@ -29,8 +29,8 @@ Was tv2m4b **nicht** kann: Sendungen aufnehmen, die nicht (mehr) in der Mediathe
 
 tv2m4b ist nicht bei Apple registriert („notarisiert“). macOS fragt deshalb beim **ersten** Öffnen einmal nach. So geht's:
 
-1. **DMG öffnen**: Doppelklick auf die Datei `tv2m4b-<Version>.dmg`. Es öffnet sich ein Fenster mit **tv2m4b.app** und den Ordnern *Dokumentation* und *Quellcode*.
-2. **App kopieren**: Ziehe **tv2m4b.app** in den Ordner **Programme** (im Finder links in der Seitenleiste). Starte die App *nicht* direkt aus dem DMG-Fenster.
+1. **DMG öffnen**: Doppelklick auf die Datei `tv2m4b-<Version>.dmg`. Es öffnet sich ein Fenster mit **tv2m4b**, einem Pfeil und dem Ordner **Programme**, darunter *Dokumentation* und *Quellcode*.
+2. **App kopieren**: Ziehe **tv2m4b** im DMG-Fenster auf den Ordner **Programme**. Starte die App *nicht* direkt aus dem DMG-Fenster.
 3. **Erstes Öffnen**: Doppelklick auf tv2m4b im Ordner Programme. macOS meldet, dass die App nicht überprüft werden konnte. Klicke auf **Fertig** – *nicht* auf „In den Papierkorb legen“.
 4. **Freigeben**: Öffne **Systemeinstellungen → Datenschutz & Sicherheit** und scrolle ganz nach unten. Dort steht „tv2m4b wurde blockiert …“. Klicke auf **Dennoch öffnen** und bestätige mit deinem Passwort oder Touch ID. Im nächsten Fenster noch einmal **Dennoch öffnen**.
 5. **Willkommen**: tv2m4b startet und schlägt vor, die Hörbücher im Ordner *Dokumente/tv2m4b* zu speichern. Übernimm den Vorschlag mit **Weiter** oder **Überspringen** – ändern lässt sich das jederzeit in den Einstellungen.

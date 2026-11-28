@@ -10,7 +10,8 @@ tv2m4b ist eine macOS-App (PySide6, nur Apple-Chip, ab macOS 15), die Sendungen 
 * Bei **jeder** Änderung beide Dokumente aktuell halten: `docs/BENUTZERHANDBUCH.md` (Nutzersicht) und `docs/TECHNIK.md` (Aufbau, Module, Formate). `tests/test_docs.py` prüft beide (Markdown-Konverter, interne Links) – neue Überschriften/Querverweise müssen GitHub-Sprungmarken entsprechen.
 * Änderungen zusätzlich in `CHANGELOG.md` eintragen; Version steht in `tv2m4b/__init__.py` (`__version__`) und im README.
 * AAC-Kodierung ausschließlich über `/usr/bin/afconvert` (HE-AAC); ffmpeg nur zum Dekodieren/Standbilder.
-* Nie ins `.app`-Bundle schreiben (portabler Modus, spätere Notarisierung).
+* Nie ins `.app`-Bundle schreiben (Code-Signatur, spätere Notarisierung).
+* Doku aktuell halten heißt auch: bei Verhaltensänderungen in Doku **und** Code-Kommentaren nach Beschreibungen des alten Verhaltens suchen (z. B. stand der „portable Modus“ noch als Normalfall in TECHNIK und `app_paths.py`, obwohl seit 0.3.1 der Willkommensdialog die Ordner festlegt).
 * PySide6 bleibt auf 6.11.3 gepinnt: 6.12 verlangt macOS 26.
 
 ## Befehle
@@ -27,7 +28,7 @@ scripts/publish_release.sh                      # DMG als Release im öffentlich
 ```
 
 * GUI-Tests laufen offscreen (`QT_QPA_PLATFORM=offscreen` wird in den Testdateien gesetzt). Einige Tests brauchen macOS-Werkzeuge (`afconvert`, `swift`) und werden sonst übersprungen; `conftest.py` erzeugt Test-M4Bs mit afconvert wie das Programm.
-* `TV2M4B_HOME` setzt den Basisordner (für Tests), sonst schreibt die App in `tv2m4b.ini`, `arbeit/`, `logs/` im Projektverzeichnis.
+* `TV2M4B_HOME` setzt den Basisordner (für Tests). In der Entwicklung ist der Basisordner das Projektverzeichnis (`tv2m4b.ini` dort, Datenordner laut INI).
 * Release-Ablauf: Version erhöhen → `build_app.sh` → Commit + Tag `vX.Y.Z` → `git push && git push --tags` → neuen Stand als Commit mit noreply-Absender + Tag ins öffentliche Repo → `publish_release.sh`.
 * **Zwei Repos**: privat `cgdd-code/tv2m4b` (Entwicklung, `origin`, alte Commits mit privater Absenderadresse) und öffentlich `cgdd-code/tv2m4b-pub` (frische Historie). Die private Historie nie ins öffentliche Repo pushen.
 
@@ -42,6 +43,6 @@ scripts/publish_release.sh                      # DMG als Release im öffentlich
 * **`mp4chapters.py`**: eigener MP4-Box-Writer/-Reader für Kapitel-Textspur, JPEG-Bildspur und `chpl`, weil weder ffmpeg noch mutagen Kapitelbilder schreiben. Ergebnis muss mit AVFoundation (Apple Bücher) und mutagen kompatibel bleiben.
 * **Cover** (`cover.py`, `cover_cache.py`, `gui/cover_editor.py`, `gui/crop_frame.py`): Stile/Layouts/26 OFL-Schriften aus `resources/fonts/`; das Cover-Paket (Texte/Einstellungen) liegt in der m4b, Bilder im lokalen Cache.
 * **Weitergabe**: `webdav.py` + `release_state.py` (Freigaben je Hörbuch/Ziel), Audiobookshelf über `abs_api.py`/`abs_sync.py` (Plan → Ausführung, Ersetzen am selben Pfad). Tests nutzen nachgebaute Server (`httpx.MockTransport`).
-* **Pfade** (`app_paths.py`): Basisordner = Ordner neben `tv2m4b.app` (bzw. Projektverzeichnis), Ausweichen nach `~/Library/Application Support/tv2m4b` bei Translokation/Schreibschutz. `find_tool` sucht ffmpeg im Bundle, dann `vendor/bin`, dann im System. Löschen von Ordnern nur über `safe_fs.py` (Kennungen prüfen, nur unterhalb des Basisordners).
+* **Pfade** (`app_paths.py`, `config.py`, `gui/welcome_dialog.py`): Basisordner = Ordner, der `tv2m4b.app` enthält (installiert: `/Applications`; Entwicklung: Projektverzeichnis), Ausweichen nach `~/Library/Application Support/tv2m4b` bei Translokation/Schreibschutz – dort liegt nur `tv2m4b.ini`. Archiv/Arbeitsordner/Protokolle legt beim ersten Start (INI fehlt) der Willkommensdialog fest (`~/Documents/tv2m4b/…`, bei iCloud-„Dokumente“ `~/Music` + `~/Library`); relative Pfade beziehen sich auf den Basisordner (portabler Betrieb). `find_tool` sucht ffmpeg im Bundle, dann `vendor/bin`, dann im System. Löschen von Ordnern nur über `safe_fs.py` (Kennungen prüfen, nur unterhalb des Basisordners).
 * **Konfiguration** (`config.py`): `tv2m4b.ini`, alle Schlüssel in `config.SECTIONS`; Passwörter/Schlüssel im macOS-Schlüsselbund (`keyring`).
 * **Gestaltung** (`gui/theme.py`): Tokens, Symbole, Stylesheet. Bestimmte Elemente (z. B. Häkchen über `gui/widgets.CheckBoxDelegate`) werden selbst gezeichnet, weil Qts `QMacStyle` unter macOS 27 fehlerhaft rendert – nicht auf native Darstellung zurückbauen.
