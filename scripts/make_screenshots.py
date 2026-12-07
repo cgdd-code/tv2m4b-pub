@@ -4,6 +4,7 @@ Aufruf (aus dem Projektordner, öffnet kurz Fenster auf dem Bildschirm)::
 
     .venv/bin/python scripts/make_screenshots.py            # hell → docs/screenshots/
     .venv/bin/python scripts/make_screenshots.py --dark     # zusätzlich *-dunkel.png
+    .venv/bin/python scripts/make_screenshots.py --dark --landing   # zusätzlich docs/assets/screens/
 
 Es entstehen drei Bilder:
 
@@ -11,8 +12,13 @@ Es entstehen drei Bilder:
 * ``warteliste.png`` – Warteliste mit einer Serie in Arbeit und Zähler in der Seitenleiste,
 * ``cover-editor.png`` – Cover-Editor mit Vorschlägen und Live-Vorschau.
 
-Alle Inhalte sind **erfunden** (Titel, Beschreibungen) bzw. hier **gezeichnet** (Bilder) –
-keine Bilder oder Texte aus Mediatheken, damit die Screenshots frei verwendbar sind.
+Alle Inhalte sind **erfunden** (Titel, Beschreibungen) bzw. hier **erzeugt**: Jedes Bild
+(Cover-Quellen, Collage) ist Perlin-Rauschen – keine Bilder oder Texte aus Mediatheken, damit
+die Screenshots frei verwendbar sind. Unter jedem Screenshot hängt eine Leiste, die genau das
+sagt („Platzhalter …“), auch wenn das Bild ohne Bildunterschrift weitergegeben wird.
+
+``--landing`` legt dieselben Bilder zusätzlich verkleinert (``LANDING_WIDTH``) unter
+``docs/assets/screens/`` ab – für die Projektseite ``docs/index.html``.
 Das Programm arbeitet dabei in einem temporären Ordner; echte Einstellungen, Warteliste
 und Archiv bleiben unberührt.
 """
@@ -31,7 +37,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "docs" / "screenshots"
+LANDING_OUT = ROOT / "docs" / "assets" / "screens"  # Kopien für die Projektseite (--landing)
+LANDING_WIDTH = 1600  # Breite der Projektseiten-Bilder in Pixeln (Seitengewicht)
 SIZE = (1250, 800)  # Fenstergröße der Hauptfenster-Bilder (Punkt)
+
+# Text des Kennzeichnungsbands in jedem Screenshot (die App-Oberfläche ist deutsch,
+# daher auch das Band; die Projektseite übersetzt es in der Bildunterschrift).
+PLACEHOLDER_NOTE = "Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte"
 
 
 # ---------------------------------------------------------------------------
@@ -69,29 +81,83 @@ def demo_episodes():
     return eps
 
 
-def demo_image(seed: int, w: int = 960, h: int = 540) -> bytes:
-    """Gezeichnetes Landschaftsbild (Himmel, Berge, Wasser) als JPEG – je ``seed`` andere Farben."""
-    from PIL import Image, ImageDraw, ImageFilter
+# --- Perlin-Rauschen -------------------------------------------------------
+# Klassisches 2D-Perlin-Rauschen (Ken Perlin, „improved noise“) ohne Zusatzbibliothek.
+# Es wird klein gerechnet und mit Pillow hochskaliert: Das Rauschen ist ohnehin weich,
+# und reines Python wäre in voller Größe zu langsam.
 
-    palettes = [((24, 44, 84), (240, 160, 110), (40, 70, 90)), ((10, 60, 90), (150, 210, 230), (20, 90, 110)),
-                ((60, 30, 70), (250, 190, 120), (70, 50, 80)), ((20, 50, 40), (190, 220, 170), (40, 80, 60)),
-                ((30, 30, 50), (120, 140, 200), (50, 60, 90))]
-    top, bottom, ground = palettes[seed % len(palettes)]
-    img = Image.new("RGB", (w, h))
-    d = ImageDraw.Draw(img)
-    for y in range(h):  # Himmel als Verlauf
-        t = y / h
-        d.line([(0, y), (w, y)], fill=tuple(int(top[k] + (bottom[k] - top[k]) * t) for k in range(3)))
-    d.ellipse([w * 0.62, h * 0.18, w * 0.74, h * 0.18 + w * 0.12], fill=(255, 236, 200))
-    for layer, shade in enumerate((0.55, 0.8, 1.0)):  # drei Bergketten
-        pts = [(0, h)]
-        for x in range(0, w + 40, 40):
-            yy = h * (0.55 + 0.12 * layer) - 60 * math.sin(x / (90 + 30 * layer) + seed + layer) \
-                - 30 * math.sin(x / 37 + seed * 2)
-            pts.append((x, yy))
-        pts.append((w, h))
-        d.polygon(pts, fill=tuple(int(c * shade) for c in ground))
-    img = img.filter(ImageFilter.GaussianBlur(0.6))
+_GRADS = ((1.0, 1.0), (1.0, -1.0), (-1.0, 1.0), (-1.0, -1.0), (1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0))
+
+
+def _fade(t: float) -> float:
+    """Glättung nach Perlin: 6t⁵ − 15t⁴ + 10t³."""
+    return t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
+
+
+def make_noise(seed: int):
+    """Liefert eine Funktion ``noise(x, y)`` im Bereich etwa −1…1, festgelegt durch ``seed``."""
+    import random
+
+    rng = random.Random(seed)
+    perm = list(range(256))
+    rng.shuffle(perm)
+    perm += perm  # doppelt, damit perm[ix + 1 + …] nie überläuft
+
+    def noise(x: float, y: float) -> float:
+        x0, y0 = math.floor(x), math.floor(y)
+        xf, yf = x - x0, y - y0
+        xi, yi = x0 & 255, y0 & 255
+        u, v = _fade(xf), _fade(yf)
+
+        def dot(ix: int, iy: int, dx: float, dy: float) -> float:
+            g = _GRADS[perm[perm[ix] + iy] & 7]
+            return g[0] * dx + g[1] * dy
+
+        a = dot(xi, yi, xf, yf) + u * (dot(xi + 1, yi, xf - 1.0, yf) - dot(xi, yi, xf, yf))
+        b = dot(xi, yi + 1, xf, yf - 1.0) + u * (dot(xi + 1, yi + 1, xf - 1.0, yf - 1.0)
+                                                  - dot(xi, yi + 1, xf, yf - 1.0))
+        return a + v * (b - a)
+
+    return noise
+
+
+def _fbm(noise, x: float, y: float, octaves: int = 5) -> float:
+    """Mehrere Oktaven übereinander („fraktales“ Rauschen), auf etwa −1…1 normiert."""
+    value, amp, freq, total = 0.0, 0.55, 1.0, 0.0
+    for _ in range(octaves):
+        value += amp * noise(x * freq, y * freq)
+        total += amp
+        amp *= 0.5
+        freq *= 2.05
+    return value / total
+
+
+# Je Seed eine Farbreihe (dunkel → mittel → hell): ruhige Töne, damit Cover-Text lesbar bleibt.
+_PERLIN_PALETTES = (
+    ((24, 34, 52), (70, 104, 128), (214, 196, 160)),
+    ((30, 46, 40), (78, 120, 96), (226, 214, 176)),
+    ((44, 30, 52), (122, 84, 118), (236, 196, 150)),
+    ((22, 40, 62), (60, 120, 150), (190, 222, 226)),
+    ((48, 36, 26), (150, 108, 62), (238, 218, 178)),
+)
+
+
+def demo_image(seed: int, w: int = 960, h: int = 540) -> bytes:
+    """Platzhalterbild aus Perlin-Rauschen als JPEG – je ``seed`` andere Farben und Formen."""
+    from PIL import Image
+
+    noise = make_noise(1000 + seed * 97)
+    dark, mid, light = _PERLIN_PALETTES[seed % len(_PERLIN_PALETTES)]
+    sw, sh = 240, max(1, round(240 * h / w))  # klein rechnen, dann hochskalieren
+    small = Image.new("RGB", (sw, sh))
+    px = small.load()
+    for y in range(sh):
+        for x in range(sw):
+            t = 0.5 + 0.62 * _fbm(noise, x / sw * 3.4 + seed, y / sh * 3.4 * sh / sw * 1.8)
+            t = 0.0 if t < 0.0 else 1.0 if t > 1.0 else t
+            lo, hi, k = (dark, mid, t * 2) if t < 0.5 else (mid, light, t * 2 - 1)
+            px[x, y] = tuple(int(lo[i] + (hi[i] - lo[i]) * k) for i in range(3))
+    img = small.resize((w, h), Image.Resampling.BICUBIC)
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=88)
     return buf.getvalue()
@@ -114,7 +180,7 @@ def demo_book(folder: Path, cache_root: Path) -> Path:
                    check=True)
     content = cover.CoverContent(
         title="Expedition Nordmeer – Staffel 1", topic="Expedition Nordmeer", subtitle="Staffel 1 · 3 Folgen",
-        footer="ZDF", badge="F1–F3", is_ad=True, sources=[demo_image(i) for i in range(3)],
+        footer="Platzhalter", badge="F1–F3", is_ad=True, sources=[demo_image(i) for i in range(3)],
         collage=[demo_image(i + 3) for i in range(4)])
     m = MP4(book)
     if m.tags is None:
@@ -131,8 +197,36 @@ def demo_book(folder: Path, cache_root: Path) -> Path:
 # Aufnahme
 # ---------------------------------------------------------------------------
 
+def stamp_placeholder_note(pixmap):
+    """Neues Bild: Screenshot plus Leiste „Platzhalter …“ darunter.
+
+    Die Leiste wird angehängt statt über die Oberfläche gelegt, damit sie keine Knöpfe verdeckt.
+    """
+    from PySide6.QtCore import QRectF, Qt
+    from PySide6.QtGui import QColor, QFont, QPainter, QPixmap
+
+    dpr = pixmap.devicePixelRatio() or 1.0
+    w, h = pixmap.width() / dpr, pixmap.height() / dpr  # logische Größe (Punkt)
+    strip = 34.0  # Höhe der Leiste (Punkt)
+    out = QPixmap(round(pixmap.width()), round((h + strip) * dpr))
+    out.setDevicePixelRatio(dpr)
+    out.fill(QColor(24, 24, 24))  # dunkle Leiste, in Hell und Dunkel gut sichtbar
+    p = QPainter(out)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    p.drawPixmap(0, 0, pixmap)
+    font = QFont()
+    font.setPointSizeF(13)
+    font.setBold(True)
+    p.setFont(font)
+    p.setPen(QColor(242, 194, 48))  # Gelb wie die Hörfassungs-Plakette
+    p.drawText(QRectF(0, h, w, strip), Qt.AlignmentFlag.AlignCenter, PLACEHOLDER_NOTE)
+    p.end()
+    return out
+
+
 def main() -> int:
     dark = "--dark" in sys.argv
+    landing = "--landing" in sys.argv
     if not shutil.which("afconvert"):
         print("afconvert fehlt (nur unter macOS verfügbar)")
         return 1
@@ -146,6 +240,8 @@ def main() -> int:
     from tv2m4b.models import EpisodeState, GroupState
 
     OUT.mkdir(parents=True, exist_ok=True)
+    if landing:
+        LANDING_OUT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="tv2m4b-screens-"))
 
     def shoot(widget, name: str, suffix: str) -> None:
@@ -155,9 +251,15 @@ def main() -> int:
         while time.monotonic() < end:
             app.processEvents()
             time.sleep(0.02)
+        pixmap = stamp_placeholder_note(widget.grab())
         path = OUT / f"{name}{suffix}.png"
-        widget.grab().save(str(path))
+        pixmap.save(str(path))
         print("→", path.relative_to(ROOT))
+        if landing:  # verkleinerte Kopie für die Projektseite
+            small = pixmap.scaledToWidth(LANDING_WIDTH, Qt.TransformationMode.SmoothTransformation)
+            path = LANDING_OUT / f"{name}{suffix}.png"
+            small.save(str(path))
+            print("→", path.relative_to(ROOT))
 
     schemes = [("", Qt.ColorScheme.Light)] + ([("-dunkel", Qt.ColorScheme.Dark)] if dark else [])
     for suffix, scheme in schemes:

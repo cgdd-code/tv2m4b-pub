@@ -618,7 +618,7 @@ Im Programm-Menü **tv2m4b → Über tv2m4b** (ganz links neben dem Apfel) oder 
 * **Über**: was tv2m4b macht, Hinweis zur Entstehung (Vibe Coding), verwendete Dienste und Schriften.
 * **Lizenzen**: Lizenz von tv2m4b (MIT) und aller mitgelieferten Bestandteile.
 * **Haftungsausschluss** (siehe unten).
-* **Projektseite** öffnet https://github.com/cgdd-code/tv2m4b-pub.
+* **Projektseite** öffnet https://github.com/cgdd-code/tv2m4b-pub. Eine kurze Webseite zum Projekt liegt zusätzlich als `docs/index.html` im Repository (deutsch und englisch) und wird über GitHub Pages aus dem Ordner `docs` ausgeliefert: https://cgdd-code.github.io/tv2m4b-pub/. Der Knopf im Programm öffnet weiterhin das Repository, nicht diese Seite.
 * **Fehler melden …** öffnet die Vorlage für einen Fehlerbericht auf GitHub.
 * **Diagnose kopieren** legt Programm- und macOS-Version, Pfade, gefundene Werkzeuge und die letzten 80 Protokollzeilen in die Zwischenablage – zum Einfügen in einen Fehlerbericht. Vor dem Absenden auf persönliche Angaben (z. B. Ordnernamen) durchsehen.
 

@@ -91,7 +91,7 @@ tv2m4b/
 │                              make_dmg.sh + make_dmg_background.py (DMG mit Fenster)
 ├── tests/                     pytest-Tests (inkl. Prüfung mit AVFoundation)
 ├── vendor/bin/                ffmpeg, ffprobe (nicht im Git; per fetch_ffmpeg.sh)
-└── docs/                      BENUTZERHANDBUCH.md, TECHNIK.md (PDFs entstehen beim Bauen in build/docs)
+└── docs/                      BENUTZERHANDBUCH.md, TECHNIK.md (PDFs beim Bauen); index.html, styles.css, assets/, .nojekyll (GitHub Pages)
 ```
 
 ## 3. Laufzeit-Verzeichnisse
@@ -490,9 +490,15 @@ Anlass: Veröffentlichungs-Check, Kriterium A1. Die Cover-Kennung (`----:com.tv2
 * `remove_tree(path, base)`: löscht nur, wenn `path` nach `resolve()` (`..` und symbolische Verknüpfungen aufgelöst) echt unterhalb von `base` liegt – nie `base` selbst; sonst Warnung im Protokoll. Alle `rmtree`-Aufrufe in `pipeline.py` und `cover_cache.py` laufen darüber (Basis: Arbeitsordner, Sendungsordner bzw. Cover-Speicher).
 * Test `tests/test_safe_fs.py` mit präparierter M4B-Datei, manipulierter Warteliste und symbolischer Verknüpfung.
 
+### Projektseite (GitHub Pages, `docs/index.html`)
+
+Statische Seite für `https://cgdd-code.github.io/tv2m4b-pub/`: `docs/index.html`, `docs/styles.css`, `docs/assets/app.js`. Kein Framework, kein CDN, nur relative Pfade, damit sie lokal und unter Pages gleich funktioniert. GitHub Pages: Branch `main`, Ordner `/docs`. `docs/.nojekyll` verhindert, dass Jekyll die Markdown-Doku umbaut. Sprache (DE/EN) und Hell/Dunkel merkt sich `localStorage`; ohne gespeicherte Wahl gilt die Browsersprache bzw. `prefers-color-scheme`. Der Hellmodus nutzt einen graugelben Hintergrund.
+
+Die Seite beschreibt nur, was der Code tut. Sie ist keine Kommandozeilen-Doku: der einzige Startschalter ist `--dns-test`. Die Galerie zeigt echte Screenshots aus `docs/assets/screens/` (`suche`, `warteliste`, `cover-editor`, je mit `-dunkel`), erzeugt mit `scripts/make_screenshots.py --dark --landing` (siehe unten). `app.js` tauscht sie über `data-src-light`/`data-src-dark` passend zu Hell/Dunkel. Alle Bilder darin sind Perlin-Rauschen, alle Titel erfunden; das sagen die Leiste im Bild und jede Bildunterschrift. `tests/test_landing.py` prüft relative Pfade, Version (`__version__`), Senderliste (`mvw_api.ALL_CHANNELS`) und die Platzhalter-Hinweise.
+
 ### Screenshots (`scripts/make_screenshots.py`, seit 0.3.1)
 
-Erzeugt `docs/screenshots/suche.png`, `warteliste.png`, `cover-editor.png` (mit `--dark` zusätzlich `*-dunkel.png`) in einem temporären Basisordner – echte Einstellungen bleiben unberührt. Alle Inhalte sind erfunden bzw. mit Pillow gezeichnet (Landschaften), das Demo-Hörbuch entsteht mit `afconvert` aus Stille, Cover-Bilder kommen wie im Programm in den lokalen Cover-Speicher. Hell/Dunkel über `styleHints().setColorScheme`. Öffnet kurz Fenster (Plattform „cocoa“), daher nicht Teil von `build_app.sh`.
+Erzeugt `docs/screenshots/suche.png`, `warteliste.png`, `cover-editor.png` (mit `--dark` zusätzlich `*-dunkel.png`) in einem temporären Basisordner – echte Einstellungen bleiben unberührt. Alle Inhalte sind erfunden; alle Bilder (Cover-Quellen, Collage) sind 2D-Perlin-Rauschen (`make_noise`/`_fbm`, klein gerechnet und mit Pillow hochskaliert, Seeds fest). `stamp_placeholder_note` hängt unter jeden Screenshot eine Leiste „Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte“; die Cover-Fußzeile lautet „Platzhalter“. `--landing` legt zusätzlich auf 1600 px verkleinerte Kopien nach `docs/assets/screens/` (Projektseite). Das Demo-Hörbuch entsteht mit `afconvert` aus Stille, Cover-Bilder kommen wie im Programm in den lokalen Cover-Speicher. Hell/Dunkel über `styleHints().setColorScheme`. Öffnet kurz Fenster (Plattform „cocoa“), daher nicht Teil von `build_app.sh`.
 
 ## 7. Warteliste, Zustände, Fehlerbehandlung (`pipeline.py`, `models.py`)
 

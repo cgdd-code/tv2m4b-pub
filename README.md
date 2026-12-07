@@ -4,6 +4,8 @@
 
 Version 0.3.5 · macOS 15 oder neuer, Mac mit Apple-Chip · Änderungen: [CHANGELOG.md](CHANGELOG.md)
 
+Kurze Projektseite: [docs/index.html](docs/index.html). Über GitHub Pages (Settings → Pages → Branch `main`, Ordner `/docs`) unter https://cgdd-code.github.io/tv2m4b-pub/.
+
 ![Suche: Treffer aus den Mediatheken, Hörfassungen hervorgehoben](docs/screenshots/suche.png)
 
 ## Was tv2m4b macht
