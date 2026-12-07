@@ -18,7 +18,8 @@ die Screenshots frei verwendbar sind. Unter jedem Screenshot hängt eine Leiste,
 sagt („Platzhalter …“), auch wenn das Bild ohne Bildunterschrift weitergegeben wird.
 
 ``--landing`` legt dieselben Bilder zusätzlich verkleinert (``LANDING_WIDTH``) unter
-``docs/assets/screens/`` ab – für die Projektseite ``docs/index.html``.
+``docs/assets/screens/`` ab – für die Projektseite ``docs/index.html`` – und dazu
+``cover.jpg``, das fertige Demo-Cover für den Kopf der Seite.
 Das Programm arbeitet dabei in einem temporären Ordner; echte Einstellungen, Warteliste
 und Archiv bleiben unberührt.
 """
@@ -163,6 +164,26 @@ def demo_image(seed: int, w: int = 960, h: int = 540) -> bytes:
     return buf.getvalue()
 
 
+def demo_cover_content():
+    """Cover-Inhalt des Demo-Hörbuchs: erfundener Titel, Bilder aus Perlin-Rauschen."""
+    from tv2m4b import cover
+
+    return cover.CoverContent(
+        title="Expedition Nordmeer – Staffel 1", topic="Expedition Nordmeer", subtitle="Staffel 1 · 3 Folgen",
+        footer="Platzhalter", badge="F1–F3", is_ad=True, sources=[demo_image(i) for i in range(3)],
+        collage=[demo_image(i + 3) for i in range(4)])
+
+
+def save_landing_cover() -> None:
+    """Fertiges Cover (Standardstil) als JPEG für den Kopf der Projektseite."""
+    from tv2m4b import cover
+
+    img = cover.render(demo_cover_content(), cover.CoverStyle(), size=720)
+    path = LANDING_OUT / "cover.jpg"
+    img.convert("RGB").save(path, "JPEG", quality=86)
+    print("→", path.relative_to(ROOT))
+
+
 def demo_book(folder: Path, cache_root: Path) -> Path:
     """Kurzes M4B (2 s Stille, afconvert) mit Cover-Paket; Bilder im lokalen Cover-Speicher."""
     from mutagen.mp4 import MP4
@@ -178,10 +199,7 @@ def demo_book(folder: Path, cache_root: Path) -> Path:
     book = folder / "Expedition Nordmeer_Staffel 1_tv2m4b.m4b"
     subprocess.run(["afconvert", str(wav), "-o", str(book), "-f", "m4bf", "-d", "aac", "-b", "64000"],
                    check=True)
-    content = cover.CoverContent(
-        title="Expedition Nordmeer – Staffel 1", topic="Expedition Nordmeer", subtitle="Staffel 1 · 3 Folgen",
-        footer="Platzhalter", badge="F1–F3", is_ad=True, sources=[demo_image(i) for i in range(3)],
-        collage=[demo_image(i + 3) for i in range(4)])
+    content = demo_cover_content()
     m = MP4(book)
     if m.tags is None:
         m.add_tags()
@@ -242,6 +260,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     if landing:
         LANDING_OUT.mkdir(parents=True, exist_ok=True)
+        save_landing_cover()
     tmp = Path(tempfile.mkdtemp(prefix="tv2m4b-screens-"))
 
     def shoot(widget, name: str, suffix: str) -> None:

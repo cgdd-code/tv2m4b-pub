@@ -4,6 +4,7 @@
 
 ### Dokumentation
 - **Projektseite** für GitHub Pages in `docs/` (`index.html`, `styles.css`, `assets/`). Deutsch und Englisch, Hell/Dunkel, ohne externe Skripte. Die Galerie zeigt echte Screenshots der App (hell/dunkel), darin nur erfundene Titel und Perlin-Rauschen als Bilder – deutlich als Platzhalter gekennzeichnet. Veröffentlichen: Settings → Pages → Branch `main`, Ordner `/docs` → https://cgdd-code.github.io/tv2m4b-pub/
+- **Projektseite überarbeitet**: für Anwender geschrieben (kürzere Texte, drei Schritte, Funktionen mit Symbolen, Beispiel-Cover mit Kapitelliste im Kopf), Quellcode-Start nur noch eingeklappt „Für Entwickler“.
 - **Screenshots** (`scripts/make_screenshots.py`): Bilder sind jetzt Perlin-Rauschen statt gezeichneter Landschaften; unter jedem Bild steht eine Platzhalter-Leiste. Neu `--landing` für die Kopien der Projektseite (`docs/assets/screens/`).
 
 ## 0.3.5 – 28.11.2026
