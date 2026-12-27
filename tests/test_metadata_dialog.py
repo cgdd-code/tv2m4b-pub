@@ -364,3 +364,73 @@ def test_unexpected_errors_are_logged(caplog):
         assert any("Unerwarteter Fehler" in r.message and r.exc_info for r in caplog.records)
     finally:
         sys.excepthook = old
+
+
+def test_description_with_special_whitespace_is_not_dirty(qapp, book: Path, monkeypatch):
+    """Rückmeldung zu 0.4.0: Das Textfeld gibt manche Zeichen anders zurück – das ist keine Änderung."""
+    m = MP4(book)
+    m.tags["ldes"] = ["Hat\u00a0Luther getroffen?\r\nZweite Zeile\u2028Dritte"]
+    m.tags["©cmt"] = ["Sender:\u00a0ZDF\r\nThema"]
+    m.save()
+    before = book.read_bytes()
+    asked = []
+    monkeypatch.setattr(QMessageBox, "question", staticmethod(lambda *a, **k: asked.append(a[2])))
+    d = dialog(book)
+    assert not d.is_dirty() and d.unsaved_summary() == [] and not d.save_btn.isEnabled()
+    d.reject()
+    assert asked == [] and book.read_bytes() == before
+    # Eine echte Änderung wird weiterhin erkannt; danach ist wieder alles gespeichert
+    d = dialog(book)
+    d.field_edits["ldes"].setPlainText(d.field_edits["ldes"].toPlainText() + "\nNeu")
+    assert "Beschreibung" in d.unsaved_summary() and "Kommentar" not in d.unsaved_summary()
+    assert d.save() and not d.is_dirty()
+    assert MP4(book).tags["©cmt"] == ["Sender:\u00a0ZDF\r\nThema"]  # unberührtes Feld bleibt bytegenau
+
+
+def test_chapter_title_with_outer_space_is_not_dirty(qapp, book: Path):
+    chapters = read_chapters(book).chapters
+    f = book.with_name("rand.m4b")
+    write_chapters(book, f, [Chapter(c.start, f" {c.title} ", c.image) for c in chapters])
+    assert not dialog(f).is_dirty()
+
+
+@pytest.mark.parametrize("delay", [0, 0.6])
+def test_save_from_close_prompt_closes_dialog(qapp, book: Path, monkeypatch, delay):
+    """„Speichern“ in der Rückfrage speichert und schließt – auch wenn die Fertig-Meldung eintrifft, während
+    das Fortschrittsfenster selbst Ereignisse verarbeitet (hier in ``showEvent`` nachgestellt)."""
+    import time
+
+    from PySide6.QtWidgets import QProgressDialog
+
+    from tv2m4b import editing
+    from tv2m4b.gui import metadata_dialog
+
+    asked, shown, real_save = [], [], editing.save
+
+    class SlowShow(QProgressDialog):
+        def showEvent(self, event):  # noqa: N802 – Qt-Methode
+            shown.append(True)
+            super().showEvent(event)
+            end = time.monotonic() + 0.8
+            while time.monotonic() < end:
+                QApplication.processEvents()
+                d.reject()  # ungeduldiger Klick auf „Schließen“ währenddessen fragt nicht erneut
+
+    def slow_save(*a, **k):
+        time.sleep(delay)
+        real_save(*a, **k)
+
+    def question(*a, **k):
+        asked.append(a[2])
+        return QMessageBox.StandardButton.Save
+
+    monkeypatch.setattr(metadata_dialog, "QProgressDialog", SlowShow)
+    monkeypatch.setattr(metadata_dialog.editing, "save", slow_save)
+    monkeypatch.setattr(QMessageBox, "question", staticmethod(question))
+    d = dialog(book)
+    d.show()
+    d.field_edits["ldes"].setPlainText("Neue Beschreibung")
+    d.reject()
+    assert len(asked) == 1 and not d.isVisible() and not d.is_dirty()
+    assert bool(shown) == bool(delay)  # schnelles Speichern zeigt kein Fortschrittsfenster
+    assert MP4(book).tags["ldes"] == ["Neue Beschreibung"]

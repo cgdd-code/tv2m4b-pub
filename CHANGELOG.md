@@ -1,5 +1,14 @@
 # Änderungen an tv2m4b
 
+## 0.4.1 – 27.12.2026
+
+### Behoben
+- **Metadaten bearbeiten: endlose Rückfrage „noch nicht gespeichert“**. Nach „Speichern“ blieb der Dialog oft offen und fragte beim Schließen immer wieder, obwohl die Datei längst gespeichert war. „Speichern“ in der Rückfrage speichert jetzt und schließt den Dialog.
+- **Metadaten bearbeiten: falsche Änderungsmarkierung**. Beschreibungen mit geschützten Leerzeichen oder Windows-Zeilenenden sowie Kapiteltitel mit Leerzeichen am Rand galten schon beim Öffnen als geändert.
+
+### Geändert
+- Die Rückfrage beim Schließen ist verständlicher formuliert („Vor dem Schließen speichern? …“). Das Fortschrittsfenster erscheint nur noch, wenn das Speichern länger dauert.
+
 ## 0.4.0 – 27.12.2026
 
 ### Neu

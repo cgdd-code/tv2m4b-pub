@@ -26,7 +26,7 @@ import re
 from pathlib import Path
 from typing import Callable
 
-from PySide6.QtCore import QSize, Qt, QTimer
+from PySide6.QtCore import QEventLoop, QSize, Qt, QTimer
 from PySide6.QtGui import QBrush, QColor, QFont, QGuiApplication, QIcon, QKeySequence, QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemDelegate, QAbstractItemView, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGroupBox, QHBoxLayout, QHeaderView,
@@ -51,6 +51,8 @@ PREV_ROLE = Qt.ItemDataRole.UserRole + 1
 KNOWN_ROLE = Qt.ItemDataRole.UserRole + 2
 #: Kantenlänge der Live-Vorschau (Punkt)
 PREVIEW = 320
+#: Erst wenn das Speichern länger dauert (Millisekunden), erscheint das Fortschrittsfenster
+PROGRESS_DELAY = 300
 
 
 def _pixmap(data: bytes) -> QPixmap:
@@ -115,6 +117,7 @@ class MetadataDialog(QDialog):
         self._edit_cover = edit_cover
         self.saved_any = False  # wurde in diesem Dialog etwas gespeichert? (Archiv neu laden)
         self._loading = False
+        self._saving = False  # Speichern läuft gerade (sperrt erneutes Speichern und Schließen)
         self._record = None  # Bildtexte aus der Datei (chapter_captions), None = älteres Hörbuch
         self._pad = 0  # Höhe eines unscharfen Streifens der Kapitelbilder (0 = keiner)
         self._img_width = 1000
@@ -440,6 +443,11 @@ class MetadataDialog(QDialog):
                 (w.setPlainText if isinstance(w, QPlainTextEdit) else w.setText)(self._orig[key])
                 if isinstance(w, QLineEdit):
                     w.setCursorPosition(0)
+            # „Geändert“ heißt: anders als direkt nach dem Laden **angezeigt** – nicht anders als der Rohtext
+            # der Datei. Mehrzeilige Textfelder geben manche Zeichen anders zurück (geschütztes Leerzeichen →
+            # Leerzeichen, Windows-Zeilenende → Zeilenumbruch); solche Beschreibungen galten sonst schon beim
+            # Öffnen als geändert, obwohl niemand etwas eingegeben hat.
+            self._orig = self.values()
             self._fill_all_fields(md)
             self._fill_covers(md.covers)
             self._fill_chapters()
@@ -510,7 +518,7 @@ class MetadataDialog(QDialog):
             chap.setItem(r, C_IMAGE, img_item)
             chap.setItem(r, C_START, start)
             title = QTableWidgetItem(c.title)
-            title.setData(Qt.ItemDataRole.UserRole, c.title)  # Originaltitel (für „geändert“)
+            title.setData(Qt.ItemDataRole.UserRole, c.title.strip())  # Originaltitel (für „geändert“)
             title.setData(PREV_ROLE, c.title)  # letzter Titel (für „Bildtext unten folgt dem Titel“)
             title.setToolTip("Doppelklick zum Bearbeiten")
             chap.setItem(r, C_TITLE, title)
@@ -911,6 +919,8 @@ class MetadataDialog(QDialog):
 
     def save(self) -> bool:
         """Geänderte Felder/Kapitel sicher speichern (im Hintergrund, mit Fortschrittsanzeige)."""
+        if self._saving:  # zweiter Klick, während das erste Speichern noch läuft
+            return False
         self.commit_open_edit()
         errors = editing.validate(self.values())
         if errors:
@@ -919,29 +929,11 @@ class MetadataDialog(QDialog):
         changes, chapters = self.changed_fields(), self.chapter_edit()
         if not changes and chapters.empty:
             return True
-        progress = QProgressDialog("Speichern …", "", 0, 100, self)
-        progress.setCancelButton(None)  # Abbrechen mittendrin wäre unsicher – dauert nur Sekunden
-        progress.setWindowModality(Qt.WindowModality.WindowModal)
-        progress.setMinimumDuration(300)
-        progress.setWindowTitle("Metadaten speichern")
-        result: dict = {}
-
-        def done(_):
-            result["ok"] = True
-            progress.close()
-
-        def failed(msg):
-            result["error"] = msg
-            progress.close()
-
-        def report(frac, text):
-            progress.setValue(int(frac * 100))
-            progress.setLabelText(text)
-
-        run_in_background(lambda r: editing.save(self.path, changes, chapters, r), done, failed, report)
-        progress.exec()  # blockiert hier nur den Dialog; endet mit done/failed
-        while not result:  # falls der Fortschrittsdialog vorher schloss
-            QGuiApplication.processEvents()
+        self._saving = True
+        try:
+            result = self._run_save(changes, chapters)
+        finally:
+            self._saving = False
         if "error" in result:
             log.error("Speichern fehlgeschlagen: %s", result["error"])
             QMessageBox.warning(self, "Metadaten", f"Speichern fehlgeschlagen – die Datei ist unverändert.\n\n"
@@ -951,13 +943,69 @@ class MetadataDialog(QDialog):
         self.reload_after_save()
         return True
 
+    def _run_save(self, changes: dict[str, str], chapters: editing.ChapterEdit) -> dict:
+        """``editing.save`` im Hintergrund ausführen und warten; Ergebnis ``{"ok": True}`` oder ``{"error": Text}``.
+
+        Gewartet wird auf das **Ergebnis**, nicht auf das Fortschrittsfenster. Früher lief hier
+        ``progress.exec()``, beendet durch ``progress.close()`` im Rückruf. ``QProgressDialog.setValue`` verarbeitet
+        aber selbst Ereignisse: Traf die Fertig-Meldung genau dabei ein (beim letzten ``setValue(100)`` fast
+        immer), ging das Beenden der äußeren Schleife unter macOS verloren, und ``exec()`` wartete endlos. Die Datei war gespeichert, der Dialog hielt sie weiter für ungespeichert, und
+        „Schließen“ fragte immer wieder nach (Rückmeldung zu 0.4.0). Deshalb legen die Rückrufe den Stand nur ab;
+        ein Zeitgeber zeigt ihn an und beendet die Schleife – notfalls beim nächsten Takt noch einmal.
+        """
+        result: dict = {}
+        state = {"value": 0, "text": "Speichern …"}  # letzter Stand, auch bevor das Fenster erscheint
+        progress: QProgressDialog | None = None
+        loop = QEventLoop(self)
+
+        def finish(key, value):
+            result[key] = value
+            loop.quit()
+
+        def report(frac, text):
+            state["value"], state["text"] = int(frac * 100), text
+
+        def tick():
+            if result:
+                loop.quit()
+            elif progress is not None:
+                progress.setLabelText(state["text"])
+                progress.setValue(state["value"])  # verarbeitet Ereignisse, siehe oben
+
+        run_in_background(lambda r: editing.save(self.path, changes, chapters, r),
+                          lambda _: finish("ok", True), lambda msg: finish("error", msg), report)
+        # Meist ist das Speichern sofort fertig: kurz ohne Fenster warten. Eingaben bleiben solange in der
+        # Warteschlange, damit nichts getippt wird, das beim Neuladen verloren ginge.
+        QTimer.singleShot(PROGRESS_DELAY, loop.quit)
+        loop.exec(QEventLoop.ProcessEventsFlag.ExcludeUserInputEvents)
+        if not result:
+            progress = QProgressDialog(state["text"], "", 0, 100, self)
+            progress.setCancelButton(None)  # Abbrechen mittendrin wäre unsicher – dauert nur Sekunden
+            progress.setWindowModality(Qt.WindowModality.WindowModal)
+            progress.setAutoClose(False)  # geschlossen wird nur unten, nie aus einem Rückruf heraus
+            progress.setAutoReset(False)
+            progress.setWindowTitle("Metadaten speichern")
+            progress.setValue(state["value"])
+            timer = QTimer(loop)
+            timer.setInterval(50)
+            timer.timeout.connect(tick)
+            timer.start()
+            progress.show()  # kann schon Ereignisse verarbeiten → Ergebnis danach erneut prüfen
+            while not result:
+                loop.exec()
+            timer.stop()
+            progress.close()
+            progress.deleteLater()
+        loop.deleteLater()
+        return result
+
     def reload_after_save(self) -> None:
         """Nach erfolgreichem Speichern neu laden – abgesichert.
 
         Scheitert das Neuladen, blieben sonst die alten Ausgangswerte stehen: Der Dialog hielte
         die eben gespeicherten Felder weiter für „nicht gespeichert“, und „Speichern“ in der
         Rückfrage schlüge erneut fehl, sodass er sich nur mit „Nicht speichern“ schließen ließ
-        (Rückmeldung zu 0.2.15). Dann wenigstens die Ausgangswerte aus der Datei erneuern und
+        (Rückmeldung zu 0.2.15). Dann wenigstens den angezeigten (= gespeicherten) Stand als Ausgangswerte nehmen und
         den Fehler mit Aufrufstapel protokollieren.
         """
         try:
@@ -966,8 +1014,8 @@ class MetadataDialog(QDialog):
             log.exception("Neuladen nach dem Speichern fehlgeschlagen: %s", self.path.name)
             self._loading = False
             try:
-                self._orig = editing.read_fields(self.path)
-                # Kapiteltabelle: Der angezeigte Stand ist der gespeicherte → als Ausgangsstand übernehmen
+                # Felder und Kapiteltabelle: Der angezeigte Stand ist der gespeicherte → als Ausgangsstand übernehmen
+                self._orig = self.values()
                 self._loading = True
                 for r in range(self.chapters.rowCount()):
                     title = self.chapters.item(r, C_TITLE)
@@ -997,13 +1045,20 @@ class MetadataDialog(QDialog):
         super().keyPressEvent(event)
 
     def done(self, r: int) -> None:  # noqa: D401 – Qt-Methode
-        """Schließen abfangen: bei ungespeicherten Änderungen nachfragen."""
+        """Schließen abfangen: bei ungespeicherten Änderungen nachfragen.
+
+        „Speichern“ in der Rückfrage speichert **und** schließt; offen bleibt der Dialog nur bei „Abbrechen“
+        oder wenn das Speichern nicht geklappt hat (dann kam bereits eine Meldung).
+        """
+        if self._saving:  # Speichern läuft noch – danach geht es normal weiter
+            return
         if self.is_dirty():
             what = self.unsaved_summary()
             log.info("Schließen mit ungespeicherten Änderungen: %s", "; ".join(what))
             ans = QMessageBox.question(
                 self, "Ungespeicherte Änderungen",
-                "Die Änderungen wurden noch nicht gespeichert:\n\n" + "\n".join(f"• {w}" for w in what),
+                "Vor dem Schließen speichern? Geändert, aber noch nicht gespeichert:\n\n"
+                + "\n".join(f"• {w}" for w in what),
                 QMessageBox.StandardButton.Save | QMessageBox.StandardButton.Discard
                 | QMessageBox.StandardButton.Cancel, QMessageBox.StandardButton.Save)
             if ans == QMessageBox.StandardButton.Cancel:

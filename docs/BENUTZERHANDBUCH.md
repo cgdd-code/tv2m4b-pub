@@ -405,6 +405,8 @@ Darunter zeigt **So zeigt es ein Player** Titel, Album und Interpret so, wie sie
 
 **Dateiname und Cover bleiben beim Speichern unverändert**, auch wenn du den Titel änderst. So bleibt die Datei auf dem Server dieselbe und wird beim Abgleich nur ersetzt. Den Cover-Text änderst du mit *Cover gestalten*.
 
+**Schließen mit ungespeicherten Änderungen**: tv2m4b nennt die geänderten Felder und fragt nach. *Speichern* schreibt sie in die Datei und schließt den Dialog, *Nicht speichern* verwirft sie, *Abbrechen* kehrt zum Bearbeiten zurück. Hast du nichts geändert, kommt keine Rückfrage.
+
 Technische Felder (Mediathek-Kennungen, Angaben zum Originalvideo, Kennung der Cover-Daten) sind **nicht** bearbeitbar: Davon hängen die Erkennung „schon im Archiv“, die Serienerkennung und der Cover-Editor ab.
 
 **Alle Felder** – sämtliche Felder der Datei, nur zum Lesen:
