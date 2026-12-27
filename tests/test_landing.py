@@ -59,3 +59,38 @@ def test_public_repo_not_the_private_one():
     assert "https://github.com/cgdd-code/tv2m4b-pub" in PAGE
     assert "https://github.com/cgdd-code/tv2m4b\"" not in PAGE
     assert "https://github.com/cgdd-code/tv2m4b/" not in PAGE
+
+
+def _check_projects():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("check_projects", ROOT / "scripts" / "check_projects.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_footer_projects_have_links_and_slogans():
+    block = re.search(r'<ul class="projects">(.*?)</ul>', PAGE, flags=re.S).group(1)
+    items = re.findall(r'<li data-repo="([^"]+)">(.*?)</li>', block, flags=re.S)
+    assert len(items) >= 4 and PAGE.index('class="projects"') > PAGE.index('class="site-footer"')
+    for name, body in items:
+        assert f'href="https://cgdd-code.github.io/{name}/"' in body
+        assert f'href="https://github.com/cgdd-code/{name}"' in body
+        for lang in ("de", "en"):
+            slogan = re.search(rf'<span class="lang-{lang}">([^<]+)</span>', body).group(1)
+            assert 10 < len(slogan) < 90
+
+
+def test_check_projects_reports_new_and_missing():
+    cp = _check_projects()
+    repos = [{"name": n} for n in cp.footer_projects(PAGE)] + [
+        {"name": "tv2m4b-pub"}, {"name": "geforkt", "isFork": True}, {"name": "alt", "isArchived": True}]
+    assert cp.compare(PAGE, repos) == []
+    new = cp.compare(PAGE, repos + [{"name": "Neues", "description": "Etwas", "homepageUrl": ""}])
+    assert len(new) == 1 and new[0].startswith("NEU") and "Neues – Etwas" in new[0]
+    assert cp.compare(PAGE, repos[1:]) == [f"Nicht mehr öffentlich, aus dem Footer entfernen: {repos[0]['name']}"]
+
+
+def test_own_videos_described_in_both_languages():
+    assert "Eigene Videos und Staffeln" in PAGE and "Your own videos and seasons" in PAGE

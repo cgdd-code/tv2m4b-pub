@@ -322,5 +322,8 @@ def is_generic_title(title: str, episodes: list[Episode]) -> bool:
 def chapter_title(ep: Episode) -> str:
     """Titel für das erste Kapitel einer Folge in einer Serie: ``S1·E2 – Titel``."""
     n = parse_number(ep.title)
-    base = strip_numbering(ep.clean_title) or ep.clean_title
+    base = strip_numbering(ep.clean_title)
+    if n and not base:  # Folge ohne eigenen Titel (eigene Videos): nur die Nummer
+        return n.label
+    base = base or ep.clean_title
     return f"{n.label} – {base}" if n else base

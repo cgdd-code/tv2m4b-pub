@@ -26,6 +26,9 @@ RELEASE_REPO=${RELEASE_REPO:-cgdd-code/tv2m4b-pub}
 "$GH" api "repos/$RELEASE_REPO/git/ref/tags/$TAG" >/dev/null 2>&1 \
   || { echo "Tag $TAG fehlt im Repo $RELEASE_REPO"; exit 1; }
 
+# Projektseite: fehlen im Footer neue Projekte? Nur ein Hinweis, das Release läuft weiter.
+.venv/bin/python scripts/check_projects.py || echo "Hinweis: Footer „Weitere Projekte“ in docs/index.html prüfen."
+
 SHA=$(shasum -a 256 "$DMG" | cut -d' ' -f1)
 NOTES=$(mktemp)
 {

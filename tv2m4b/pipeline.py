@@ -20,6 +20,10 @@ Zwei Hintergrund-Threads arbeiten die Warteliste ab („Pipeline“):
 
 Während Sendung 2 lädt, wird Sendung 1 bereits verarbeitet.
 
+Eigene Videodateien (``Episode.is_local``, seit 0.4.0) durchlaufen dieselben Schritte. Statt
+eines Downloads werden nur Untertitel und Bilder in den Arbeitsordner übernommen; das Video
+wird an seinem Ort gelesen (``_video_path``) und **nie** kopiert, verändert oder gelöscht.
+
 Zustände & Fortsetzen
 ---------------------
 Jede Statusänderung wird sofort in ``<arbeit>/queue.json`` gespeichert. Beim
@@ -62,7 +66,7 @@ from typing import Callable
 from . import chapters as chapmod
 from . import cover as covermod
 from . import chapter_captions, cover_cache, safe_fs
-from . import downloader, encoder, ffmpeg_tools, imaging, mp4chapters, naming, series, subtitles, tagging, webimages
+from . import downloader, encoder, ffmpeg_tools, imaging, local_import, mp4chapters, naming, series, subtitles, tagging, webimages
 from .config import Settings
 from .ffmpeg_tools import Cancelled
 from .models import (
@@ -650,8 +654,18 @@ class QueueStore:
             return any(g.state in (GroupState.WAITING, GroupState.ENCODING) for g in self.groups)
 
 
+def _video_path(store: QueueStore, j: EpisodeJob) -> Path | None:
+    """Videodatei einer Sendung: eigenes Original bzw. Download im Arbeitsordner (``None`` = keins)."""
+    if j.episode.is_local:
+        return Path(j.episode.local_path)
+    return store.job_dir(j) / j.video_file if j.video_file else None
+
+
 def _video_exists(store: QueueStore, j: EpisodeJob) -> bool:
-    return bool(j.video_file) and (store.job_dir(j) / j.video_file).exists()
+    path = _video_path(store, j)
+    if path is None or (j.episode.is_local and not j.assets_done):
+        return False
+    return path.is_file()
 
 
 # ---------------------------------------------------------------------------
@@ -811,6 +825,9 @@ class Pipeline:
         d = self.store.job_dir(j)
         j.state, j.progress, j.error = EpisodeState.DOWNLOADING, 0.0, ""
         self._changed(g, j)
+        if ep.is_local:
+            self._prepare_local(g, j, d)
+            return
 
         if not j.assets_done:
             self._progress(g, j, "Untertitel und Bilder", 0.0)
@@ -837,6 +854,28 @@ class Pipeline:
         j.video_file = target.name
         j.state, j.progress, j.attempts, j.retry_after = EpisodeState.DOWNLOADED, 1.0, 0, 0.0
         log.info("Download fertig: %s", ep.title)
+        self._changed(g, j)
+
+    def _prepare_local(self, g: QueueGroup, j: EpisodeJob, d: Path) -> None:
+        """Eigene Videodatei vorbereiten: Untertitel und Bilder übernehmen, nichts herunterladen."""
+        ep = j.episode
+        video = Path(ep.local_path)
+        if not video.is_file():
+            raise FileNotFoundError(local_import.missing_text(video))
+        if not j.assets_done:
+            self._progress(g, j, "Untertitel und Bilder", 0.0)
+            data = local_import.load_subtitle(ep, d, self.cancel)
+            if data:
+                (d / "subtitle.txt").write_bytes(data)
+                j.subtitle_file = "subtitle.txt"
+            j.web_images = []
+            for i, img in enumerate(local_import.load_images(ep), start=1):
+                name = f"web_{i}.img"
+                (d / name).write_bytes(img)
+                j.web_images.append(name)
+            j.assets_done = True
+        j.state, j.progress, j.attempts, j.retry_after = EpisodeState.DOWNLOADED, 1.0, 0, 0.0
+        log.info("Eigenes Video bereit: %s", ep.title)
         self._changed(g, j)
 
     # -- Verarbeitungs-Thread ----------------------------------------------
@@ -906,10 +945,11 @@ class Pipeline:
         s = self.settings()
         ep = j.episode
         d = self.store.job_dir(j)
-        video = d / j.video_file
-        if not video.exists():
+        video = _video_path(self.store, j)
+        if video is None or not video.is_file():
             j.state = EpisodeState.PENDING
-            raise FileNotFoundError("Videodatei fehlt – wird neu geladen")
+            raise FileNotFoundError(local_import.missing_text(video) if ep.is_local else
+                                    "Videodatei fehlt – wird neu geladen")
         j.state, j.progress, j.error = EpisodeState.PROCESSING, 0.0, ""
         self._changed(g, j)
 
@@ -918,8 +958,13 @@ class Pipeline:
         j.video_info = {
             "duration": round(info.duration, 2), "width": info.width, "height": info.height,
             "video_codec": info.video_codec, "audio_codec": info.audio_codec, "audio_channels": info.audio_channels,
-            "size": video.stat().st_size, "container_tags": info.tags or {},
+            "size": video.stat().st_size,
+            # Eigene Videos: Container-Tags können Privates enthalten (z. B. Aufnahmeort) → weglassen
+            "container_tags": {} if ep.is_local else info.tags or {},
         }
+        if ep.audio_track < len(info.audio_tracks):
+            track = info.audio_tracks[ep.audio_track]
+            j.video_info.update(audio_codec=track.codec, audio_channels=track.channels)
         if not info.audio_codec:
             raise ffmpeg_tools.ToolError("Die Videodatei enthält keine Tonspur")
 
@@ -937,6 +982,7 @@ class Pipeline:
         silences = ffmpeg_tools.extract_audio(
             video, flac, info.duration or ep.duration, s.loudnorm, s.mono, self.cancel,
             lambda f, text: self._progress(g, j, text, f * 0.8), dynamic=s.loudnorm_dynamic,
+            audio_track=ep.audio_track,
         )
         j.audio_file = flac.name
         j.audio_duration = ffmpeg_tools.probe(flac).duration or info.duration
@@ -984,8 +1030,10 @@ class Pipeline:
         if quota > 0:
             j.cover_frames = self._extract_frames(g, j, video, d, j.audio_duration, quota)
 
-        # Video sofort löschen, Zwischenbilder aufräumen.
-        video.unlink(missing_ok=True)
+        # Heruntergeladenes Video sofort löschen, Zwischenbilder aufräumen. Eigene Videos bleiben
+        # unangetastet; gelöscht wird zur Sicherheit ohnehin nur innerhalb des Arbeitsordners.
+        if not ep.is_local and safe_fs.is_inside(video, d):
+            video.unlink(missing_ok=True)
         for p in d.glob("shot_*.png"):
             p.unlink(missing_ok=True)
         (d / "cover_alt.png").unlink(missing_ok=True)
@@ -1193,7 +1241,8 @@ class Pipeline:
         wird der Folgenbereich angehängt („Doku & Reportage – Folgen 1–2“).
         """
         eps = [j.episode for j in g.jobs]
-        if not series.is_generic_title(g.title, eps):
+        # Eigene Videos: Der Titel „Serie – Staffel 1“ stammt aus dem Import-Dialog und ist gewollt
+        if all(e.is_local for e in eps) or not series.is_generic_title(g.title, eps):
             return g.title
         name = series.series_name(eps)
         if name and not series.is_generic_title(name, eps):
@@ -1215,7 +1264,8 @@ class Pipeline:
         """
         jobs = g.jobs
         first = jobs[0].episode
-        channels = ", ".join(dict.fromkeys(j.episode.channel for j in jobs if j.episode.channel))
+        channels = ", ".join(dict.fromkeys(
+            j.episode.channel for j in jobs if j.episode.channel and j.episode.channel != local_import.DEFAULT_AUTHOR))
         nums = [series.parse_number(j.episode.title) for j in jobs]
         is_ad = any(j.episode.is_audio_description for j in jobs)
 
@@ -1266,7 +1316,7 @@ class Pipeline:
         else:
             subtitle = ""
             title = first.title
-            footer = " · ".join(x for x in (first.topic, first.channel) if x)
+            footer = " · ".join(x for x in (first.topic, channels) if x)
             badge = nums[0].label if nums[0] else ""
         return covermod.CoverContent(title=title, topic=first.topic, subtitle=subtitle, footer=footer,
                                      badge=badge, is_ad=is_ad, sources=sources, collage=collage)

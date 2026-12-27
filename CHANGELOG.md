@@ -1,8 +1,17 @@
 # Änderungen an tv2m4b
 
-## Unveröffentlicht
+## 0.4.0 – 27.12.2026
+
+### Neu
+- **Eigene Videos importieren**: Aus eigenen Videodateien und ganzen Staffeln (MP4, MKV, MOV, AVI, TS …) werden Hörbücher. Dateien oder Ordner in die Warteliste ziehen, *Eigene Videos …* klicken oder ⌘O. tv2m4b erkennt Serie, Staffel und Folge am Namen, schlägt je Staffel ein Hörbuch vor, wählt die passende Tonspur (Hörfassung, dann Deutsch) und nutzt Untertitel und Bilder neben dem Video. Die Originale werden nur gelesen, nie kopiert, verändert oder gelöscht. Kopiergeschützte Dateien werden nicht verarbeitet.
+
+### Behoben
+- **Audiobookshelf ab 2.39 und 3.x: Ersetzen vorhandener Hörbücher** scheiterte (HTTP 409 bzw. 403), weil der Server dafür jetzt eine ausdrückliche Angabe und die Rechte *Ändern* und *Löschen* verlangt. Der Upload-Benutzer bekommt diese Rechte – weiterhin nur in der tv2m4b-Bibliothek; vorhandene Upload-Benutzer stellt tv2m4b beim nächsten Ersetzen selbst um. Neue Hörbücher waren nicht betroffen. Das in Version 3 entfernte „legacy API token“ hat tv2m4b nie benutzt.
+- Dateinamen: Aus „Serie – Staffel 1“ wird `Serie_Staffel-1` statt `Serie_–-Staffel-1` (gilt für neue Hörbücher).
+- Text aus anderen Programmen auf die Warteliste gezogen verschiebt nichts mehr.
 
 ### Dokumentation
+- **Projektseite**: eigene Videos und Staffeln; in der Fußzeile dezent die weiteren Projekte von cgdd-code. `scripts/check_projects.py` prüft, ob dort Projekte fehlen.
 - **Projektseite** für GitHub Pages in `docs/` (`index.html`, `styles.css`, `assets/`). Deutsch und Englisch, Hell/Dunkel, ohne externe Skripte. Die Galerie zeigt echte Screenshots der App (hell/dunkel), darin nur erfundene Titel und Perlin-Rauschen als Bilder – deutlich als Platzhalter gekennzeichnet. Veröffentlichen: Settings → Pages → Branch `main`, Ordner `/docs` → https://cgdd-code.github.io/tv2m4b-pub/
 - **Projektseite überarbeitet**: für Anwender geschrieben (kürzere Texte, drei Schritte, Funktionen mit Symbolen, Beispiel-Cover mit Kapitelliste im Kopf), Quellcode-Start nur noch eingeklappt „Für Entwickler“.
 - **Screenshots** (`scripts/make_screenshots.py`): Bilder sind jetzt Perlin-Rauschen statt gezeichneter Landschaften; unter jedem Bild steht eine Platzhalter-Leiste. Neu `--landing` für die Kopien der Projektseite (`docs/assets/screens/`).

@@ -19,7 +19,7 @@ Aktionen
 --------
 * ``new``      – noch nicht auf dem Server → hochladen, warten bis ABS es kennt, Metadaten setzen.
 * ``update``   – lokal geändert (oder auf dem Server verändert) → an Ort und Stelle ersetzen
-  (``/api/upload`` überschreibt die Datei; ID, Hörfortschritt, Lesezeichen bleiben),
+  (``/api/upload`` mit ``overwrite=true`` ersetzt die Datei; ID, Hörfortschritt, Lesezeichen bleiben),
   neu einlesen, Metadaten/Kapitel/Cover setzen.
 * ``current``  – nichts zu tun.
 * ``recreate`` – vorhanden, aber nicht an Ort und Stelle ersetzbar (liegt als einzelne Datei
@@ -358,7 +358,7 @@ def execute(client: AbsClient, library_id: str, folder_id: str, plan: list[PlanI
                 client.delete_item(p.item["id"])
             if p.action == "update":
                 parts = parts_from_rel_path(p.item.get("relPath", ""))
-                uploader.upload(library_id, folder_id, p.path, *parts, progress=prog, cancel=cancel)
+                uploader.upload(library_id, folder_id, p.path, *parts, progress=prog, cancel=cancel, overwrite=True)
                 item_id = p.item["id"]
                 client.scan_item(item_id)
             else:  # neu (oder nach dem Löschen)

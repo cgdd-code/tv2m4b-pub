@@ -15,6 +15,7 @@ from ..logging_setup import current_log_file, setup_logging
 from ..pipeline import Event, Pipeline, QueueStore
 from ..tagging import read_mvw_ids
 from .archive_tab import ArchiveTab
+from .import_dialog import ImportDialog
 from .queue_tab import QueueTab
 from .search_tab import SearchTab
 from .settings_tab import SettingsTab
@@ -62,7 +63,7 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self.search_tab, "Suche", "search",
                          "Sendungen in den Mediatheken finden und für die Warteliste vormerken.")
         self.tabs.addTab(self.queue_tab, "Warteliste", "queue",
-                         "Vorgemerkte Sendungen herunterladen und in Hörbücher umwandeln.")
+                         "Vorgemerkte Sendungen und eigene Videos in Hörbücher umwandeln.")
         self.tabs.addTab(self.archive_tab, "Archiv", "archive",
                          "Fertige Hörbücher bearbeiten und zur Veröffentlichung freigeben.")
         self.tabs.addSection("Veröffentlichen")
@@ -80,6 +81,7 @@ class MainWindow(QMainWindow):
         self.queue_tab.stop_requested.connect(self.pipeline.stop)
         self.queue_tab.retry_requested.connect(self.retry)
         self.queue_tab.retry_groups_requested.connect(self.retry)
+        self.queue_tab.import_requested.connect(self.import_videos)
         self.queue_tab.status.connect(self._status)
         self.queue_tab.search_requested.connect(self._search_for)
         self.queue_tab.counts_changed.connect(self._update_queue_badge)
@@ -99,6 +101,10 @@ class MainWindow(QMainWindow):
 
         # Menü
         m = self.menuBar().addMenu("Ablage")
+        self.import_action = QAction("Eigene Videos importieren …", self)
+        self.import_action.setShortcut(QKeySequence.StandardKey.Open)  # ⌘O
+        self.import_action.triggered.connect(lambda: self.import_videos([]))
+        m.addAction(self.import_action)
         act = QAction("Protokoll anzeigen", self)
         act.setShortcut(QKeySequence("Ctrl+L"))
         act.triggered.connect(lambda: LogDialog(current_log_file(), self).exec())
@@ -183,6 +189,18 @@ class MainWindow(QMainWindow):
         if skipped:
             msg += f" ({skipped} waren schon in der Warteliste)"
         self._status(msg)
+
+    def import_videos(self, paths: list) -> None:
+        """Eigene Videodateien importieren (Knopf, ⌘O oder Finder-Drop auf die Warteliste)."""
+        dlg = ImportDialog(paths, self.store.queued_episode_ids(), self._archived_ids, self)
+        accepted, books = dlg.exec(), dlg.result_books()
+        dlg.deleteLater()
+        if not accepted:
+            return
+        added = sum(bool(self.store.add_group(title, episodes)) for title, episodes in books)
+        self.tabs.setCurrentWidget(self.queue_tab)
+        self.queue_tab.refresh()
+        self._status(f"{added} Hörbuch/Hörbücher aus eigenen Videos zur Warteliste hinzugefügt")
 
     def _save_cover_style(self, style_json: str):
         """Standard-Coverstil für neue Hörbücher in der INI-Datei speichern."""

@@ -101,6 +101,9 @@ class FakeServer:
                 return httpx.Response(413, text="Payload Too Large")
             if not me["permissions"].get("upload"):
                 return httpx.Response(403)
+            if b'name="overwrite"' in req.content and not (me["permissions"].get("update") and
+                                                           me["permissions"].get("delete")):
+                return httpx.Response(403)  # seit ABS v2.39
             self.uploads.append((host, me["username"], size))
             return httpx.Response(200)
         return httpx.Response(404 if admin else 403)
@@ -130,7 +133,7 @@ def test_api_upload_user_rights_keys_and_cloudflare(server: FakeServer):
         u = c.create_upload_user("tv2m4b-upload", ["lib"])
         assert u["isActive"] and u["type"] == "user" and u["librariesAccessible"] == ["lib"]
         p = u["permissions"]
-        assert p["upload"] and not p["download"] and not p["update"] and not p["delete"] and not p["accessAllLibraries"]
+        assert p["upload"] and p["update"] and p["delete"] and not p["download"] and not p["accessAllLibraries"]
         assert len(server.users[u["id"]]["pw"]) >= 32  # Zufallskennwort, nirgends gespeichert
         assert c.find_user("TV2M4B-upload")["id"] == u["id"]  # Groß/Klein egal
         u = c.grant_upload(c.find_user("tv2m4b-upload"), ["lib2"])
@@ -290,3 +293,29 @@ def test_transfer_routes_big_files_over_direct_address(qapp, server: FakeServer,
         with pytest.raises(AbsError, match="413"):
             up.upload("lib", "fo", big, "A", None, "gross")
     assert server.uploads[-1][:2] == (MAIN, "tv2m4b-upload")  # klein: über Cloudflare, mit Upload-Benutzer
+
+
+def test_old_upload_user_gets_replace_rights(qapp, server: FakeServer, tmp_path: Path):
+    """Upload-Benutzer von vor 0.4.0 (nur hochladen): Ersetzen scheitert mit Erklärung, tv2m4b ergänzt die Rechte."""
+    from tv2m4b.gui.abs_tab import AbsTab
+
+    s = settings_for(tmp_path, "A")
+    f = tmp_path / "buch.m4b"
+    f.write_bytes(b"x" * 100)
+    with AbsClient.connect(MAIN, "ADMIN") as c:
+        u = c.create_upload_user("tv2m4b-upload", ["lib"])
+        server.users[u["id"]]["permissions"].update(update=False, delete=False)
+        key, _ = c.create_key_for(u["id"], "x")
+        s.abs_upload_user = "tv2m4b-upload"
+        with AbsClient.connect(DIRECT, key) as up:
+            up.upload("lib", "fo", f, "A", None, "buch")  # neu: geht auch ohne die Rechte
+            with pytest.raises(AbsError, match="Ändern.*Löschen"):
+                up.upload("lib", "fo", f, "A", None, "buch", overwrite=True)
+            AbsTab._ensure_replace_rights(c, s)
+            up.upload("lib", "fo", f, "A", None, "buch", overwrite=True)
+        perms = server.users[u["id"]]["permissions"]
+        assert perms["update"] and perms["delete"] and not perms["download"] and not perms["accessAllLibraries"]
+        # Ein Admin-Konto wird nie umgestellt
+        s.abs_upload_user = "admin"
+        AbsTab._ensure_replace_rights(c, s)
+        assert server.users["u0"]["permissions"] == {"upload": True}

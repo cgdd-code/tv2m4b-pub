@@ -41,8 +41,8 @@ DISCLAIMER = (
     "Fahrlässigkeit und Schäden aus der Verletzung von Leben, Körper oder Gesundheit.",
     "tv2m4b ist ein privates Hobbyprojekt und steht in keiner Verbindung zu den Rundfunkanstalten "
     "(z. B. ARD, ZDF, ORF, SRF, ARTE, 3sat), zu MediathekViewWeb, Audiobookshelf oder Apple.",
-    "Die Inhalte der Mediatheken sind urheberrechtlich geschützt. Die erzeugten Hörbücher sind nur "
-    "für den privaten Gebrauch bestimmt und dürfen nicht weitergegeben oder veröffentlicht werden. "
+    "Die Inhalte der Mediatheken und meist auch eigene Filmdateien sind urheberrechtlich geschützt. "
+    "Die erzeugten Hörbücher sind nur für den privaten Gebrauch bestimmt und dürfen nicht weitergegeben oder veröffentlicht werden. "
     "Für die Einhaltung der geltenden Gesetze ist jede Nutzerin und jeder Nutzer selbst verantwortlich.",
 )
 
@@ -51,7 +51,8 @@ DISCLAIMER = (
 PRIVACY = (
     "tv2m4b sammelt keine Nutzungsdaten und sendet nichts an den Entwickler – es gibt keine Telemetrie. "
     "Verbindungen entstehen nur für die eigentliche Arbeit: Suchanfragen gehen an MediathekViewWeb "
-    "(mediathekviewweb.de), Downloads an die Server der Sender. Ist in den Einstellungen eine andere "
+    "(mediathekviewweb.de), Downloads an die Server der Sender. Eigene Videos, die du importierst, "
+    "bleiben auf deinem Mac und werden nur gelesen. Ist in den Einstellungen eine andere "
     "Namensauflösung gewählt, fragt tv2m4b bei Cloudflare (1.1.1.1) bzw. Quad9 (9.9.9.9) nach den "
     "Adressen der Server. Nur wenn du es einrichtest, verbindet sich tv2m4b mit deinem eigenen "
     "WebDAV- oder Audiobookshelf-Server; Passwörter und Schlüssel liegen im macOS-Schlüsselbund "

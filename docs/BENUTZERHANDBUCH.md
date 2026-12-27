@@ -2,7 +2,7 @@
 
 **Hörbuchgenerator aus Fernsehsendungen des öffentlich-rechtlichen Rundfunks**
 
-tv2m4b sucht Sendungen in den Mediatheken von ARD, ZDF, ORF, SRF, 3sat, ARTE und vielen weiteren Sendern und macht daraus kompakte Hörbücher im Format **M4B**. Die Hörbücher enthalten Kapitel mit Namen und Bildern, ein Cover und ausführliche Metadaten. Besonders geeignet sind **Hörfassungen** (Audiodeskription): Dort beschreibt eine Sprecherin oder ein Sprecher zusätzlich das Bildgeschehen.
+tv2m4b sucht Sendungen in den Mediatheken von ARD, ZDF, ORF, SRF, 3sat, ARTE und vielen weiteren Sendern und macht daraus kompakte Hörbücher im Format **M4B**. Die Hörbücher enthalten Kapitel mit Namen und Bildern, ein Cover und ausführliche Metadaten. Besonders geeignet sind **Hörfassungen** (Audiodeskription): Dort beschreibt eine Sprecherin oder ein Sprecher zusätzlich das Bildgeschehen. Auch [eigene Videodateien](#eigene-videos-importieren) und ganze Staffeln lassen sich umwandeln.
 
 > Die Inhalte der Mediatheken sind urheberrechtlich geschützt. Die Hörbücher sind nur für den privaten Gebrauch bestimmt.
 
@@ -120,6 +120,38 @@ Jede Sendung wird zunächst ein **eigenes Hörbuch**. Mehrere Folgen fasst du an
 
 Die Filter unter der Senderauswahl stehen in zwei Zeilen: Laufzeit, *auch in Beschreibung suchen*, *Dubletten ausblenden*, *Hörfassungen zuerst* und *nur Hörfassungen*.
 
+### Eigene Videos importieren
+
+Auch eigene Videodateien – einzelne Filme oder ganze Staffeln – werden zu Hörbüchern. So geht's:
+
+1. Dateien oder Ordner aus dem Finder auf die **Warteliste ziehen**. Oder dort **Eigene Videos …** klicken (auch *Ablage → Eigene Videos importieren …*, ⌘O) und **Dateien wählen …** bzw. **Ordner wählen …**. Ordner werden mit allen Unterordnern durchsucht.
+2. tv2m4b prüft die Dateien und zeigt einen **Vorschlag**: oben jeweils das Hörbuch, darunter seine Folgen.
+3. Vorschlag ansehen, bei Bedarf ändern und **Zur Warteliste hinzufügen**. Danach läuft alles wie bei Sendungen aus den Mediatheken ([Abschnitt 4](#4-warteliste-und-abarbeitung)).
+
+> **Deine Videos bleiben unangetastet.** tv2m4b liest sie nur an ihrem Ort – sie werden nicht kopiert, verändert oder gelöscht, auch nicht beim Entfernen aus der Warteliste. Lass externe Laufwerke deshalb angeschlossen, bis die Hörbücher fertig sind.
+
+**Formate**: MP4, M4V, MKV, MOV, AVI, TS, M2TS, WebM, MPG, WMV und einige mehr. **Kopiergeschützte** Dateien (z. B. im iTunes Store gekaufte Filme) kann tv2m4b nicht verarbeiten; sie stehen mit Dateien ohne Tonspur unter *Nicht verwendbar*.
+
+**Im Vorschlag ändern:**
+
+* **Häkchen**: Nur Angehaktes wird übernommen. Was schon im Archiv liegt, ist abgewählt; was schon in der Warteliste steht, ist gesperrt. Eine Datei wird am Inhalt erkannt, auch wenn sie inzwischen anders heißt.
+* **Titel** von Hörbuch und Folgen sowie die **Serie** (in der Hörbuch-Zeile): Doppelklick.
+* **Reihenfolge** der Folgen: **Nach oben / Nach unten** oder ⌥↑/⌥↓.
+* **Je Staffel ein Hörbuch** (Vorgabe) fasst die Folgen einer Staffel zusammen. Ohne Häkchen wird jede Datei ein eigenes Hörbuch. Filme bleiben immer einzeln.
+* **Tonspur**: Hat ein Video mehrere, nimmt tv2m4b die deutsche Hörfassung (Audiodeskription), sonst Deutsch, sonst die Standardspur. Du kannst je Datei eine andere wählen.
+* **Autor/Quelle** (Vorgabe „Eigene Videos“): steht im Hörbuch als Interpret und in Audiobookshelf als Autor, z. B. der Sender oder das Studio.
+
+**So erkennt tv2m4b Serie, Staffel und Folge** – am Namen der Datei und des Ordners:
+
+| Beispiel | Ergebnis |
+|---|---|
+| `Die Küste/Staffel 1/02 - Der Sturm.mkv` | Serie „Die Küste“, Staffel 1, Folge 2, „Der Sturm“ |
+| `Die.Küste.S01E02.Der.Sturm.1080p.mkv` | ebenso; technische Zusätze entfallen |
+| `Die Küste - 1x02 - Der Sturm.mp4` | ebenso |
+| `Ein Sommer (2019).mkv` | einzelner Film „Ein Sommer (2019)“ |
+
+**Kapitelnamen und Cover**: Liegt neben dem Video eine Untertiteldatei mit demselben Namen (`Film.srt`, `Film.de.srt`, auch `.vtt`, `.ttml`, `.xml`), nutzt tv2m4b sie für die Kapitelnamen, sonst eingebettete Untertitel. Untertitel, die nur als Bilder gespeichert sind (DVD, Blu-ray), lassen sich nicht auswerten. Als Cover-Grundlage dient ein Bild neben dem Video (`Film.jpg`, `poster.jpg`, `cover.jpg` oder `folder.jpg`), sonst ein Standbild. Kapitelmarken aus dem Video werden nicht übernommen.
+
 ## 4. Warteliste und Abarbeitung
 
 Bereich **Warteliste**: Fett gedruckt und mit einem Buch-Symbol sind die Hörbücher, darunter stehen jeweils ihre Sendungen. **Aus allen Sendungen eines Hörbuchs entsteht eine m4b-Datei.**
@@ -139,7 +171,7 @@ Jede Zeile hat ein Häkchen (Klick auf das Kästchen oder Leertaste). Das Häkch
 | Knopf | Wirkung |
 |---|---|
 | **Zu einem Hörbuch zusammenführen** | Die angehakten Sendungen werden zu **einem neuen Hörbuch**, auch wenn sie aus verschiedenen Hörbüchern stammen. Du vergibst einen Titel. Nicht angehakte Folgen bleiben in ihren bisherigen Hörbüchern. Leer gewordene Hörbücher verschwinden. |
-| **Entfernen** (rot) | Angehakte Sendungen aus der Warteliste löschen (fertige Hörbücher bleiben im Archiv) |
+| **Entfernen** (rot) | Angehakte Sendungen aus der Warteliste löschen (fertige Hörbücher bleiben im Archiv, eigene Videodateien an ihrem Ort) |
 | **Wiederholen** | Fehlgeschlagene Einträge der betroffenen Hörbücher neu versuchen |
 | **Alle anhaken / Keine** | Alle Häkchen setzen bzw. entfernen |
 
@@ -149,6 +181,7 @@ Jede Zeile hat ein Häkchen (Klick auf das Kästchen oder Leertaste). Das Häkch
 |---|---|
 | **Serien erkennen …** | Findet Folgen derselben Serie und schlägt Hörbücher in der richtigen Reihenfolge vor (Vorschau, siehe unten) |
 | **Rückgängig** (⌘Z) | Nimmt die letzte Änderung der Warteliste zurück (Zusammenführen, Verschieben, Entfernen, Serien …), auch mehrfach hintereinander |
+| **Eigene Videos …** (⌘O) | Eigene Videodateien oder ganze Staffeln hinzufügen, siehe [Eigene Videos importieren](#eigene-videos-importieren) |
 
 ### Reihenfolge ändern (Ziehen mit der Maus)
 
@@ -182,7 +215,7 @@ Die **Vorschau** zeigt je Serie die vorgeschlagene Reihenfolge, bevor etwas ver�
 Ein Rechtsklick wirkt auf die **angehakten** Sendungen. Ist nichts angehakt, wirkt er auf die Zeile unter der Maus; bei einem Hörbuch auf alle seine Sendungen.
 
 * Zu einem Hörbuch zusammenführen · In Einzel-Hörbücher aufteilen · Wiederholen · Entfernen
-* Serien erkennen … · Rückgängig
+* Eigene Videos importieren … · Serien erkennen … · Rückgängig
 * Umbenennen … (bei einem Hörbuch) · Nach oben / Nach unten (Hörbücher oder Folgen innerhalb eines Hörbuchs)
 * Fertige Datei im Finder zeigen (bei fertigen Hörbüchern) · Anhaken · Titel kopieren
 * Alle anhaken · Keine anhaken · Fertige ausblenden
@@ -191,8 +224,8 @@ Hörbücher, die gerade geladen oder kodiert werden, und fertige Hörbücher las
 
 **Was passiert bei der Abarbeitung?** Für jede Sendung:
 
-1. **Download**: Untertitel (falls vorhanden), die drei größten Bilder der Mediathek-Seite und das Video in der **kleinsten verfügbaren Qualität**.
-2. **Aufbereitung**: Der Ton wird ausgelesen und in der Lautstärke angeglichen. Danach werden Kapitel berechnet und Kapitelbilder aus dem Video geschnitten. **Das Video wird sofort gelöscht.**
+1. **Download**: Untertitel (falls vorhanden), die drei größten Bilder der Mediathek-Seite und das Video in der **kleinsten verfügbaren Qualität**. Bei eigenen Videos entfällt der Download; nur Untertitel und Bilder werden übernommen.
+2. **Aufbereitung**: Der Ton wird ausgelesen und in der Lautstärke angeglichen. Danach werden Kapitel berechnet und Kapitelbilder aus dem Video geschnitten. **Das heruntergeladene Video wird sofort gelöscht** (eigene Videos nie).
 3. **Hörbuch erstellen**, sobald alle Folgen eines Hörbuchs aufbereitet sind: Kodierung als HE-AAC, Kapitel mit Bildern, Cover, Metadaten. Danach landet die Datei im Archiv.
 
 Während eine Sendung lädt, wird die vorherige schon verarbeitet.
@@ -524,14 +557,14 @@ Bereich **Audiobookshelf**: Verbindung zu einem [Audiobookshelf](https://www.aud
 
 **Upload-User und Upload-Adresse (für Hörbücher über 100 MB hinter Cloudflare)**
 
-Läuft der Server hinter **Cloudflare** (z. B. über einen Cloudflare-Tunnel), lässt Cloudflare höchstens **100 MB je Upload** durch (Tarife Free/Pro; Business 200 MB, Enterprise 500 MB). Hörbücher ab etwa 4 Stunden kämen nicht an. tv2m4b erkennt Cloudflare automatisch. Abhilfe ohne Aufteilen der Hörbücher: Uploads über eine **zweite Adresse am Cloudflare vorbei** – etwa die IP des Servers im Heimnetz oder per VPN – mit einem eigenen **Upload-Benutzer**, der **nur hochladen** darf.
+Läuft der Server hinter **Cloudflare** (z. B. über einen Cloudflare-Tunnel), lässt Cloudflare höchstens **100 MB je Upload** durch (Tarife Free/Pro; Business 200 MB, Enterprise 500 MB). Hörbücher ab etwa 4 Stunden kämen nicht an. tv2m4b erkennt Cloudflare automatisch. Abhilfe ohne Aufteilen der Hörbücher: Uploads über eine **zweite Adresse am Cloudflare vorbei** – etwa die IP des Servers im Heimnetz oder per VPN – mit einem eigenen **Upload-Benutzer**, der nur in der tv2m4b-Bibliothek Hörbücher **hochladen und ersetzen** darf.
 
 * **Upload-User erzeugen …** (unter *Anmeldung*) öffnet die Einrichtung. Daneben zeigt ein **grüner Punkt**: Upload-Benutzer eingerichtet, Upload-Adresse erreichbar, Uploads laufen darüber. **Grau**: eingerichtet, aber die Upload-Adresse ist gerade nicht erreichbar oder noch nicht geprüft. Kein Punkt: nicht eingerichtet.
-* **Upload-Benutzer auf dem Server** (Vorgabe „tv2m4b-upload“): **Prüfen** zeigt, ob es ihn schon gibt und welche Rechte er hat. **Anlegen** legt ihn an – Rechte: nur hochladen, nur die tv2m4b-Bibliothek, nichts herunterladen, ändern oder löschen. Sein Kennwort ist zufällig und wird nirgends gespeichert; tv2m4b braucht es nicht. **Kennwort ändern …** brauchst du nur, wenn du dich selbst als dieser Benutzer anmelden möchtest.
+* **Upload-Benutzer auf dem Server** (Vorgabe „tv2m4b-upload“): **Prüfen** zeigt, ob es ihn schon gibt und welche Rechte er hat. **Anlegen** legt ihn an – Rechte: hochladen, ändern und löschen, aber nur in der tv2m4b-Bibliothek; herunterladen darf er nichts. *Ändern* und *Löschen* verlangt Audiobookshelf seit Version 2.39, um ein vorhandenes Hörbuch zu ersetzen. Einen Upload-Benutzer aus tv2m4b 0.3.5 oder älter stellt tv2m4b beim nächsten Ersetzen automatisch um. Sein Kennwort ist zufällig und wird nirgends gespeichert; tv2m4b braucht es nicht. **Kennwort ändern …** brauchst du nur, wenn du dich selbst als dieser Benutzer anmelden möchtest.
 * **Mehrere Rechner**: Der Upload-Benutzer liegt auf dem Server und wird geteilt; jeder Rechner bekommt einen **eigenen Schlüssel** („tv2m4b-upload (Rechnername)“). Auf einem weiteren Rechner (dort mit deinem Admin-Konto angemeldet) wählst du **Schlüssel für diesen Rechner erneuern** – der vorhandene Benutzer wird gefunden, ein Kennwort ist nicht nötig. *Erneuern* ersetzt nur den Schlüssel des eigenen Rechners. Die Liste **Schlüssel der Rechner** zeigt alle Schlüssel des Upload-Benutzers; **Ausgewählten Schlüssel löschen** sperrt z. B. einen alten Rechner aus.
 * **Upload-Benutzer auf dem Server löschen …** betrifft **alle** Rechner (deutliche Rückfrage); **Diesen Rechner abmelden** löscht nur den eigenen Schlüssel. Hörbücher bleiben in beiden Fällen erhalten.
 * **Upload-Adresse** (je Rechner eigene, z. B. `http://192.168.1.10:13378`), dann **Prüfen und speichern**: tv2m4b prüft, ob dort **derselbe Server** antwortet und der Upload-Benutzer die Zielbibliothek sieht. Leer = Uploads über die Hauptadresse.
-* **http** ist möglich, aber mit Rückfrage und rotem Warnband: Der Schlüssel des Upload-Benutzers geht bei jedem Upload im Klartext mit. Nur im Heimnetz oder per VPN verwenden. Wird er mitgelesen, kann damit nur in die tv2m4b-Bibliothek hochgeladen werden. Bei **https** mit eigenem Zertifikat wird – wie bei der Hauptadresse – der Fingerabdruck bestätigt.
+* **http** ist möglich, aber mit Rückfrage und rotem Warnband: Der Schlüssel des Upload-Benutzers geht bei jedem Upload im Klartext mit. Nur im Heimnetz oder per VPN verwenden. Wird er mitgelesen, lassen sich damit Hörbücher in der tv2m4b-Bibliothek hochladen, ändern und löschen – die übrigen Bibliotheken sind geschützt, und deine Originale liegen im Archiv auf dem Mac. Bei **https** mit eigenem Zertifikat wird – wie bei der Hauptadresse – der Fingerabdruck bestätigt.
 * **Beim Übertragen**: Ist die Upload-Adresse erreichbar, laufen **alle Uploads** darüber. Ist sie nicht erreichbar (z. B. unterwegs), gehen Hörbücher bis zur **Upload-Grenze** (einstellbar, Vorgabe 100 MB) über die Hauptadresse – ebenfalls mit dem Upload-Benutzer –, größere zeigen *⏸ zu groß für den Weg über Cloudflare* und werden beim nächsten Mal übertragen, wenn die Upload-Adresse erreichbar ist. Einlesen, Metadaten, Kapitel und Cover laufen immer über die Hauptadresse.
 * Wechselst du die Zielbibliothek, bekommt der Upload-Benutzer dort automatisch zusätzlich Upload-Rechte (Rechte anderer Rechner bleiben).
 
@@ -626,7 +659,7 @@ Die Einstellungen zeigen außerdem Version, Projektseite und Lizenz in der Karte
 
 ### Datenschutz
 
-tv2m4b sammelt keine Nutzungsdaten und sendet nichts an den Entwickler – es gibt keine Telemetrie. Verbindungen entstehen nur für die eigentliche Arbeit: Suchanfragen gehen an MediathekViewWeb (mediathekviewweb.de), Downloads an die Server der Sender. Ist in den Einstellungen eine andere Namensauflösung gewählt, fragt tv2m4b bei Cloudflare (1.1.1.1) bzw. Quad9 (9.9.9.9) nach den Adressen der Server. Nur wenn du es einrichtest, verbindet sich tv2m4b mit deinem eigenen WebDAV- oder Audiobookshelf-Server; Passwörter und Schlüssel liegen im macOS-Schlüsselbund (oder auf Wunsch in der Einstellungsdatei). Protokolle bleiben auf deinem Mac.
+tv2m4b sammelt keine Nutzungsdaten und sendet nichts an den Entwickler – es gibt keine Telemetrie. Verbindungen entstehen nur für die eigentliche Arbeit: Suchanfragen gehen an MediathekViewWeb (mediathekviewweb.de), Downloads an die Server der Sender. Eigene Videos, die du importierst, bleiben auf deinem Mac und werden nur gelesen. Ist in den Einstellungen eine andere Namensauflösung gewählt, fragt tv2m4b bei Cloudflare (1.1.1.1) bzw. Quad9 (9.9.9.9) nach den Adressen der Server. Nur wenn du es einrichtest, verbindet sich tv2m4b mit deinem eigenen WebDAV- oder Audiobookshelf-Server; Passwörter und Schlüssel liegen im macOS-Schlüsselbund (oder auf Wunsch in der Einstellungsdatei). Protokolle bleiben auf deinem Mac.
 
 ### Haftungsausschluss
 
@@ -634,7 +667,7 @@ tv2m4b wird kostenlos und ohne jede Gewährleistung bereitgestellt. Die Nutzung 
 
 tv2m4b ist ein privates Hobbyprojekt und steht in keiner Verbindung zu den Rundfunkanstalten (z. B. ARD, ZDF, ORF, SRF, ARTE, 3sat), zu MediathekViewWeb, Audiobookshelf oder Apple.
 
-Die Inhalte der Mediatheken sind urheberrechtlich geschützt. Die erzeugten Hörbücher sind nur für den privaten Gebrauch bestimmt und dürfen nicht weitergegeben oder veröffentlicht werden. Für die Einhaltung der geltenden Gesetze ist jede Nutzerin und jeder Nutzer selbst verantwortlich.
+Die Inhalte der Mediatheken und meist auch eigene Filmdateien sind urheberrechtlich geschützt. Die erzeugten Hörbücher sind nur für den privaten Gebrauch bestimmt und dürfen nicht weitergegeben oder veröffentlicht werden. Für die Einhaltung der geltenden Gesetze ist jede Nutzerin und jeder Nutzer selbst verantwortlich.
 
 ### Vibe Coding
 
@@ -650,13 +683,17 @@ Der Quellcode von tv2m4b steht unter der MIT-Lizenz (Datei LICENSE). Die fertige
 |---|---|
 | „Werkzeuge fehlen“ beim Start | Nur in der Entwicklungsumgebung möglich: `scripts/fetch_ffmpeg.sh` ausführen |
 | ORF- oder SRF-Sendung schlägt fehl (HTTP 403) | Geosperre: Die Sendung ist nur in Österreich bzw. der Schweiz abrufbar |
-| Keine Kapitelnamen | Die Sendung hat keine Untertitel. Kapitel heißen dann „Kapitel n (Zeit)“ |
+| Keine Kapitelnamen | Die Sendung bzw. das Video hat keine (lesbaren) Untertitel. Kapitel heißen dann „Kapitel n (Zeit)“ |
 | Cover zeigt ein Standbild | Die Mediathek-Seite lieferte keine verwertbaren Bilder |
 | WebDAV: Anmeldung fehlgeschlagen | Benutzername bzw. App-Passwort prüfen |
 | Audiobookshelf: „keine Admin-Rechte“ | tv2m4b braucht ein Konto mit Admin-Rechten (API-Schlüssel, Bibliothek anlegen). In Audiobookshelf unter *Einstellungen → Benutzer* prüfen. |
 | Audiobookshelf: „keine Berechtigung (HTTP 401)“ | API-Schlüssel in Audiobookshelf gesperrt oder gelöscht → im Bereich Audiobookshelf neu anmelden. |
 | Audiobookshelf: Bibliothek anlegen – „Invalid folder directory“ | Der Server darf dort keinen Ordner anlegen. Anderen Ort wählen (siehe [Audiobookshelf](#8-audiobookshelf), Bibliothek). |
 | Audiobookshelf: „zu groß … (HTTP 413)“ bzw. *⏸ zu groß für den Weg über Cloudflare* | Cloudflare lässt höchstens 100 MB je Upload durch. **Upload-User erzeugen …** mit einer Upload-Adresse am Cloudflare vorbei einrichten (siehe [Audiobookshelf](#8-audiobookshelf)). |
+| Audiobookshelf: „Ersetzen von …: keine Berechtigung (HTTP 403)“ | Audiobookshelf verlangt seit Version 2.39 zum Ersetzen die Rechte **Ändern** und **Löschen**. In Audiobookshelf unter *Einstellungen → Benutzer* für das verwendete Konto einschalten (Admin-Konten haben *Löschen* oft nicht). |
+| Audiobookshelf: „liegt dort schon eine Datei (HTTP 409)“ | Auf dem Server liegt eine Datei, die Audiobookshelf noch nicht eingelesen hat. Dort die Bibliothek einlesen lassen, dann hier **Abgleichen**. |
+| Eigenes Video: „Videodatei nicht gefunden“ | Laufwerk wieder anschließen und **Wiederholen**. Wurde die Datei verschoben oder umbenannt, den Eintrag entfernen und neu importieren. |
+| Eigenes Video steht unter *Nicht verwendbar* | Kopiergeschützt, beschädigt, ohne Tonspur oder Kopie einer anderen Datei – der Grund steht in der Spalte *Hinweis*. |
 | Audiobookshelf: „hochgeladen, aber … noch nicht eingelesen“ | Audiobookshelf hat das neue Hörbuch nicht innerhalb von 90 Sekunden übernommen (großer Bibliotheks-Scan). Später **Abgleichen** – es wird wiedererkannt. |
 | Audiobookshelf: „Zertifikat hat sich geändert“ | Hat der Server ein neues Zertifikat bekommen, **Verbindung prüfen** und das neue bestätigen. Sonst nicht verbinden und den Server prüfen. |
 | Player zeigt nur die Sendereihe (z. B. „Geschichte - Das 20. Jahrhundert“) statt des Titels | Der Player zeigt das Album-Feld. Einstellungen → Metadaten → „Album-Feld enthält: Titel“ (Vorgabe ab 0.2.4), danach **Auf vorhandene Hörbücher anwenden …** und im Archiv neu hochladen. Einzelne Hörbücher: Dialog „Metadaten bearbeiten“ → Album → **Vorschlag** |

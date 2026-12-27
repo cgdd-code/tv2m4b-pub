@@ -2,7 +2,8 @@
 
 tv2m4b nimmt nichts über die Einrichtung des Servers an (Betriebssystem, Container,
 Speicherorte): Es kennt nur die Adresse und nutzt die dokumentierte bzw. im Quellcode
-von ABS (geprüft mit v2.37.2) vorhandene API.
+von ABS (geprüft mit v2.37.2, v2.39.0 und v3.0.0) vorhandene API. Der in v3 entfernte
+alte Benutzer-Token (``user.token``) wurde hier nie benutzt.
 
 Anmeldung
 ---------
@@ -45,8 +46,10 @@ log = logging.getLogger(__name__)
 API_KEY_NAME = "tv2m4b"
 #: Vorgabe für den eingeschränkten Upload-Benutzer (seit 0.2.17)
 UPLOAD_USER_DEFAULT = "tv2m4b-upload"
-#: Rechte des Upload-Benutzers: nur hochladen, nur freigegebene Bibliotheken (Rest aus)
-UPLOAD_PERMISSIONS = {"download": False, "update": False, "delete": False, "upload": True, "createEreader": False,
+#: Rechte des Upload-Benutzers, nur in den freigegebenen Bibliotheken: hochladen, ändern, löschen.
+#: Ändern + Löschen verlangt ABS seit v2.39, um eine vorhandene Datei zu ersetzen (seit 0.4.0;
+#: vorher durfte der Benutzer nur hochladen). Herunterladen und andere Bibliotheken bleiben gesperrt.
+UPLOAD_PERMISSIONS = {"download": False, "update": True, "delete": True, "upload": True, "createEreader": False,
                       "accessAllLibraries": False, "accessAllTags": True, "accessExplicitContent": True}
 
 
@@ -62,6 +65,10 @@ TIMEOUT = 30.0
 
 class AbsError(Exception):
     """Fehler im Umgang mit dem Server – Text ist für die Anzeige gedacht."""
+
+
+class AbsForbidden(AbsError):
+    """HTTP 401/403 – Schlüssel ungültig oder Rechte fehlen."""
 
 
 class UntrustedCertificate(AbsError):
@@ -300,9 +307,21 @@ class AbsClient:
             raise AbsError(f"{what}: zu groß für den Weg über {self.url} (HTTP 413). Läuft der Server hinter "
                            "Cloudflare, lässt Cloudflare höchstens 100 MB je Upload durch. Abhilfe: im Reiter "
                            "Audiobookshelf „Upload-User erzeugen …“ mit einer Upload-Adresse am Cloudflare vorbei.")
+        if r.status_code == 409:
+            # seit ABS v2.39: {"code": "UPLOAD_PATH_EXISTS", "error": "File already exists", …}
+            try:
+                body = r.json()
+            except ValueError:
+                body = {}
+            body = body if isinstance(body, dict) else {}
+            if body.get("code") == "UPLOAD_LIBRARY_ITEM_EXISTS":
+                raise AbsError(f"{what}: Der Zielordner liegt innerhalb eines anderen Hörbuchs "
+                               f"(„{body.get('libraryItemTitle', '')}“) – dorthin lädt Audiobookshelf nichts hoch.")
+            raise AbsError(f"{what}: Auf dem Server liegt dort schon eine Datei (HTTP 409). Bitte in Audiobookshelf "
+                           "die Bibliothek einlesen lassen und danach hier neu abgleichen.")
         if r.status_code in (401, 403):
-            raise AbsError(f"{what}: keine Berechtigung (HTTP {r.status_code}) – Anmeldung abgelaufen, Schlüssel "
-                           "gesperrt oder Konto ohne Admin-Rechte?")
+            raise AbsForbidden(f"{what}: keine Berechtigung (HTTP {r.status_code}) – Anmeldung abgelaufen, Schlüssel "
+                               "gesperrt oder Konto ohne Admin-Rechte?")
         if r.status_code >= 400:
             detail = r.text.strip()[:200] if r.headers.get("content-type", "").startswith("text") else ""
             raise AbsError(f"{what}: HTTP {r.status_code}{' – ' + detail if detail else ''}")
@@ -355,7 +374,8 @@ class AbsClient:
         return list(user.get("librariesAccessible") or user.get("permissions", {}).get("librariesAccessible") or [])
 
     def create_upload_user(self, username: str, library_ids: list[str]) -> dict:
-        """Eingeschränkten Upload-Benutzer anlegen: nur hochladen, nur diese Bibliotheken, aktiv.
+        """Eingeschränkten Upload-Benutzer anlegen: nur diese Bibliotheken, aktiv
+        (Rechte siehe ``UPLOAD_PERMISSIONS``).
 
         Das Kennwort ist zufällig und wird nirgends gespeichert – hochgeladen wird mit API-Schlüsseln,
         die ein Admin für den Benutzer anlegt (``create_key_for``). ``isActive`` muss ausdrücklich
@@ -457,11 +477,13 @@ class AbsClient:
         return r.json()
 
     def upload(self, library_id: str, folder_id: str, file, author: str | None, series: str | None, title: str,
-               progress=None, cancel=None) -> None:
+               progress=None, cancel=None, overwrite: bool = False) -> None:
         """Datei hochladen (``POST /api/upload``) nach ``<Ordner>/<Autor>/<Serie>/<Titel>/<Dateiname>``.
 
-        Liegt dort schon eine gleichnamige Datei, **ersetzt** ABS sie (``fs.rename``) – das
-        Hörbuch behält seine ID, Hörfortschritt und Lesezeichen bleiben (Machbarkeitstest).
+        ``overwrite=True`` **ersetzt** eine dort liegende gleichnamige Datei – das Hörbuch behält
+        seine ID, Hörfortschritt und Lesezeichen bleiben. ABS bis v2.38 ersetzte immer und
+        ignoriert das Feld; ab v2.39 ist es nötig, und der Benutzer braucht die Rechte „Ändern“
+        und „Löschen“ (sonst HTTP 403; ohne ``overwrite`` HTTP 409).
         ``progress(anteil)`` meldet den Fortschritt; ``cancel`` (``threading.Event``) bricht ab.
         """
         from pathlib import Path
@@ -472,11 +494,20 @@ class AbsClient:
             data["author"] = author
         if series:
             data["series"] = series
+        if overwrite:
+            data["overwrite"] = "true"
         with path.open("rb") as fh:
             reader = _ProgressReader(fh, path.stat().st_size, progress, cancel)
-            self._request("POST", "/api/upload", f"Hochladen von {path.name}", data=data,
-                          files={"0": (path.name, reader, "audio/mp4")},
-                          timeout=httpx.Timeout(60.0, read=600.0))
+            try:
+                self._request("POST", "/api/upload", f"Hochladen von {path.name}", data=data,
+                              files={"0": (path.name, reader, "audio/mp4")},
+                              timeout=httpx.Timeout(60.0, read=600.0))
+            except AbsForbidden as e:
+                if not overwrite:
+                    raise
+                raise AbsForbidden(f"Ersetzen von {path.name}: keine Berechtigung (HTTP 403). Audiobookshelf verlangt "
+                                   "dafür seit Version 2.39 die Rechte „Ändern“ und „Löschen“ – bitte in Audiobookshelf "
+                                   "unter Einstellungen → Benutzer für das verwendete Konto einschalten.") from e
 
     def scan_item(self, item_id: str) -> str:
         """Hörbuch neu einlesen (nach dem Ersetzen der Datei). Rückgabe z. B. ``UPDATED``/``UPTODATE``."""

@@ -32,7 +32,9 @@ KEY = "KEY"
 
 
 class FakeLibrary:
-    def __init__(self):
+    def __init__(self, strict_upload: bool = False):
+        self.strict = strict_upload  # Regeln ab ABS v2.39: ersetzen nur mit overwrite=true
+        self.overwrites: list[str | None] = []  # Feld ``overwrite`` je Upload
         self.items: dict[str, dict] = {}  # id → Hörbuch
         self.pending: dict[str, int] = {}  # neu hochgeladen, noch nicht eingelesen: relPath → Größe
         self.calls: list[tuple[str, str]] = []
@@ -54,7 +56,7 @@ class FakeLibrary:
         if req.headers.get("authorization") != f"Bearer {KEY}":
             return httpx.Response(401)
         if path == "/status":
-            return httpx.Response(200, json={"app": "audiobookshelf", "serverVersion": "2.37.2"})
+            return httpx.Response(200, json={"app": "audiobookshelf", "serverVersion": "3.0.0" if self.strict else "2.37.2"})
         if path == "/api/libraries/lib/items":
             return httpx.Response(200, json={"results": [{k: v for k, v in it.items() if not k.startswith("_")}
                                                          for it in self.items.values()]})
@@ -79,6 +81,9 @@ class FakeLibrary:
             assert fields["library"] == "lib" and fields["folder"] == "fo"
             rel = "/".join(abs_sync.sanitize(fields[k]) for k in ("author", "series", "title") if fields.get(k))
             existing = next((it for it in self.items.values() if it["relPath"] == rel), None)
+            self.overwrites.append(fields.get("overwrite"))
+            if self.strict and existing and fields.get("overwrite") != "true":
+                return httpx.Response(409, json={"code": "UPLOAD_PATH_EXISTS", "error": "File already exists"})
             if existing:
                 existing["_new_size"] = size  # Datei ersetzt; ABS kennt die neue Größe erst nach dem Einlesen
             else:
@@ -113,9 +118,10 @@ class FakeLibrary:
         return httpx.Response(404)
 
 
-@pytest.fixture
-def server(monkeypatch):
-    srv = FakeLibrary()
+@pytest.fixture(params=[False, True], ids=["v2.37", "v3"])
+def server(monkeypatch, request):
+    """Alle Abgleich-Tests laufen gegen das alte und das neue Upload-Verhalten (ab v2.39)."""
+    srv = FakeLibrary(strict_upload=request.param)
     monkeypatch.setattr(AbsClient, "transport", httpx.MockTransport(srv.handler))
     return srv
 
@@ -267,6 +273,7 @@ def test_execute_new_update_and_keep_identity(server: FakeLibrary, archive: Path
         assert [p.action for p in plan] == ["update", "current"]
         res = abs_sync.execute(c, "lib", "fo", plan, store, set(), sleep=lambda s: None)
     assert res.done == [a.name] and not server.deleted
+    assert server.overwrites == [None, None, "true"]  # nur beim Ersetzen, nie bei neuen Hörbüchern
     item = server.items[old_id]  # dasselbe Hörbuch
     assert item["size"] == a.stat().st_size and item["media"]["metadata"]["title"] == "Neuer Titel (S01/E02)"
     assert server.progress[old_id] == 1234.5 and ("POST", f"/api/items/{old_id}/scan") in server.calls
@@ -393,3 +400,15 @@ def test_abs_tab_compare_and_transfer(server: FakeLibrary, archive: Path, tmp_pa
     states = {tab.table.item(r, C_NAME).text(): tab.table.item(r, C_STATE).text() for r in range(tab.table.rowCount())}
     assert states[a.name] == "✓ aktuell"
     tab.close()
+
+
+def test_upload_conflict_messages(server: FakeLibrary, archive: Path):
+    """Ab v2.39 lehnt ABS einen Upload auf eine vorhandene Datei ohne ``overwrite`` ab – verständliche Meldung."""
+    if not server.strict:
+        pytest.skip("nur ab v2.39")
+    a = files(archive)[0]
+    server.add(f"ZDFinfo/{a.stem}")
+    with AbsClient.connect(URL, KEY) as c:
+        with pytest.raises(AbsError, match="schon eine Datei.*neu abgleichen"):
+            c.upload("lib", "fo", a, "ZDFinfo", None, a.stem)
+        c.upload("lib", "fo", a, "ZDFinfo", None, a.stem, overwrite=True)

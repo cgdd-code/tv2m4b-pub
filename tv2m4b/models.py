@@ -27,7 +27,11 @@ _VARIANT_PATTERN = re.compile(
 
 @dataclass
 class Episode:
-    """Eine Sendung aus der MediathekViewWeb-Suche (alle verfügbaren Metadaten)."""
+    """Eine Sendung aus der MediathekViewWeb-Suche (alle verfügbaren Metadaten).
+
+    Seit 0.4.0 auch eine **eigene Videodatei** (``local_import.py``): Dann ist ``local_path``
+    gesetzt, die Adressen sind leer, ``channel`` enthält Autor/Quelle und ``topic`` die Serie.
+    """
 
     id: str
     channel: str
@@ -43,6 +47,12 @@ class Episode:
     url_video_low: str = ""
     url_video_hd: str = ""
     filmliste_timestamp: int = 0
+    # -- nur eigene Videodateien (alle mit Vorgabe: ältere queue.json bleiben lesbar) --
+    local_path: str = ""  # Original auf dem Mac – wird nur gelesen, nie verändert oder gelöscht
+    audio_track: int = 0  # Nummer der Tonspur (nur Tonspuren gezählt, ab 0)
+    subtitle_track: int = -1  # eingebettete Untertitelspur mit Text (-1 = keine)
+    local_subtitle: str = ""  # Untertiteldatei neben dem Video (hat Vorrang vor subtitle_track)
+    local_images: list[str] = field(default_factory=list)  # Bilder neben dem Video (poster.jpg …)
 
     @classmethod
     def from_api(cls, d: dict) -> "Episode":
@@ -72,6 +82,11 @@ class Episode:
         )
 
     # -- abgeleitete Eigenschaften ------------------------------------------
+    @property
+    def is_local(self) -> bool:
+        """Eigene Videodatei statt Mediathek-Sendung?"""
+        return bool(self.local_path)
+
     @property
     def is_audio_description(self) -> bool:
         """Hörfassung bzw. Audiodeskription? (wird in der GUI hervorgehoben)"""

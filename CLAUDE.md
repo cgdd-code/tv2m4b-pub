@@ -12,6 +12,8 @@ tv2m4b ist eine macOS-App (PySide6, nur Apple-Chip, ab macOS 15), die Sendungen 
 * AAC-Kodierung ausschließlich über `/usr/bin/afconvert` (HE-AAC); ffmpeg nur zum Dekodieren/Standbilder.
 * Nie ins `.app`-Bundle schreiben (Code-Signatur, spätere Notarisierung).
 * Doku aktuell halten heißt auch: bei Verhaltensänderungen in Doku **und** Code-Kommentaren nach Beschreibungen des alten Verhaltens suchen (z. B. stand der „portable Modus“ noch als Normalfall in TECHNIK und `app_paths.py`, obwohl seit 0.3.1 der Willkommensdialog die Ordner festlegt).
+* **Eigene Videodateien des Nutzers** (`Episode.is_local`) werden nur gelesen – nie kopieren, verändern, verschieben oder löschen (`tests/test_local_import.py` prüft das bytegenau).
+* **Projektseite**: Vor **jeder** neuen Version von `docs/index.html` `scripts/check_projects.py` ausführen. Meldet es neue öffentliche Projekte auf https://github.com/cgdd-code, den Footer „Weitere Projekte“ ergänzen (Homepage, GitHub-Link, kurzer Slogan DE/EN); verschwundene entfernen.
 * PySide6 bleibt auf 6.11.3 gepinnt: 6.12 verlangt macOS 26.
 
 ## Befehle
@@ -23,19 +25,21 @@ scripts/fetch_ffmpeg.sh                         # ffmpeg/ffprobe (arm64, feste V
 .venv/bin/python -m pytest -q                   # alle Tests (inkl. AVFoundation-Prüfung via scripts/verify_chapters.swift)
 .venv/bin/python -m pytest -q tests/test_series.py::test_parse_number   # einzelner Test
 .venv/bin/python scripts/make_screenshots.py    # README-Screenshots (--dark: auch dunkel)
+scripts/check_projects.py                       # Footer der Projektseite mit den öffentlichen Projekten vergleichen
 scripts/build_app.sh                            # PDFs → PyInstaller → dist/tv2m4b.app + DMG
 scripts/publish_release.sh                      # DMG als Release im öffentlichen Repo (Tag muss dort existieren)
 ```
 
 * GUI-Tests laufen offscreen (`QT_QPA_PLATFORM=offscreen` wird in den Testdateien gesetzt). Einige Tests brauchen macOS-Werkzeuge (`afconvert`, `swift`) und werden sonst übersprungen; `conftest.py` erzeugt Test-M4Bs mit afconvert wie das Programm.
 * `TV2M4B_HOME` setzt den Basisordner (für Tests). In der Entwicklung ist der Basisordner das Projektverzeichnis (`tv2m4b.ini` dort, Datenordner laut INI).
-* Release-Ablauf: Version erhöhen → `build_app.sh` → Commit + Tag `vX.Y.Z` → `git push && git push --tags` → neuen Stand als Commit mit noreply-Absender + Tag ins öffentliche Repo → `publish_release.sh`.
+* Release-Ablauf: Version erhöhen → `check_projects.py` → `build_app.sh` → Commit + Tag `vX.Y.Z` → `git push && git push --tags` → neuen Stand als Commit mit noreply-Absender + Tag ins öffentliche Repo → `publish_release.sh`.
 * **Zwei Repos**: privat `cgdd-code/tv2m4b` (Entwicklung, `origin`, alte Commits mit privater Absenderadresse) und öffentlich `cgdd-code/tv2m4b-pub` (frische Historie). Die private Historie nie ins öffentliche Repo pushen.
 
 ## Architektur (Überblick – Details in `docs/TECHNIK.md`)
 
 * **Schichten**: `tv2m4b/gui/` (PySide6) ist die einzige Qt-abhängige Schicht; alle übrigen Module in `tv2m4b/` sind GUI-unabhängig und einzeln testbar.
 * **Pipeline** (`pipeline.py`): `QueueStore` hält die Warteliste (Gruppen = Hörbücher aus `EpisodeJob`s, Modelle in `models.py`), schreibt nach jeder Änderung atomar `arbeit/queue.json` und setzt beim Laden laufende Zustände auf stabile zurück (Fortsetzen nach Absturz). Strukturänderungen legen vorher eine Momentaufnahme für Rückgängig an. Zwei Threads:
+  * Eigene Videos (`local_import.py`, `gui/import_dialog.py`): gleiche Schritte ohne Download; `_video_path` liefert den Originalpfad.
   * Download-Thread: `downloader`, `webimages`, `ffmpeg_tools` (HLS); höchstens 2 unverarbeitete Videos auf der Platte.
   * Verarbeitungs-Thread: je Sendung `_process_episode` (Ton → FLAC normalisiert, `subtitles` → `chapters`, Kapitelbilder via `imaging`), je vollständiger Gruppe `_encode_group` (Concat → `encoder`/afconvert → `mp4chapters` → `tagging`, Dateiname via `naming`). Folgennummern im Kapiteltitel werden erst beim Kodieren vergeben.
   * Zustände Sendung: `wartet → lädt → geladen → verarbeitet → bereit`; Gruppe: `wartet → kodiert → fertig` (jeweils `fehlgeschlagen` mit Wiederholungen).

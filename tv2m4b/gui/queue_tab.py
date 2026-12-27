@@ -17,6 +17,8 @@ Bedienkonzept
   Drop wird in eine Store-Operation übersetzt und die Liste neu aufgebaut.
 * ⌥↑/⌥↓ verschieben die aktuelle Zeile, ⌘Z macht die letzte Strukturänderung
   rückgängig. „Serien erkennen …“ öffnet den Vorschau-Dialog.
+* „Eigene Videos …“ (seit 0.4.0) öffnet den Import-Dialog; Dateien und Ordner lassen sich dafür
+  auch aus dem Finder auf die Warteliste ziehen.
 """
 
 from __future__ import annotations
@@ -35,6 +37,7 @@ from ..models import EpisodeState, GroupState
 from ..series import parse_number
 from ..pipeline import QueueStore
 from . import theme
+from .import_dialog import dropped_paths
 from .widgets import CheckBoxDelegate, copy_text, format_duration
 
 #: Zustand → Farb-Token (theme.Tokens)
@@ -61,6 +64,7 @@ class QueueTree(QTreeWidget):
     """Baum mit Drag & Drop. Meldet Drops als (Quelle, Ziel, Position) statt selbst Zeilen zu bewegen."""
 
     drop_requested = Signal(tuple, tuple, str)
+    files_dropped = Signal(list)  # Dateien/Ordner aus dem Finder (Pfade)
 
     def __init__(self):
         super().__init__()
@@ -70,7 +74,35 @@ class QueueTree(QTreeWidget):
         self.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self.setDefaultDropAction(Qt.DropAction.MoveAction)
 
+    # Drops aus anderen Programmen (Finder) sind Importe; nur eigene Zeilen werden verschoben.
+    def _external_paths(self, event) -> list[Path]:
+        return dropped_paths(event.mimeData()) if event.source() is not self else []
+
+    def dragEnterEvent(self, event):
+        if self._external_paths(event):
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+        else:
+            super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event):
+        if self._external_paths(event):
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+        else:
+            super().dragMoveEvent(event)
+
     def dropEvent(self, event):
+        paths = self._external_paths(event)
+        if paths:
+            # „Kopieren“ melden: Der Finder darf die Originale nicht als verschoben betrachten
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+            QTimer.singleShot(0, lambda: self.files_dropped.emit(paths))
+            return
+        if event.source() is not self:  # Fremdes ohne Dateien (z. B. Text) nicht als Verschieben deuten
+            event.ignore()
+            return
         src = self.currentItem()
         target = self.itemAt(event.position().toPoint())
         pos = _POS.get(self.dropIndicatorPosition(), "end")
@@ -91,6 +123,7 @@ class QueueTab(QWidget):
     retry_requested = Signal()  # alle Fehlgeschlagenen
     retry_groups_requested = Signal(list)  # nur bestimmte Hörbücher (IDs)
     search_requested = Signal(str)  # Suche nach fehlenden Folgen (Suchtext)
+    import_requested = Signal(list)  # eigene Videos importieren (Pfade; leer = im Dialog wählen)
     status = Signal(str)
     counts_changed = Signal(int, int, int)  # offen, fertig, mit Fehlern (Zähler in der Seitenleiste)
 
@@ -126,6 +159,7 @@ class QueueTab(QWidget):
 
         self.tree = QueueTree()
         self.tree.drop_requested.connect(self.handle_drop)
+        self.tree.files_dropped.connect(self.import_requested)
         self.tree.setHeaderLabels(["Hörbuch / Sendung", "Folge", "Sender", "Dauer", "Status", "Fortschritt", "Hinweis"])
         self.tree.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.tree.setAlternatingRowColors(True)
@@ -143,7 +177,8 @@ class QueueTab(QWidget):
             hh.resizeSection(col, width)
         layout.addWidget(self.tree, 1)
         self.empty = theme.EmptyState(self.tree, "queue", "Die Warteliste ist leer",
-                                      "In der Suche Sendungen anhaken und „Zur Warteliste hinzufügen“ wählen.")
+                                      "In der Suche Sendungen anhaken und „Zur Warteliste hinzufügen“ wählen – "
+                                      "oder eigene Videos aus dem Finder hierher ziehen.")
         # Tastenkürzel: ⌥↑/⌥↓ verschieben, ⌘Z macht rückgängig
         for keys, delta in (("Alt+Up", -1), ("Alt+Down", 1)):
             sc = QShortcut(QKeySequence(keys), self.tree)
@@ -155,7 +190,7 @@ class QueueTab(QWidget):
         # Schlanke Aktionsleiste für die angehakten Einträge – zweizeilig, damit das Fenster
         # auch auf einem 13″-MacBook (mit „Größerer Text“) schmal genug werden kann:
         #   [n angehakt]  [Zusammenführen]     [Entfernen]     [Wiederholen]        [Alle anhaken]
-        #                 [Serien erkennen …]  [↶ Rückgängig]                       [Keine]
+        #                 [Serien erkennen …]  [↶ Rückgängig]  [Eigene Videos …]     [Keine]
         bar = QGridLayout()
         bar.setHorizontalSpacing(8)
         bar.setVerticalSpacing(10)  # Luft zwischen den übereinanderliegenden Knöpfen
@@ -178,6 +213,10 @@ class QueueTab(QWidget):
         self.undo_btn.setToolTip("Letzte Änderung der Warteliste zurücknehmen (⌘Z)")
         self.undo_btn.clicked.connect(self.undo)
         bar.addWidget(self.undo_btn, 1, 2)
+        self.import_btn = theme.with_icon(QPushButton("Eigene Videos …"), "plus")
+        self.import_btn.setToolTip("Eigene Videodateien oder ganze Staffeln zu Hörbüchern machen (⌘O)")
+        self.import_btn.clicked.connect(lambda: self.import_requested.emit([]))
+        bar.addWidget(self.import_btn, 1, 3)
         bar.setColumnStretch(4, 1)
         all_btn = QPushButton("Alle anhaken")
         all_btn.clicked.connect(lambda: self.set_all_checked(True))
@@ -370,7 +409,7 @@ class QueueTab(QWidget):
         if not job_ids:
             return
         if QMessageBox.question(self, "Entfernen", f"{len(job_ids)} Sendung(en) aus der Warteliste entfernen?\n"
-                                "Zwischendateien werden gelöscht; fertige Hörbücher bleiben im Archiv."
+                                "Zwischendateien werden gelöscht; fertige Hörbücher und eigene Videodateien bleiben erhalten."
                                 ) != QMessageBox.StandardButton.Yes:
             return
         _removed, skipped = self.store.remove_jobs(job_ids)
@@ -514,6 +553,7 @@ class QueueTab(QWidget):
             title = item.text(0)
             menu.addAction("Titel kopieren", lambda: copy_text(title))
             menu.addSeparator()
+        menu.addAction("Eigene Videos importieren …", lambda: self.import_requested.emit([]))
         menu.addAction("Serien erkennen …", self.detect_series)
         undo = menu.addAction("Rückgängig", self.undo)
         undo.setEnabled(self.store.can_undo)

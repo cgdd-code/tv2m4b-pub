@@ -107,10 +107,13 @@ def write_tags(path: Path, group: QueueGroup, cover_jpegs: list[bytes], transcri
         title = first.title
         long_desc = first.description
 
-    comment_lines = [
-        f"Sender: {channel}",
-        f"Thema: {first.topic}",
-    ]
+    local = [j.episode.is_local for j in jobs]
+    if all(local):  # eigene Videodateien (seit 0.4.0)
+        comment_lines = [f"Autor/Quelle: {channel}"] + ([f"Serie: {first.topic}"] if first.topic else [])
+        source = "aus eigenen Videodateien" if len(jobs) > 1 else "aus einer eigenen Videodatei"
+    else:
+        comment_lines = [f"Sender: {channel}", f"Thema: {first.topic}"]
+        source = "aus MediathekViewWeb-Daten" + (" und eigenen Videodateien" if any(local) else "")
     from .series import parse_number
 
     for j in jobs:
@@ -122,7 +125,7 @@ def write_tags(path: Path, group: QueueGroup, cover_jpegs: list[bytes], transcri
         if ep.url_website:
             line += f" – {ep.url_website}"
         comment_lines.append(line)
-    comment_lines.append(f"Erstellt am {date.today():%d.%m.%Y} mit {APP_NAME} {__version__} aus MediathekViewWeb-Daten")
+    comment_lines.append(f"Erstellt am {date.today():%d.%m.%Y} mit {APP_NAME} {__version__} {source}")
 
     m = MP4(path)
     if m.tags is None:
@@ -164,12 +167,15 @@ def topic_from_tags(tags) -> str:
     """Thema aus vorhandenen Tags lesen: ``©grp``, dann ``tvsh``.
 
     Erst wenn beide fehlen (fremde Dateien), dient ``©alb`` als Ersatz – bis
-    Version 0.2.3 stand dort immer das Thema.
+    Version 0.2.3 stand dort immer das Thema. Sind **beide** Felder vorhanden, aber leer
+    (eigene Videos ohne Serie), gibt es kein Thema – nicht den Titel dafür nehmen.
     """
     for key in ("©grp", "tvsh", "©alb"):
         values = tags.get(key) if tags is not None else None
         if values and str(values[0]).strip():
             return str(values[0]).strip()
+        if key == "tvsh" and tags is not None and "©grp" in tags and "tvsh" in tags:
+            return ""
     return ""
 
 

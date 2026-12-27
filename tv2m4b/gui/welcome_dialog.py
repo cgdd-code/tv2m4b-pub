@@ -84,7 +84,8 @@ class WelcomeDialog(QDialog):
             "tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher – besonders "
             "gut aus <b>Hörfassungen</b> (Audiodeskription). Du suchst Sendungen, hakst sie an und "
             "startest die Umwandlung. Heraus kommt eine kleine <b>M4B-Datei</b> mit Kapiteln, "
-            "Kapitelbildern, Cover und Metadaten.<br><br>"
+            "Kapitelbildern, Cover und Metadaten. Auch <b>eigene Videos</b> und ganze Staffeln kannst du in die "
+            "Warteliste ziehen.<br><br>"
             "In zwei kurzen Schritten legst du fest, wo die Hörbücher gespeichert werden. Mit "
             "<b>Überspringen</b> übernimmst du einfach die Vorschläge – alles lässt sich später in den "
             "Einstellungen ändern.")

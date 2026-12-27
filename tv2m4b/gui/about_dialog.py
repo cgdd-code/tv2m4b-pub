@@ -105,7 +105,7 @@ class AboutDialog(QDialog):
         # Knöpfe
         row = QHBoxLayout()
         site = theme.with_icon(QPushButton("Projektseite"), "link")
-        site.setToolTip(legal.PROJECT_URL + " (privates Repository – nur für Mitglieder)")
+        site.setToolTip(legal.PROJECT_URL)
         site.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(legal.PROJECT_URL)))
         report = theme.with_icon(QPushButton("Fehler melden …"), "warning")
         report.setToolTip("Fehlerbericht auf GitHub anlegen – vorher „Diagnose kopieren“ und dort einfügen")
@@ -140,13 +140,14 @@ class AboutDialog(QDialog):
         return (
             "<p>tv2m4b sucht Sendungen in den Mediatheken des öffentlich-rechtlichen Rundfunks "
             "(über MediathekViewWeb), lädt sie in kleinster Qualität und macht daraus platzsparende "
-            "M4B-Hörbücher mit Kapiteln, Kapitelbildern, Cover und Metadaten.</p>"
+            "M4B-Hörbücher mit Kapiteln, Kapitelbildern, Cover und Metadaten. Das geht auch mit eigenen "
+            "Videodateien und ganzen Staffeln.</p>"
             f"<p><b>Vibe Coding.</b> {html.escape(legal.VIBECODE)}</p>"
             f"<p><b>Datenschutz.</b> {html.escape(legal.PRIVACY)}</p>"
             "<p>Suche: MediathekViewWeb (mediathekviewweb.de) · Audio: Apple Core Audio (afconvert) · "
             "Dekodierung: FFmpeg · Oberfläche: Qt for Python (PySide6)</p>"
             f"<p>Schriften: {html.escape(fonts)}</p>"
-            f"<p>{_link(legal.PROJECT_URL, 'Projektseite auf GitHub')} (privates Repository)</p>"
+            f"<p>{_link(legal.PROJECT_URL, 'Projektseite auf GitHub')}</p>"
         )
 
     @staticmethod

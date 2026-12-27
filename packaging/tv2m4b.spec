@@ -58,5 +58,10 @@ app = BUNDLE(
         "NSHighResolutionCapable": True,
         "LSApplicationCategoryType": "public.app-category.utilities",
         "NSHumanReadableCopyright": "Privates Werkzeug – Inhalte nur zum privaten Gebrauch",
+        # Begründungen, die macOS beim ersten Zugriff auf geschützte Ordner anzeigt (Import eigener Videos)
+        **{f"NS{ordner}UsageDescription": "tv2m4b liest hier eigene Videos, die du importierst, und speichert "
+                                          "Hörbücher, wenn du diesen Ordner als Ziel gewählt hast."
+           for ordner in ("DocumentsFolder", "DownloadsFolder", "DesktopFolder", "RemovableVolumes",
+                          "NetworkVolumes")},
     },
 )

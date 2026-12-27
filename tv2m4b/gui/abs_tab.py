@@ -116,7 +116,7 @@ class UploadRoute:
         key = get_abs_upload_key(s)
         if self.direct_ok:
             return AbsClient.connect(s.abs_upload_url, key, s.abs_upload_cert_sha256)
-        if key:  # kleine Hörbücher über die Hauptadresse – ebenfalls nur mit Upload-Rechten
+        if key:  # kleine Hörbücher über die Hauptadresse – ebenfalls mit dem Upload-Benutzer
             return AbsClient.connect(s.abs_url, key, s.abs_cert_sha256)
         return None
 
@@ -156,7 +156,8 @@ class UploadUserDialog(QDialog):
       bekommt einen **eigenen** API-Schlüssel („tv2m4b-upload (Rechnername)“), den ein Admin
       anlegt – das Kennwort des Benutzers braucht dafür niemand (es ist zufällig und nirgends
       gespeichert; „Kennwort ändern“ nur für eine eigene Anmeldung als dieser Benutzer).
-    * Rechte: nur hochladen, nur die Zielbibliothek(en); Bibliotheken werden ergänzt, nie
+    * Rechte: hochladen und ersetzen (ändern/löschen, verlangt ABS seit v2.39), kein Herunterladen,
+      nur die Zielbibliothek(en); Bibliotheken werden ergänzt, nie
       entfernt (andere Rechner nutzen vielleicht eine andere).
     * Upload-Adresse: z. B. die IP im Heimnetz, am Cloudflare-Tunnel vorbei (Cloudflare lässt nur
       100 MB je Upload durch). http ist möglich, mit Warnung; geprüft wird, ob dort derselbe Server
@@ -175,8 +176,8 @@ class UploadUserDialog(QDialog):
         hint = QLabel("Läuft der Server hinter <b>Cloudflare</b>, lässt Cloudflare höchstens <b>100 MB</b> je Upload "
                       "durch –<br>längere Hörbücher (ab etwa 4 Stunden) kämen nicht an. Abhilfe: Uploads über eine<br>"
                       "<b>Upload-Adresse am Cloudflare vorbei</b> (z. B. die IP des Servers im Heimnetz oder per VPN)<br>"
-                      "mit einem eigenen Benutzer, der <b>nur hochladen</b> darf. Alles andere läuft weiter über die "
-                      "Hauptadresse.")
+                      "mit einem eigenen Benutzer, der nur in der <b>tv2m4b-Bibliothek</b> hochladen<br>und "
+                      "ersetzen darf. Alles andere läuft weiter über die Hauptadresse.")
         hint.setMinimumWidth(1)
         lay.addWidget(hint)
 
@@ -190,7 +191,7 @@ class UploadUserDialog(QDialog):
         self.check_btn = QPushButton("Prüfen")
         self.check_btn.clicked.connect(self.check_user)
         self.create_btn = QPushButton("Anlegen")
-        self.create_btn.setToolTip("Benutzer anlegen (nur hochladen, nur die Zielbibliothek) und Schlüssel für "
+        self.create_btn.setToolTip("Benutzer anlegen (hochladen und ersetzen, nur die Zielbibliothek) und Schlüssel für "
                                    "diesen Rechner erzeugen")
         self.create_btn.clicked.connect(self.setup)
         self.renew_btn = QPushButton("Schlüssel für diesen Rechner erneuern")
@@ -337,7 +338,7 @@ class UploadUserDialog(QDialog):
             libs = AbsClient.libraries_of(u)
             names = {lib.id: lib.name for lib in self.tab._libraries}
             lib_text = ", ".join(names.get(x, x) for x in libs) or "keine"
-            ok_rights = perms.get("upload") and not perms.get("delete") and not perms.get("accessAllLibraries")
+            ok_rights = all(perms.get(x) for x in ("upload", "update", "delete")) and not perms.get("accessAllLibraries")
             target = self.s.abs_library_id in libs or perms.get("accessAllLibraries")
             warn = "" if ok_rights and u.get("isActive") and target else \
                 "<br>" + theme.status_html("warning", "Rechte/Bibliothek passen nicht – „Schlüssel für diesen "
@@ -1392,6 +1393,20 @@ class AbsTab(QWidget):
 
         run_in_background(work, planned, failed)
 
+    @staticmethod
+    def _ensure_replace_rights(c: AbsClient, s: Settings) -> None:
+        """Vor dem Ersetzen: Upload-Benutzern von vor 0.4.0 die Rechte „Ändern“ und „Löschen“ geben.
+
+        ABS verlangt sie seit v2.39. Klappt das nicht, läuft der Abgleich trotzdem weiter; das
+        betroffene Hörbuch meldet dann den Grund (``AbsClient.upload``).
+        """
+        try:
+            user = c.find_user(s.abs_upload_user)
+            if user and user.get("type") == "user":  # nie ein Admin-Konto umstellen
+                c.grant_upload(user, [s.abs_library_id])
+        except AbsError as e:
+            log.warning("Rechte des Upload-Benutzers nicht aktualisiert: %s", e)
+
     def _run(self, plan: list[abs_sync.PlanItem], approved: set[str]) -> None:
         s = self.settings
         route = self._route
@@ -1407,6 +1422,8 @@ class AbsTab(QWidget):
         def work(report):
             uploader = route.upload_client(s) if route else None
             with AbsClient.connect(s.abs_url, get_abs_key(s), s.abs_cert_sha256) as c:
+                if uploader is not None and any(p.action == "update" for p in plan):
+                    self._ensure_replace_rights(c, s)
                 try:
                     res = abs_sync.execute(c, s.abs_library_id, s.abs_folder_id, plan, store, approved, report,
                                            self._cancel, upload_client=uploader)

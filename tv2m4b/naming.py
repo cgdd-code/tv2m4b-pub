@@ -32,7 +32,7 @@ def build_stem(topic: str, title: str, max_len: int = MAX_STEM) -> str:
     """``Thema_Titel`` – wobei ein im Titel bereits enthaltenes Thema nicht doppelt erscheint."""
     t, ti = sanitize(topic), sanitize(title)
     if t and ti.lower().startswith(t.lower()):
-        ti = ti[len(t):].lstrip("-")
+        ti = ti[len(t):].lstrip("-–—")  # „Serie – Staffel 1“ → „Staffel-1“
     stem = f"{t}_{ti}" if t and ti else (t or ti or "Sendung")
     if len(stem) > max_len:
         stem = stem[:max_len].rstrip("-_")

@@ -2,7 +2,7 @@
 
 **Fernsehen zum Zuhören.** tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher für unterwegs – besonders gut aus **Hörfassungen** (Audiodeskription), in denen eine Stimme beschreibt, was im Bild passiert.
 
-Version 0.3.5 · macOS 15 oder neuer, Mac mit Apple-Chip · Änderungen: [CHANGELOG.md](CHANGELOG.md)
+Version 0.4.0 · macOS 15 oder neuer, Mac mit Apple-Chip · Änderungen: [CHANGELOG.md](CHANGELOG.md)
 
 Kurze Projektseite: [docs/index.html](docs/index.html). Über GitHub Pages (Settings → Pages → Branch `main`, Ordner `/docs`) unter https://cgdd-code.github.io/tv2m4b-pub/.
 
@@ -13,13 +13,14 @@ Kurze Projektseite: [docs/index.html](docs/index.html). Über GitHub Pages (Sett
 Du suchst eine Sendung, setzt ein Häkchen und startest die Umwandlung. Den Rest erledigt tv2m4b:
 
 * **Suchen** in den Mediatheken von ARD, ZDF, ORF, SRF, 3sat, ARTE und weiteren Sendern (über [MediathekViewWeb](https://mediathekviewweb.de)). Hörfassungen werden hervorgehoben, doppelte Treffer ausgeblendet.
+* **Eigene Videos** und ganze Staffeln importieren (MP4, MKV, MOV, AVI, TS …): Dateien oder Ordner in die Warteliste ziehen. Die Originale werden nur gelesen.
 * **Laden** in der kleinsten verfügbaren Videoqualität – es geht ja nur um den Ton.
 * **Aufbereiten**: Lautstärke angleichen, Kapitel mit Namen aus den Untertiteln, Kapitelbilder aus dem Video, ein Cover und vollständige Metadaten.
 * **Serien** erkennen und mehrere Folgen zu einem Hörbuch zusammenfassen – in der richtigen Reihenfolge.
 * **Ergebnis**: eine einzige M4B-Datei, bei Standardeinstellung etwa 24 MB pro Stunde. Sie läuft in Apple Bücher, in Hörbuch-Apps und in [Audiobookshelf](https://www.audiobookshelf.org).
 * **Weitergeben an die eigenen Geräte**: fertige Hörbücher auf Wunsch per WebDAV (z. B. Koofr) hochladen oder mit einem Audiobookshelf-Server abgleichen.
 
-Was tv2m4b **nicht** kann: Sendungen aufnehmen, die nicht (mehr) in der Mediathek stehen, Kopierschutz umgehen oder Inhalte privater Sender laden. Die Qualität der Kapitelnamen hängt davon ab, ob die Sendung Untertitel hat.
+Was tv2m4b **nicht** kann: Sendungen aufnehmen, die nicht (mehr) in der Mediathek stehen, Kopierschutz umgehen oder Inhalte privater Sender laden. Die Qualität der Kapitelnamen hängt davon ab, ob die Sendung bzw. das Video Untertitel hat.
 
 | Warteliste – Serie in Arbeit | Cover-Editor |
 |---|---|
@@ -47,7 +48,7 @@ tv2m4b ist ein Vibe-Coding-Projekt: Der Programmcode entstand im Dialog mit eine
 
 ## Datenschutz
 
-tv2m4b sammelt keine Nutzungsdaten und sendet nichts an den Entwickler – es gibt keine Telemetrie. Verbindungen entstehen nur für die eigentliche Arbeit: Suchanfragen gehen an MediathekViewWeb (mediathekviewweb.de), Downloads an die Server der Sender. Ist in den Einstellungen eine andere Namensauflösung gewählt, fragt tv2m4b bei Cloudflare (1.1.1.1) bzw. Quad9 (9.9.9.9) nach den Adressen der Server. Nur wenn du es einrichtest, verbindet sich tv2m4b mit deinem eigenen WebDAV- oder Audiobookshelf-Server; Passwörter und Schlüssel liegen im macOS-Schlüsselbund (oder auf Wunsch in der Einstellungsdatei). Protokolle bleiben auf deinem Mac.
+tv2m4b sammelt keine Nutzungsdaten und sendet nichts an den Entwickler – es gibt keine Telemetrie. Verbindungen entstehen nur für die eigentliche Arbeit: Suchanfragen gehen an MediathekViewWeb (mediathekviewweb.de), Downloads an die Server der Sender. Eigene Videos, die du importierst, bleiben auf deinem Mac und werden nur gelesen. Ist in den Einstellungen eine andere Namensauflösung gewählt, fragt tv2m4b bei Cloudflare (1.1.1.1) bzw. Quad9 (9.9.9.9) nach den Adressen der Server. Nur wenn du es einrichtest, verbindet sich tv2m4b mit deinem eigenen WebDAV- oder Audiobookshelf-Server; Passwörter und Schlüssel liegen im macOS-Schlüsselbund (oder auf Wunsch in der Einstellungsdatei). Protokolle bleiben auf deinem Mac.
 
 ## Haftungsausschluss
 
@@ -55,7 +56,7 @@ tv2m4b wird kostenlos und ohne jede Gewährleistung bereitgestellt. Die Nutzung 
 
 tv2m4b ist ein privates Hobbyprojekt und steht in keiner Verbindung zu den Rundfunkanstalten (z. B. ARD, ZDF, ORF, SRF, ARTE, 3sat), zu MediathekViewWeb, Audiobookshelf oder Apple.
 
-Die Inhalte der Mediatheken sind urheberrechtlich geschützt. Die erzeugten Hörbücher sind nur für den privaten Gebrauch bestimmt und dürfen nicht weitergegeben oder veröffentlicht werden. Für die Einhaltung der geltenden Gesetze ist jede Nutzerin und jeder Nutzer selbst verantwortlich.
+Die Inhalte der Mediatheken und meist auch eigene Filmdateien sind urheberrechtlich geschützt. Die erzeugten Hörbücher sind nur für den privaten Gebrauch bestimmt und dürfen nicht weitergegeben oder veröffentlicht werden. Für die Einhaltung der geltenden Gesetze ist jede Nutzerin und jeder Nutzer selbst verantwortlich.
 
 ## Lizenz
 

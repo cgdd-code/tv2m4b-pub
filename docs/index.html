@@ -2,13 +2,13 @@
 <html lang="de"
   data-title-de="tv2m4b – Fernsehen zum Zuhören"
   data-title-en="tv2m4b – television, for listening"
-  data-desc-de="tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher mit Kapiteln und Cover. Kostenlose Mac-App, Open Source."
-  data-desc-en="tv2m4b turns programmes from public-service media libraries into audiobooks with chapters and a cover. A free Mac app, open source.">
+  data-desc-de="tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher mit Kapiteln und Cover – auch aus eigenen Videos. Kostenlose Mac-App, Open Source."
+  data-desc-en="tv2m4b turns programmes from public-service media libraries into audiobooks with chapters and a cover – your own videos too. A free Mac app, open source.">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tv2m4b – Fernsehen zum Zuhören</title>
-  <meta name="description" content="tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher mit Kapiteln und Cover. Kostenlose Mac-App, Open Source.">
+  <meta name="description" content="tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher mit Kapiteln und Cover – auch aus eigenen Videos. Kostenlose Mac-App, Open Source.">
   <link rel="icon" href="./assets/icon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
   <script>
@@ -50,6 +50,7 @@
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
     <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6m-2.5-3.5L12 11l2.5 2.5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
@@ -102,8 +103,8 @@
             <span class="lang-en">Television, for listening.</span>
           </h1>
           <p class="lead">
-            <span class="lang-de">tv2m4b macht aus Sendungen von ARD, ZDF, ARTE und Co. ein Hörbuch – mit Kapiteln, Bildern und Cover. Besonders schön mit Hörfassungen, in denen eine Stimme erzählt, was im Bild passiert.</span>
-            <span class="lang-en">tv2m4b turns programmes from ARD, ZDF, ARTE and other public broadcasters into an audiobook – with chapters, pictures and a cover. It shines with audio-described versions, where a voice tells you what happens on screen.</span>
+            <span class="lang-de">tv2m4b macht aus Sendungen von ARD, ZDF, ARTE und Co. ein Hörbuch – mit Kapiteln, Bildern und Cover. Besonders schön mit Hörfassungen, in denen eine Stimme erzählt, was im Bild passiert. Auch eigene Videos und ganze Staffeln werden zum Hörbuch.</span>
+            <span class="lang-en">tv2m4b turns programmes from ARD, ZDF, ARTE and other public broadcasters into an audiobook – with chapters, pictures and a cover. It shines with audio-described versions, where a voice tells you what happens on screen. Your own videos and whole seasons work too.</span>
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="https://github.com/cgdd-code/tv2m4b-pub/releases">
@@ -157,8 +158,8 @@
           <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>
           <h3><span class="lang-de">Suchen</span><span class="lang-en">Search</span></h3>
           <p>
-            <span class="lang-de">Sendung oder Reihe eingeben. Hörfassungen stehen oben und sind mit einem Stern markiert.</span>
-            <span class="lang-en">Type a programme or series. Audio-described versions come first, marked with a star.</span>
+            <span class="lang-de">Sendung oder Reihe eingeben. Hörfassungen stehen oben und sind mit einem Stern markiert. Oder eigene Videos in die Warteliste ziehen.</span>
+            <span class="lang-en">Type a programme or series. Audio-described versions come first, marked with a star. Or drag your own videos into the queue.</span>
           </p>
         </li>
         <li>
@@ -234,6 +235,14 @@
             <p>
               <span class="lang-de">Auf Wunsch lädt tv2m4b fertige Hörbücher auf deinen WebDAV-Speicher oder deinen Audiobookshelf-Server.</span>
               <span class="lang-en">If you like, tv2m4b uploads finished audiobooks to your WebDAV storage or your Audiobookshelf server.</span>
+            </p>
+          </article>
+          <article class="wide">
+            <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg></span>
+            <h3><span class="lang-de">Eigene Videos und Staffeln</span><span class="lang-en">Your own videos and seasons</span></h3>
+            <p>
+              <span class="lang-de">Filme oder ganze Ordner hineinziehen: tv2m4b erkennt Serie, Staffel und Folge am Dateinamen und macht je Staffel ein Hörbuch. Deine Dateien werden nur gelesen – nichts wird verändert, gelöscht oder hochgeladen.</span>
+              <span class="lang-en">Drop in films or whole folders: tv2m4b reads series, season and episode from the file names and makes one audiobook per season. Your files are only read – never changed, deleted or uploaded.</span>
             </p>
           </article>
         </div>
@@ -413,11 +422,11 @@ scripts/fetch_ffmpeg.sh
               <span class="lang-de">Die Hörbücher sind nur für dich – nicht zum Weitergeben oder Veröffentlichen.</span>
               <span class="lang-en">The audiobooks are for you only – not for passing on or publishing.</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-              <span class="lang-de">Nur öffentlich-rechtliche Sender, nur was gerade in der Mediathek steht. Kein Kopierschutz wird umgangen.</span>
-              <span class="lang-en">Public broadcasters only, and only what is in the media library right now. No copy protection is bypassed.</span></li>
+              <span class="lang-de">Die Suche findet nur öffentlich-rechtliche Sender und nur, was gerade in der Mediathek steht. Kopierschutz wird nie umgangen, auch nicht bei eigenen Videos.</span>
+              <span class="lang-en">Search covers public broadcasters only, and only what is in the media library right now. Copy protection is never bypassed, not even for your own videos.</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-              <span class="lang-de">Kapitelnamen gibt es nur, wenn die Sendung Untertitel hat.</span>
-              <span class="lang-en">Chapter names only exist when the programme has subtitles.</span></li>
+              <span class="lang-de">Kapitelnamen gibt es nur, wenn die Sendung oder das Video Untertitel hat.</span>
+              <span class="lang-en">Chapter names only exist when the programme or video has subtitles.</span></li>
           </ul>
           <ul class="ticks">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
@@ -468,6 +477,16 @@ scripts/fetch_ffmpeg.sh
         <p>
           <span class="lang-de">Im Archiv-Ordner, den du beim ersten Start gewählt hast – meist <code>Dokumente/tv2m4b/archiv</code>. In der App zeigt der Bereich <strong>Archiv</strong> alle fertigen Hörbücher.</span>
           <span class="lang-en">In the archive folder you chose on first launch – usually <code>Documents/tv2m4b/archiv</code>. In the app, the <strong>Archiv</strong> section lists every finished audiobook.</span>
+        </p>
+      </details>
+      <details>
+        <summary>
+          <span class="lang-de">Kann ich eigene Videos oder ganze Staffeln umwandeln?</span>
+          <span class="lang-en">Can I convert my own videos or whole seasons?</span>
+        </summary>
+        <p>
+          <span class="lang-de">Ja. Dateien oder Ordner auf die <strong>Warteliste</strong> ziehen, den Vorschlag prüfen, hinzufügen. MP4, MKV, MOV, AVI, TS und weitere Formate gehen. Gibt es mehrere Tonspuren, kannst du wählen. Kopiergeschützte Filme, etwa aus dem iTunes Store, gehen nicht.</span>
+          <span class="lang-en">Yes. Drag files or folders onto the queue (<strong>Warteliste</strong>), check the suggestion, add it. MP4, MKV, MOV, AVI, TS and other formats work. If there are several audio tracks, you can choose. Copy-protected films, such as iTunes Store purchases, do not work.</span>
         </p>
       </details>
       <details>
@@ -523,7 +542,7 @@ scripts/fetch_ffmpeg.sh
       <div>
         <p class="footer-brand">
           <img src="./assets/icon.png" width="1024" height="1024" alt="">
-          <span>tv2m4b 0.3.5</span>
+          <span>tv2m4b 0.4.0</span>
         </p>
         <p>
           <span class="lang-de">Freie Software unter der <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT-Lizenz</a>. Die fertige App enthält zusätzlich Teile unter der GPL (mutagen, FFmpeg); deren Quellcode liegt in der DMG bei.</span>
@@ -541,6 +560,36 @@ scripts/fetch_ffmpeg.sh
         <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md"><span class="lang-de">Handbuch</span><span class="lang-en">Manual</span></a></li>
         <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/SECURITY.md"><span class="lang-de">Sicherheit</span><span class="lang-en">Security</span></a></li>
         <li><a href="https://mediathekviewweb.de">MediathekViewWeb</a></li>
+      </ul>
+    </div>
+    <!-- Weitere Projekte: vor jeder neuen Version mit scripts/check_projects.py prüfen -->
+    <div class="wrap more-projects">
+      <h2><span class="lang-de">Weitere Projekte</span><span class="lang-en">More projects</span></h2>
+      <ul class="projects">
+        <li data-repo="screentool">
+          <a href="https://cgdd-code.github.io/screentool/">screentool</a>
+          <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>
+          <span class="lang-de">Findet jeden Screenshot wieder – offline und privat.</span>
+          <span class="lang-en">Finds any screenshot again – offline and private.</span>
+        </li>
+        <li data-repo="WikiNachEpub">
+          <a href="https://cgdd-code.github.io/WikiNachEpub/">WikiNachEpub</a>
+          <a class="repo" href="https://github.com/cgdd-code/WikiNachEpub" aria-label="WikiNachEpub – GitHub">GitHub</a>
+          <span class="lang-de">Wikipedia als E-Book, direkt im Browser.</span>
+          <span class="lang-en">Wikipedia as an e-book, right in your browser.</span>
+        </li>
+        <li data-repo="checkmate-pulsbit-ecg">
+          <a href="https://cgdd-code.github.io/checkmate-pulsbit-ecg/">checkmate-pulsbit-ecg</a>
+          <a class="repo" href="https://github.com/cgdd-code/checkmate-pulsbit-ecg" aria-label="checkmate-pulsbit-ecg – GitHub">GitHub</a>
+          <span class="lang-de">EKGs vom Checkme Plus auslesen und archivieren. Kein Medizinprodukt.</span>
+          <span class="lang-en">Read and archive ECGs from the Checkme Plus. Not a medical device.</span>
+        </li>
+        <li data-repo="atemAPNOE">
+          <a href="https://cgdd-code.github.io/atemAPNOE/">atemAPNOE</a>
+          <a class="repo" href="https://github.com/cgdd-code/atemAPNOE" aria-label="atemAPNOE – GitHub">GitHub</a>
+          <span class="lang-de">Stellar-Beatmungsdaten als verständliche Diagramme. Kein Medizinprodukt.</span>
+          <span class="lang-en">Stellar ventilator data as clear charts. Not a medical device.</span>
+        </li>
       </ul>
     </div>
   </footer>

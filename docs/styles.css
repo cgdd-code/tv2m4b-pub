@@ -503,6 +503,10 @@ h1 {
   gap: 2.2rem 2rem;
 }
 
+.features .wide {
+  grid-column: 1 / -1;
+}
+
 .features article:nth-child(4) .icon {
   /* Hörfassungen: Gelb wie in der App */
   background: var(--hl-soft);
@@ -822,6 +826,47 @@ figcaption em {
   align-content: start;
 }
 
+/* Weitere Projekte: bewusst leise, eine schmale Zeile unter dem Footer-Inhalt */
+
+.more-projects {
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.more-projects h2 {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 2rem;
+}
+
+.projects .repo {
+  margin-left: 0.4rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.projects span {
+  margin-top: 0.15rem;
+}
+
+html[lang="de"] .projects .lang-de,
+html[lang="en"] .projects .lang-en {
+  display: block;
+}
+
 /* ---------- Lightbox ---------- */
 
 #lightbox {
@@ -922,7 +967,8 @@ html:not([lang="en"]) .lang-en {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .features {
+  .features,
+  .projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -945,7 +991,8 @@ html:not([lang="en"]) .lang-en {
 }
 
 @media (max-width: 600px) {
-  .features {
+  .features,
+  .projects {
     grid-template-columns: minmax(0, 1fr);
   }
 

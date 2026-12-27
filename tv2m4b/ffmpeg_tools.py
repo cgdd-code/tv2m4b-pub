@@ -16,7 +16,7 @@ import logging
 import re
 import subprocess
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
@@ -93,6 +93,21 @@ def run(
 
 
 @dataclass
+class Track:
+    """Ton- oder Untertitelspur; ``index`` zählt nur Spuren derselben Art (ffmpeg ``0:a:<index>``)."""
+
+    index: int
+    codec: str = ""
+    language: str = ""  # wie in der Datei, z. B. „ger“, „deu“, „de“ (leer = unbekannt)
+    title: str = ""
+    channels: int = 0
+    default: bool = False
+    forced: bool = False
+    comment: bool = False
+    visual_impaired: bool = False  # vom Ersteller als Audiodeskription gekennzeichnet
+
+
+@dataclass
 class MediaInfo:
     duration: float
     width: int = 0
@@ -101,6 +116,22 @@ class MediaInfo:
     audio_codec: str = ""
     audio_channels: int = 0
     tags: dict | None = None
+    audio_tracks: list[Track] = field(default_factory=list)
+    subtitle_tracks: list[Track] = field(default_factory=list)
+    protected: bool = False  # kopiergeschützt (z. B. gekaufte iTunes-Filme) – wird nicht verarbeitet
+
+
+#: Kennungen verschlüsselter Spuren in MP4-Dateien (FairPlay bzw. Common Encryption)
+_PROTECTED_TAGS = {"drmi", "drms", "encv", "enca"}
+
+
+def _track(s: dict, index: int) -> Track:
+    tags = {k.lower(): str(v) for k, v in (s.get("tags") or {}).items()}
+    disp = s.get("disposition") or {}
+    language = tags.get("language", "").lower()
+    return Track(index, s.get("codec_name", ""), "" if language == "und" else language,
+                 tags.get("title", "") or tags.get("name", ""), int(s.get("channels") or 0), bool(disp.get("default")),
+                 bool(disp.get("forced")), bool(disp.get("comment")), bool(disp.get("visual_impaired")))
 
 
 def probe(path: Path | str) -> MediaInfo:
@@ -115,6 +146,12 @@ def probe(path: Path | str) -> MediaInfo:
     fmt = data.get("format", {})
     info = MediaInfo(duration=float(fmt.get("duration") or 0), tags=fmt.get("tags") or {})
     for s in data.get("streams", []):
+        if s.get("codec_tag_string", "").lower() in _PROTECTED_TAGS:
+            info.protected = True
+        if s.get("codec_type") == "audio":
+            info.audio_tracks.append(_track(s, len(info.audio_tracks)))
+        elif s.get("codec_type") == "subtitle":
+            info.subtitle_tracks.append(_track(s, len(info.subtitle_tracks)))
         if s.get("codec_type") == "video" and not info.video_codec and not s.get("disposition", {}).get("attached_pic"):
             info.video_codec = s.get("codec_name", "")
             info.width, info.height = int(s.get("width") or 0), int(s.get("height") or 0)
@@ -162,12 +199,13 @@ def measure_loudness(
     duration: float,
     cancel: threading.Event | None = None,
     progress: Callable[[float], None] | None = None,
+    audio_track: int = 0,
 ) -> float | None:
     """Integrierte Lautheit nach EBU R128 messen (``ebur128``, ohne Hochrechnung → schnell).
 
     :return: LUFS oder ``None`` (z. B. bei Stille oder Fehler)
     """
-    args = [tool("ffmpeg"), "-hide_banner", "-nostdin", "-i", str(path), "-vn", "-sn", "-dn", "-map", "0:a:0",
+    args = [tool("ffmpeg"), "-hide_banner", "-nostdin", "-i", str(path), "-vn", "-sn", "-dn", "-map", f"0:a:{audio_track}",
             "-af", "ebur128=framelog=quiet", "-progress", "pipe:1", "-nostats", "-f", "null", "-"]
     lines: list[str] = []
     code, _tail = run(args, cancel, lines.append, _progress_reader(progress, duration))
@@ -193,6 +231,7 @@ def extract_audio(
     cancel: threading.Event | None = None,
     progress: Callable[[float, str], None] | None = None,
     dynamic: bool = False,
+    audio_track: int = 0,
 ) -> list[Silence]:
     """Audio dekodieren → lautheitsnormalisiert → FLAC; dabei Sprechpausen erkennen.
 
@@ -210,6 +249,7 @@ def extract_audio(
     direkt. ``silencedetect`` liefert die Pausen für die Kapitelgrenzen.
 
     :param progress: ``progress(anteil 0..1, phasentext)``
+    :param audio_track: Nummer der Tonspur (eigene Videos haben oft mehrere)
     """
     report = progress or (lambda f, t: None)
     filters = []
@@ -217,7 +257,8 @@ def extract_audio(
         filters.append(f"loudnorm=I={TARGET_LUFS:g}:TP=-1.5:LRA=11")
         phase, share, offset = "Audio extrahieren (Dynamik angleichen)", 1.0, 0.0
     elif loudnorm:
-        measured = measure_loudness(video, duration, cancel, lambda f: report(0.25 * f, "Lautheit messen"))
+        measured = measure_loudness(video, duration, cancel, lambda f: report(0.25 * f, "Lautheit messen"),
+                                    audio_track)
         gain = gain_for(measured)
         log.info("Lautheit %s LUFS → Verstärkung %+.2f dB", measured, gain)
         if gain:
@@ -230,7 +271,7 @@ def extract_audio(
     filters.append("silencedetect=noise=-35dB:d=0.6")
     args = [
         tool("ffmpeg"), "-hide_banner", "-nostdin", "-y", "-i", str(video),
-        "-vn", "-sn", "-dn", "-map", "0:a:0",
+        "-vn", "-sn", "-dn", "-map", f"0:a:{audio_track}",
         "-af", ",".join(filters),
         "-ac", "1" if mono else "2", "-c:a", "flac", "-sample_fmt", "s16",
         "-progress", "pipe:1", "-nostats", str(out_flac),
@@ -290,6 +331,14 @@ def screenshot(video: Path, t: float, out_png: Path, cancel: threading.Event | N
             "-frames:v", "1", "-an", "-sn", str(out_png)]
     code, _ = run(args, cancel)
     return code == 0 and out_png.exists() and out_png.stat().st_size > 0
+
+
+def extract_subtitle(video: Path, track: int, out_srt: Path, cancel: threading.Event | None = None) -> bool:
+    """Eingebettete Untertitelspur mit Text als SRT speichern (nur für eigene Videodateien)."""
+    args = [tool("ffmpeg"), "-hide_banner", "-nostdin", "-y", "-i", str(video), "-map", f"0:s:{track}",
+            "-c:s", "srt", str(out_srt)]
+    code, _ = run(args, cancel)
+    return code == 0 and out_srt.exists() and out_srt.stat().st_size > 0
 
 
 def download_hls(url: str, out_file: Path, cancel: threading.Event | None = None,
