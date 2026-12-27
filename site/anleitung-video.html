@@ -1,0 +1,96 @@
+  <main id="inhalt" class="guide">
+    <article class="wrap">
+      <nav class="crumbs" aria-label="[[Brotkrumen||Breadcrumb]]"><a href="{{seite:index}}">tv2m4b</a> <span aria-hidden="true">›</span> [[Video in Hörbuch umwandeln||Convert video to audiobook]]</nav>
+      <h1>[[Ein Video in ein Hörbuch umwandeln||Convert a video to an audiobook]]</h1>
+      <p class="lead">[[So wird aus einer Videodatei auf deinem Mac ein M4B-Hörbuch mit Kapiteln und Cover, und so kommt es auf deinen Audiobookshelf-Server oder WebDAV-Speicher. Die Umwandlung läuft auf dem Mac, dein Video wird nirgendwohin hochgeladen.||How to turn a video file on your Mac into an M4B audiobook with chapters and a cover, and how to get it onto your Audiobookshelf server or WebDAV storage. The conversion runs on your Mac; your video is not uploaded anywhere.]]</p>
+      <div class="guide-box">
+        <h2>[[Was du brauchst||What you need]]</h2>
+        <ul>
+          <li>[[einen Mac mit Apple-Chip und macOS 15 oder neuer||a Mac with Apple silicon and macOS 15 or later]]</li>
+          <li>[[die kostenlose App <a href="{{seite:index}}#installation">tv2m4b</a>||the free app <a href="{{seite:index}}#installation">tv2m4b</a> – its interface is in German, so this guide names each button and explains it]]</li>
+          <li>[[ein Video ohne Kopierschutz: MP4, M4V, MKV, MOV, AVI, TS, WebM, WMV und weitere Formate||a video without copy protection: MP4, M4V, MKV, MOV, AVI, TS, WebM, WMV and other formats]]</li>
+        </ul>
+      </div>
+      <nav class="toc" aria-label="[[Inhalt||Contents]]">
+        <ol>
+          <li><a href="#importieren">[[Video importieren||Import the video]]</a></li>
+          <li><a href="#umwandeln">[[Umwandeln||Convert]]</a></li>
+          <li><a href="#kapitel">[[Kapitel prüfen||Check the chapters]]</a></li>
+          <li><a href="#cover">[[Cover gestalten||Design the cover]]</a></li>
+          <li><a href="#freigeben">[[Freigeben||Release]]</a></li>
+          <li><a href="#audiobookshelf">[[Auf Audiobookshelf laden||Upload to Audiobookshelf]]</a></li>
+          <li><a href="#webdav">[[Auf WebDAV laden||Upload to WebDAV]]</a></li>
+        </ol>
+      </nav>
+
+      <section class="guide-step" id="importieren">
+        <h2>[[Das Video importieren||Import the video]]</h2>
+        <p>[[Ziehe die Datei aus dem Finder auf die <strong>Warteliste</strong>, oder klicke dort auf <strong>Eigene Videos …</strong> (⌘O). tv2m4b prüft das Video und macht einen Vorschlag für Titel und Tonspur.||Drag the file from the Finder onto the <strong>Warteliste</strong> (queue), or click <strong>Eigene Videos …</strong> (own videos, ⌘O) there. tv2m4b checks the video and suggests a title and an audio track.]]</p>
+        <p>[[Hat das Video mehrere Tonspuren, nimmt die App die deutsche Hörfassung, sonst Deutsch, sonst die Standardspur. Unter <strong>Tonspur</strong> kannst du eine andere wählen. Den Titel änderst du per Doppelklick. <strong>Autor/Quelle</strong> steht später als Interpret im Hörbuch. Dann klicke auf <strong>Zur Warteliste hinzufügen</strong>.||If the video has several audio tracks, the app picks German audio description, otherwise German, otherwise the default track. Choose a different one under <strong>Tonspur</strong> (audio track). Double-click the title to change it. <strong>Autor/Quelle</strong> (author/source) becomes the artist of the audiobook. Then click <strong>Zur Warteliste hinzufügen</strong> (add to queue).]]</p>
+        {{bild:b-import|[[Import-Dialog mit einem Film: Titel, Dauer, gewählte Tonspur „Deutsch – Audiodeskription“ und gefundene Untertitel.||Import dialog with one film: title, duration, selected audio track “Deutsch – Audiodeskription” and subtitles found.]]|[[Der Vorschlag für einen Film mit drei Tonspuren.||The suggestion for a film with three audio tracks.]]}}
+        <p class="tip">[[<strong>Tipp:</strong> Liegt neben dem Video eine Untertiteldatei mit demselben Namen, etwa <code>Film.de.srt</code>, bekommen die Kapitel daraus sprechende Namen. Ein Bild wie <code>poster.jpg</code> im selben Ordner wird zur Grundlage für das Cover.||<strong>Tip:</strong> if a subtitle file with the same name sits next to the video, such as <code>Film.de.srt</code>, the chapters get meaningful names from it. A picture such as <code>poster.jpg</code> in the same folder becomes the basis for the cover.]]</p>
+      </section>
+
+      <section class="guide-step" id="umwandeln">
+        <h2>[[Video in M4B umwandeln||Convert the video to M4B]]</h2>
+        <p>[[Klicke auf <strong>Abarbeitung starten / fortsetzen</strong>. tv2m4b liest den Ton aus, gleicht die Lautstärke an, setzt Kapitel an Satzgrenzen und nimmt für jedes Kapitel ein Standbild aus dem Video.||Click <strong>Abarbeitung starten / fortsetzen</strong> (start / resume). tv2m4b extracts the audio, evens out the volume, places chapters at the end of sentences and takes a still from the video for each chapter.]]</p>
+        <p>[[Dein Original bleibt, wie es ist: Die App liest es nur und kopiert, verändert oder löscht es nicht. Liegt das Video auf einer externen Festplatte, lass sie angeschlossen, bis das Hörbuch fertig ist.||Your original stays as it is: the app only reads it and never copies, changes or deletes it. If the video is on an external drive, keep it connected until the audiobook is finished.]]</p>
+        {{bild:b-warteliste|[[Warteliste mit dem eigenen Video, der Ton wird gerade ausgelesen.||Queue with your own video while its audio is being extracted.]]|[[Der Ton wird ausgelesen, das Video bleibt unberührt.||The audio is extracted, the video stays untouched.]]}}
+      </section>
+
+      <section class="guide-step" id="kapitel">
+        <h2>[[Kapitel und Metadaten prüfen||Check chapters and metadata]]</h2>
+        <p>[[Das fertige Hörbuch findest du im <strong>Archiv</strong>. Unter <strong>Metadaten bearbeiten …</strong> zeigt der Reiter <strong>Kapitel</strong> etwa alle zehn Minuten ein Kapitel mit Bild. Gab es Untertitel, heißt es wie der erste Satz, sonst zum Beispiel „Kapitel 3 (20:00)“. Alle Namen lassen sich per Doppelklick ändern.||You will find the finished audiobook in the <strong>Archiv</strong> (archive). Under <strong>Metadaten bearbeiten …</strong> (edit metadata), the <strong>Kapitel</strong> (chapters) tab shows a chapter with a picture about every ten minutes. With subtitles it is named after the first sentence, otherwise for example “Kapitel 3 (20:00)”. Double-click any name to change it.]]</p>
+        {{bild:b-kapitel|[[Kapitelliste eines Films mit neun Kapiteln, Kapitelnamen aus den Untertiteln und Vorschau des Kapitelbilds.||Chapter list of a film with nine chapters, names taken from the subtitles and a preview of the chapter picture.]]|[[Neun Kapitel für gut anderthalb Stunden Film.||Nine chapters for a film of just over an hour and a half.]]}}
+      </section>
+
+      <section class="guide-step" id="cover">
+        <h2>[[Ein Cover gestalten||Design a cover]]</h2>
+        <p>[[<strong>Cover gestalten …</strong> öffnet den Cover-Editor. Wähle einen der zehn Vorschläge und passe Schrift, Farben und Bild an. Als Hintergrund stehen auch Standbilder aus deinem Video bereit. <strong>Übernehmen</strong> schreibt das Cover in die Datei.||<strong>Cover gestalten …</strong> (design cover) opens the cover editor. Pick one of ten suggestions and adjust font, colours and picture. Stills from your video are available as backgrounds, too. <strong>Übernehmen</strong> (apply) writes the cover to the file.]]</p>
+        {{bild:b-cover|[[Cover-Editor mit zehn Vorschlägen für einen eigenen Film.||Cover editor with ten suggestions for your own film.]]|[[Zehn Vorschläge, frei anpassbar.||Ten suggestions, all adjustable.]]}}
+      </section>
+
+      <section class="guide-step" id="freigeben">
+        <h2>[[Zum Hochladen freigeben||Release it for upload]]</h2>
+        <p>[[Setze im Archiv den Haken bei <strong>ABS</strong> (Audiobookshelf), <strong>WebDAV</strong> oder <strong>Beide</strong>. Ohne Haken bleibt das Hörbuch nur auf deinem Mac. Dort kannst du es zum Beispiel in Apple Bücher öffnen.||In the archive, tick <strong>ABS</strong> (Audiobookshelf), <strong>WebDAV</strong> or <strong>Beide</strong> (both). Without a tick, the audiobook stays on your Mac only, where you can open it in Apple Books, for example.]]</p>
+        {{bild:b-archiv|[[Archiv mit dem umgewandelten Film als Hörbuch, 1:34 Stunden, freigegeben für beide Ziele.||Archive with the converted film as an audiobook, 1:34 hours, released for both destinations.]]|[[Aus dem Film ist eine M4B-Datei mit rund 36 MB geworden.||The film has become an M4B file of about 36 MB.]]}}
+      </section>
+
+      <section class="guide-step" id="audiobookshelf">
+        <h2>[[Hörbuch auf Audiobookshelf hochladen||Upload the audiobook to Audiobookshelf]]</h2>
+        <p>[[Beim ersten Mal: Adresse des Servers eintragen, <strong>Anmelden …</strong> klicken (Konto mit Admin-Rechten) und eine Bibliothek wählen oder anlegen. Danach genügt <strong>Freigegebene übertragen</strong>. Titel, Beschreibung, Kapitel und Cover übernimmt tv2m4b aus der Datei.||The first time: enter the server address, click <strong>Anmelden …</strong> (log in, with an admin account) and choose or create a library. After that, <strong>Freigegebene übertragen</strong> (transfer released) is all it takes. tv2m4b sets title, description, chapters and cover from the file.]]</p>
+        {{bild:b-audiobookshelf|[[Bereich Audiobookshelf: Der umgewandelte Film wird in die Bibliothek „tv2m4b“ übertragen.||Audiobookshelf section: the converted film is being transferred to the “tv2m4b” library.]]|[[Der Upload zu Audiobookshelf läuft.||Uploading to Audiobookshelf.]]}}
+      </section>
+
+      <section class="guide-step" id="webdav">
+        <h2>[[Oder auf WebDAV hochladen||Or upload it to WebDAV]]</h2>
+        <p>[[Trage im Bereich <strong>WebDAV</strong> Server-URL, Benutzername, Passwort und Zielordner ein, teste und speichere die Verbindung. <strong>Freigegebene hochladen</strong> überträgt das Hörbuch. Von dort öffnest du es mit einer Hörbuch-App, die WebDAV unterstützt.||In the <strong>WebDAV</strong> section, enter server URL, user name, password and target folder, then test and save the connection. <strong>Freigegebene hochladen</strong> (upload released) transfers the audiobook. From there, open it with any audiobook app that supports WebDAV.]]</p>
+        {{bild:b-webdav|[[Bereich WebDAV: Der umgewandelte Film wird hochgeladen, der Fortschrittsbalken steht bei 64 Prozent.||WebDAV section: the converted film is uploading, the progress bar is at 64 percent.]]|[[Der Upload auf den WebDAV-Speicher läuft.||Uploading to WebDAV storage.]]}}
+      </section>
+
+      <section class="faq" id="fragen">
+        <h2>[[Häufige Fragen||Common questions]]</h2>
+        <details>
+          <summary>[[Kann ich eine ganze Staffel auf einmal umwandeln?||Can I convert a whole season at once?]]</summary>
+          <p>[[Ja. Ziehe den Ordner auf die Warteliste. tv2m4b erkennt Serie, Staffel und Folge am Dateinamen, zum Beispiel <code>S01E02</code>, und macht aus jeder Staffel ein Hörbuch.||Yes. Drag the folder onto the queue. tv2m4b reads series, season and episode from the file names, for example <code>S01E02</code>, and makes one audiobook per season.]]</p>
+        </details>
+        <details>
+          <summary>[[Warum M4B und nicht MP3?||Why M4B rather than MP3?]]</summary>
+          <p>[[M4B ist das übliche Format für Hörbücher: Kapitel, Cover und Beschreibung stecken in einer einzigen Datei, und Hörbuch-Apps merken sich, wo du aufgehört hast.||M4B is the usual audiobook format: chapters, cover and description live in a single file, and audiobook apps remember where you stopped.]]</p>
+        </details>
+        <details>
+          <summary>[[Funktionieren gekaufte Filme oder DVDs?||Do purchased films or DVDs work?]]</summary>
+          <p>[[Kopiergeschützte Filme, etwa aus dem iTunes Store, kann tv2m4b nicht verarbeiten. Den Kopierschutz umgeht die App nicht. Wandle nur Videos um, die du nutzen darfst.||tv2m4b cannot process copy-protected films, such as iTunes Store purchases, and it does not bypass copy protection. Only convert videos you are allowed to use.]]</p>
+        </details>
+        <details>
+          <summary>[[Übernimmt tv2m4b Kapitelmarken aus dem Video?||Does tv2m4b keep chapter marks from the video?]]</summary>
+          <p>[[Nein. Die App setzt eigene Kapitel, etwa alle zehn Minuten und an einer Satzgrenze. Den Abstand stellst du in den Einstellungen ein.||No. The app sets its own chapters, about every ten minutes and at the end of a sentence. You can change the interval in the settings.]]</p>
+        </details>
+      </section>
+
+      <aside class="next">
+        <a class="card" href="{{seite:mediathek}}"><strong>[[Weiter: Mediathek-Doku als Hörbuch speichern||Next: turn a German TV documentary into an audiobook]]</strong><span>[[Vier Teile suchen, zusammenfassen und hochladen||Find four parts, combine and upload them]]</span></a>
+        <a class="btn btn-primary" href="https://github.com/cgdd-code/tv2m4b-pub/releases"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> [[tv2m4b für Mac herunterladen||Download tv2m4b for Mac]]</a>
+      </aside>
+    </article>
+  </main>

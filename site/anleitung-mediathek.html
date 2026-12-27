@@ -1,0 +1,107 @@
+  <main id="inhalt" class="guide">
+    <article class="wrap">
+      <nav class="crumbs" aria-label="[[Brotkrumen||Breadcrumb]]"><a href="{{seite:index}}">tv2m4b</a> <span aria-hidden="true">›</span> [[Mediathek-Doku als Hörbuch||TV documentary to audiobook]]</nav>
+      <h1>[[Eine Doku aus der Mediathek als Hörbuch speichern||Turn a German TV documentary into an audiobook]]</h1>
+      <p class="lead">[[Diese Anleitung zeigt den ganzen Weg an einem Beispiel: eine vierteilige Dokumentation beim ZDF suchen, alle Teile zu einem M4B-Hörbuch zusammenfassen und auf den eigenen WebDAV-Speicher oder Audiobookshelf-Server laden.||This guide walks through one example from start to finish: find a four-part documentary from the broadcaster ZDF, combine all parts into one M4B audiobook and upload it to your own WebDAV storage or Audiobookshelf server.]]</p>
+      <div class="guide-box">
+        <h2>[[Was du brauchst||What you need]]</h2>
+        <ul>
+          <li>[[einen Mac mit Apple-Chip und macOS 15 oder neuer||a Mac with Apple silicon and macOS 15 or later]]</li>
+          <li>[[die kostenlose App <a href="{{seite:index}}#installation">tv2m4b</a>||the free app <a href="{{seite:index}}#installation">tv2m4b</a> – its interface is in German, so this guide names each button and explains it]]</li>
+          <li>[[für den Upload, falls gewünscht: einen WebDAV-Zugang oder einen Audiobookshelf-Server||for uploading, if you want to: a WebDAV account or an Audiobookshelf server]]</li>
+        </ul>
+      </div>
+      <nav class="toc" aria-label="[[Inhalt||Contents]]">
+        <ol>
+          <li><a href="#suchen">[[Doku suchen||Search]]</a></li>
+          <li><a href="#zusammenfassen">[[Teile zusammenfassen||Combine the parts]]</a></li>
+          <li><a href="#umwandeln">[[Umwandeln||Convert]]</a></li>
+          <li><a href="#kapitel">[[Kapitel prüfen||Check the chapters]]</a></li>
+          <li><a href="#cover">[[Cover gestalten||Design the cover]]</a></li>
+          <li><a href="#freigeben">[[Freigeben||Release]]</a></li>
+          <li><a href="#webdav">[[Auf WebDAV laden||Upload to WebDAV]]</a></li>
+          <li><a href="#audiobookshelf">[[Auf Audiobookshelf laden||Upload to Audiobookshelf]]</a></li>
+        </ol>
+      </nav>
+
+      <section class="guide-step" id="suchen">
+        <h2>[[Die Dokumentation in der Mediathek suchen||Search the media library]]</h2>
+        <p>[[Öffne den Bereich <strong>Suche</strong>, gib den Titel ein und drücke die Eingabetaste. tv2m4b durchsucht über MediathekViewWeb die Mediatheken von ARD, ZDF, ARTE, 3sat und weiteren Sendern auf einmal. Willst du nur einen Sender sehen, wähle ihn unter <strong>Einzelne Sender</strong>, hier ZDF.||Open <strong>Suche</strong> (search), type the title and press Return. Through MediathekViewWeb, tv2m4b searches the media libraries of ARD, ZDF, ARTE, 3sat and other broadcasters at once. To see a single broadcaster only, pick it under <strong>Einzelne Sender</strong> (individual channels), here ZDF.]]</p>
+        <p>[[Setze vor allen vier Teilen ein Häkchen und klicke auf <strong>Ausgewählte zur Warteliste hinzufügen</strong>. Die Häkchen bleiben auch bei einer neuen Suche erhalten, falls ein Teil unter einem anderen Titel steht.||Tick all four parts and click <strong>Ausgewählte zur Warteliste hinzufügen</strong> (add selected to queue). Your ticks survive a new search, in case one part is listed under a different title.]]</p>
+        {{bild:a-suche|[[Suche in tv2m4b: vier Folgen einer Dokumentation vom ZDF sind angehakt, die Hörfassungen gelb markiert.||Search in tv2m4b: four episodes of a ZDF documentary are ticked, audio-described versions are highlighted in yellow.]]|[[Vier Teile gefunden und angehakt.||All four parts found and ticked.]]}}
+        <p class="tip">[[<strong>Tipp:</strong> Gelbe Zeilen mit Stern sind Hörfassungen. Darin beschreibt eine Stimme, was im Bild passiert. Zum reinen Zuhören sind sie meist die bessere Wahl.||<strong>Tip:</strong> yellow rows with a star are audio-described versions. A voice explains what happens on screen, which usually makes them the better choice for listening.]]</p>
+      </section>
+
+      <section class="guide-step" id="zusammenfassen">
+        <h2>[[Die vier Teile zu einem Hörbuch zusammenfassen||Combine the four parts into one audiobook]]</h2>
+        <p>[[In der <strong>Warteliste</strong> ist zunächst jeder Teil ein eigenes Hörbuch. Klicke auf <strong>Serien erkennen</strong>: tv2m4b liest die Folgennummern aus den Titeln, etwa „Folge 2“, „Teil 2“ oder „(2/4)“, und schlägt ein gemeinsames Hörbuch in der richtigen Reihenfolge vor. Fehlt ein Teil, steht das in der Vorschau.||In the <strong>Warteliste</strong> (queue), each part starts out as its own audiobook. Click <strong>Serien erkennen …</strong> (detect series): tv2m4b reads the episode numbers from the titles, such as “Folge 2”, “Teil 2” or “(2/4)”, and suggests one audiobook in the right order. If a part is missing, the preview says so.]]</p>
+        <p>[[Passt der Vorschlag, klicke auf <strong>Übernehmen</strong>. Den Titel änderst du per Doppelklick. Mit ⌘Z machst du alles rückgängig.||If the suggestion looks right, click <strong>Übernehmen</strong> (apply). Double-click the title to change it. ⌘Z undoes everything.]]</p>
+        {{bild:a-serie|[[Vorschau „Serien erkennen“: vier Folgen der Dokumentation werden zu einem Hörbuch zusammengefasst.||“Detect series” preview: four episodes of the documentary are combined into one audiobook.]]|[[Aus vier Sendungen wird ein Hörbuch.||Four programmes become one audiobook.]]}}
+      </section>
+
+      <section class="guide-step" id="umwandeln">
+        <h2>[[Laden und in M4B umwandeln||Download and convert to M4B]]</h2>
+        <p>[[Klicke auf <strong>Abarbeitung starten / fortsetzen</strong>. Den Rest erledigt die App: Sie lädt jeden Teil in der kleinsten Videoqualität, liest den Ton aus, gleicht die Lautstärke an und löscht das geladene Video sofort wieder. Sind alle vier Teile bereit, entsteht daraus eine einzige M4B-Datei.||Click <strong>Abarbeitung starten / fortsetzen</strong> (start / resume). The app does the rest: it downloads each part in the smallest video quality, extracts the audio, evens out the volume and deletes the downloaded video right away. Once all four parts are ready, they become a single M4B file.]]</p>
+        <p>[[Du kannst jederzeit anhalten oder die App beenden. Beim nächsten Start geht es an derselben Stelle weiter.||You can pause or quit at any time. The next start picks up where it left off.]]</p>
+        {{bild:a-warteliste|[[Warteliste: zwei Teile sind bereit, der dritte wird verarbeitet, der vierte lädt.||Queue: two parts are ready, the third is being processed, the fourth is downloading.]]|[[Während ein Teil lädt, wird der vorige schon verarbeitet.||While one part downloads, the previous one is already being processed.]]}}
+      </section>
+
+      <section class="guide-step" id="kapitel">
+        <h2>[[Kapitel und Metadaten prüfen||Check chapters and metadata]]</h2>
+        <p>[[Das fertige Hörbuch liegt im <strong>Archiv</strong>. Markiere es und klicke auf <strong>Metadaten bearbeiten</strong>. Im Reiter <strong>Kapitel</strong> beginnt jeder Teil mit seinem Titel, danach folgt etwa alle zehn Minuten ein weiteres Kapitel. Sein Name ist der erste Satz aus den Untertiteln.||The finished audiobook is in the <strong>Archiv</strong> (archive). Select it and click <strong>Metadaten bearbeiten …</strong> (edit metadata). On the <strong>Kapitel</strong> (chapters) tab, each part starts with its title, followed by another chapter about every ten minutes. Its name is the first sentence from the subtitles.]]</p>
+        <p>[[Kapitelnamen und Bildtexte änderst du per Doppelklick, Titel und Beschreibung im Reiter <strong>Metadaten</strong>. Mit <strong>Speichern</strong> stehen die Änderungen in der Datei, ohne dass der Ton neu kodiert wird.||Double-click chapter names and picture captions to change them; title and description are on the <strong>Metadaten</strong> tab. <strong>Speichern</strong> (save) writes the changes to the file without re-encoding the audio.]]</p>
+        {{bild:a-kapitel|[[Kapitelliste des Hörbuchs mit Startzeit, Kapitelnamen und einem Bild je Kapitel.||Chapter list of the audiobook with start time, chapter names and a picture for each chapter.]]|[[20 Kapitel, jedes mit eigenem Bild.||20 chapters, each with its own picture.]]}}
+      </section>
+
+      <section class="guide-step" id="cover">
+        <h2>[[Ein Cover aussuchen||Pick a cover]]</h2>
+        <p>[[Ein Cover hat das Hörbuch schon. Gefällt es dir nicht, öffne <strong>Cover gestalten</strong>. Links stehen zehn Vorschläge, rechts Schrift, Farben und Aufbau. <strong>Übernehmen</strong> schreibt das neue Cover in die Datei.||The audiobook already has a cover. If you don't like it, open <strong>Cover gestalten …</strong> (design cover). Ten suggestions are on the left; font, colours and layout are on the right. <strong>Übernehmen</strong> (apply) writes the new cover to the file.]]</p>
+        {{bild:a-cover|[[Cover-Editor mit Vorschlägen links, großer Vorschau in der Mitte und Einstellungen rechts.||Cover editor with suggestions on the left, a large preview in the middle and settings on the right.]]|[[Vorschlag anklicken, anpassen, übernehmen.||Click a suggestion, adjust it, apply.]]}}
+      </section>
+
+      <section class="guide-step" id="freigeben">
+        <h2>[[Das Hörbuch zum Hochladen freigeben||Release the audiobook for upload]]</h2>
+        <p>[[tv2m4b lädt nur hoch, was du freigibst. Setze dafür im Archiv den Haken bei <strong>WebDAV</strong>, <strong>ABS</strong> (Audiobookshelf) oder <strong>Beide</strong>. Willst du das Hörbuch nur auf dem Mac oder in Apple Bücher hören, bist du hier fertig.||tv2m4b only uploads what you release. In the archive, tick <strong>WebDAV</strong>, <strong>ABS</strong> (Audiobookshelf) or <strong>Beide</strong> (both). If you only want to listen on your Mac or in Apple Books, you are done here.]]</p>
+        {{bild:a-archiv|[[Archiv mit dem fertigen Hörbuch, freigegeben für WebDAV und Audiobookshelf.||Archive with the finished audiobook, released for WebDAV and Audiobookshelf.]]|[[Die Haken rechts bestimmen das Ziel.||The ticks on the right set the destination.]]}}
+      </section>
+
+      <section class="guide-step" id="webdav">
+        <h2>[[Hörbuch auf WebDAV hochladen||Upload the audiobook to WebDAV]]</h2>
+        <p>[[Trage im Bereich <strong>WebDAV</strong> einmalig Server-URL, Benutzername, Passwort und Zielordner ein. Prüfe sie mit <strong>Verbindung testen</strong> und klicke auf <strong>Verbindung speichern</strong>. Das Passwort kommt in den Schlüsselbund deines Macs. Bei Koofr brauchst du ein eigenes App-Passwort.||In the <strong>WebDAV</strong> section, enter server URL, user name, password and target folder once. Check them with <strong>Verbindung testen</strong> (test connection), then click <strong>Verbindung speichern</strong> (save connection). The password goes into your Mac's keychain. Koofr needs a separate app password.]]</p>
+        <p>[[<strong>Freigegebene hochladen</strong> überträgt alle neuen und geänderten Hörbücher. Auf dem Server löscht tv2m4b nie etwas.||<strong>Freigegebene hochladen</strong> (upload released) transfers all new and changed audiobooks. tv2m4b never deletes anything on the server.]]</p>
+        {{bild:a-webdav|[[Bereich WebDAV: Zugangsdaten oben, darunter das Hörbuch mit Fortschrittsbalken beim Hochladen.||WebDAV section: login details at the top, below them the audiobook with a progress bar while uploading.]]|[[Der Upload auf den WebDAV-Speicher läuft.||Uploading to WebDAV storage.]]}}
+      </section>
+
+      <section class="guide-step" id="audiobookshelf">
+        <h2>[[Hörbuch auf Audiobookshelf hochladen||Upload the audiobook to Audiobookshelf]]</h2>
+        <p>[[Trage im Bereich <strong>Audiobookshelf</strong> die Adresse deines Servers ein und klicke auf <strong>Anmelden</strong>. Du brauchst ein Konto mit Admin-Rechten. Das Passwort wird nur für die Anmeldung benutzt; gespeichert wird ein eigener API-Schlüssel. Wähle dann eine Bibliothek oder lege mit <strong>Bibliothek anlegen …</strong> eine eigene an.||In the <strong>Audiobookshelf</strong> section, enter your server's address and click <strong>Anmelden …</strong> (log in). You need an account with admin rights. The password is only used for logging in; what gets stored is a separate API key. Then choose a library, or create one with <strong>Bibliothek anlegen …</strong> (create library).]]</p>
+        <p>[[<strong>Freigegebene übertragen</strong> lädt das Hörbuch hoch und setzt Titel, Autor, Serie, Beschreibung, Kapitel und Cover. Änderst du später etwas, ersetzt tv2m4b das Hörbuch an Ort und Stelle. Dein Hörfortschritt bleibt dabei erhalten.||<strong>Freigegebene übertragen</strong> (transfer released) uploads the audiobook and sets title, author, series, description, chapters and cover. If you change something later, tv2m4b replaces the audiobook in place and your listening progress is kept.]]</p>
+        {{bild:a-audiobookshelf|[[Bereich Audiobookshelf: angemeldet, Bibliothek gewählt, das Hörbuch wird übertragen.||Audiobookshelf section: logged in, library selected, the audiobook is being transferred.]]|[[Danach steht das Hörbuch in der Audiobookshelf-App bereit.||Afterwards the audiobook is ready in the Audiobookshelf app.]]}}
+      </section>
+
+      <section class="faq" id="fragen">
+        <h2>[[Häufige Fragen||Common questions]]</h2>
+        <details>
+          <summary>[[Darf ich Sendungen aus der Mediathek als Hörbuch speichern?||May I save media-library programmes as audiobooks?]]</summary>
+          <p>[[Die Hörbücher sind nur für dich gedacht, nicht zum Weitergeben oder Veröffentlichen. Lade sie deshalb nur auf Speicher und Server, die nicht öffentlich zugänglich sind. tv2m4b umgeht weder Kopierschutz noch Ländersperren. Eine Rechtsberatung ist das nicht.||The audiobooks are meant for you only, not for passing on or publishing. So only upload them to storage and servers that are not open to the public. tv2m4b bypasses neither copy protection nor country blocks. This is not legal advice.]]</p>
+        </details>
+        <details>
+          <summary>[[Wie groß wird das Hörbuch?||How large is the audiobook?]]</summary>
+          <p>[[Rund 24 MB pro Stunde. Vier Teile zu je einer Dreiviertelstunde ergeben also etwa 70 MB.||About 24 MB per hour. Four parts of 45 minutes each come to roughly 70 MB.]]</p>
+        </details>
+        <details>
+          <summary>[[Ein Teil der Doku fehlt in der Suche. Was tun?||One part is missing from the search. What now?]]</summary>
+          <p>[[Sendungen verschwinden nach einer Weile aus den Mediatheken, einzelne Teile auch früher. Suche nach dem Reihentitel ohne Zusatz und schalte <strong>auch in Beschreibung suchen</strong> ein. Taucht der Teil nicht auf, ist er gerade nicht abrufbar.||Programmes leave the media libraries after a while, sometimes one part before the others. Search for the series title alone and switch on <strong>auch in Beschreibung suchen</strong> (search descriptions too). If the part still doesn't show up, it is not available right now.]]</p>
+        </details>
+        <details>
+          <summary>[[Der Upload zu Audiobookshelf bricht bei großen Hörbüchern ab.||Uploads to Audiobookshelf fail for large audiobooks.]]</summary>
+          <p>[[Läuft dein Server hinter Cloudflare, lässt der Dienst in den kleinen Tarifen höchstens 100 MB je Upload durch. Unter <strong>Upload-User erzeugen …</strong> richtest du eine zweite Adresse ein, die an Cloudflare vorbeiführt, zum Beispiel im Heimnetz.||If your server sits behind Cloudflare, its smaller plans allow at most 100 MB per upload. Under <strong>Upload-User erzeugen …</strong> (create upload user) you can set up a second address that goes around Cloudflare, for example on your home network.]]</p>
+        </details>
+      </section>
+
+      <aside class="next">
+        <a class="card" href="{{seite:video}}"><strong>[[Weiter: eigenes Video in ein Hörbuch umwandeln||Next: convert your own video to an audiobook]]</strong><span>[[Mit MP4-, MKV- oder MOV-Dateien von deinem Mac||With MP4, MKV or MOV files from your Mac]]</span></a>
+        <a class="btn btn-primary" href="https://github.com/cgdd-code/tv2m4b-pub/releases"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> [[tv2m4b für Mac herunterladen||Download tv2m4b for Mac]]</a>
+      </aside>
+    </article>
+  </main>

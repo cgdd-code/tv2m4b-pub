@@ -92,7 +92,7 @@ tv2m4b/
 │                              make_dmg.sh + make_dmg_background.py (DMG mit Fenster)
 ├── tests/                     pytest-Tests (inkl. Prüfung mit AVFoundation)
 ├── vendor/bin/                ffmpeg, ffprobe (nicht im Git; per fetch_ffmpeg.sh)
-└── docs/                      BENUTZERHANDBUCH.md, TECHNIK.md (PDFs beim Bauen); index.html, styles.css, assets/, .nojekyll (GitHub Pages)
+└── docs/                      BENUTZERHANDBUCH.md, TECHNIK.md (PDFs beim Bauen); Projektseite: styles.css, assets/, gebaute index.html/sitemap.xml (Quelle: site/)
 ```
 
 ## 3. Laufzeit-Verzeichnisse
@@ -506,15 +506,31 @@ Anlass: Veröffentlichungs-Check, Kriterium A1. Die Cover-Kennung (`----:com.tv2
 * `remove_tree(path, base)`: löscht nur, wenn `path` nach `resolve()` (`..` und symbolische Verknüpfungen aufgelöst) echt unterhalb von `base` liegt – nie `base` selbst; sonst Warnung im Protokoll. Alle `rmtree`-Aufrufe in `pipeline.py` und `cover_cache.py` laufen darüber (Basis: Arbeitsordner, Sendungsordner bzw. Cover-Speicher).
 * Test `tests/test_safe_fs.py` mit präparierter M4B-Datei, manipulierter Warteliste und symbolischer Verknüpfung.
 
-### Projektseite (GitHub Pages, `docs/index.html`)
+### Projektseite (GitHub Pages, `site/` → `docs/`)
 
-Statische Seite für `https://cgdd-code.github.io/tv2m4b-pub/`: `docs/index.html`, `docs/styles.css`, `docs/assets/app.js`. Kein Framework, kein CDN, nur relative Pfade, damit sie lokal und unter Pages gleich funktioniert. GitHub Pages: Branch `main`, Ordner `/docs`. `docs/.nojekyll` verhindert, dass Jekyll die Markdown-Doku umbaut. Sprache (DE/EN) und Hell/Dunkel merkt sich `localStorage`; ohne gespeicherte Wahl gilt die Browsersprache bzw. `prefers-color-scheme`. Der Hellmodus nutzt einen graugelben Hintergrund.
+Statische Seiten für `https://cgdd-code.github.io/tv2m4b-pub/`, gebaut mit **`scripts/build_site.py`** aus den Quellen in `site/`. **Die `index.html`-Dateien und `sitemap.xml` in `docs/` nie von Hand ändern** – sie werden überschrieben. Von Hand gepflegt werden `site/*.html`, `docs/styles.css` und `docs/assets/app.js`. Kein Framework, kein CDN, nur relative Pfade. GitHub Pages: Branch `main`, Ordner `/docs`; `docs/.nojekyll` verhindert, dass Jekyll die Markdown-Doku umbaut.
 
-Zielgruppe sind Anwender, nicht Entwickler: kurze Sätze, keine Kommandozeilen-Doku. Reihenfolge: Kopf (Beispiel-Cover `assets/screens/cover.jpg` mit nachgebauter Kapitelliste in HTML), drei Schritte, Funktionen, Bildschirmfotos, Sender (MediathekViewWeb), Installation (Quellcode eingeklappt unter „Für Entwickler“), „Gut zu wissen“, Fragen. Symbole kommen aus einem SVG-Sprite am Anfang von `<body>` (`<symbol id="i-…">`, Einsatz per `<use>`), Texte stehen je Sprache in `span.lang-de`/`span.lang-en`.
+| Seite | Quelle | Deutsch | Englisch |
+|---|---|---|---|
+| Startseite | `site/index.html` | `/` | `/en/` |
+| Anleitung: vierteilige Mediathek-Doku bis zum Upload | `site/anleitung-mediathek.html` | `/mediathek-doku-als-hoerbuch/` | `/en/german-tv-documentary-to-audiobook/` |
+| Anleitung: eigenes Video bis zum Upload | `site/anleitung-video.html` | `/video-in-hoerbuch-umwandeln/` | `/en/convert-video-to-audiobook/` |
 
-Die Galerie zeigt echte Screenshots aus `docs/assets/screens/` (`suche`, `warteliste`, `cover-editor`, je mit `-dunkel`), erzeugt mit `scripts/make_screenshots.py --dark --landing` (siehe unten). `app.js` tauscht sie über `data-src-light`/`data-src-dark` passend zu Hell/Dunkel. Alle Bilder darin sind Perlin-Rauschen, alle Titel erfunden; das sagen die Leiste im Bild und jede Bildunterschrift. `tests/test_landing.py` prüft relative Pfade, Version (`__version__`), Senderliste (`mvw_api.ALL_CHANNELS`), die Platzhalter-Hinweise und den Footer.
+Kopf- und Fußzeile stehen in `site/_kopf.html` und `site/_fuss.html`. Beide Sprachen stehen in derselben Quelle nebeneinander: `[[Deutsch||Englisch]]`; die übrigen Platzhalter (`{{root}}`, `{{seite:…}}`, `{{bild:…}}`, `{{version}}`) erklärt der Kopf von `build_site.py`. In Zeilen mit `display: flex` (Installation, Häkchenlisten, Hinweise) muss der Text in einem `<span>` stehen, sonst zerfällt er in Spalten.
+
+**Suchmaschinen**: Bis 0.4.1 standen beide Sprachen unter einer Adresse und wurden per JavaScript umgeschaltet; Suchroboter sahen nur eine davon. Seitdem hat jede Sprache eigene Adressen, verbunden über `canonical` und `hreflang` (`x-default` = Englisch). `app.js` leitet nie automatisch um, sondern zeigt nur einen Hinweis, wenn der Browser die andere Sprache bevorzugt. `build_site.py` erzeugt je Seite Titel und Beschreibung (`PAGES`), Open-Graph-Angaben mit Vorschaubild (`docs/assets/og-*.jpg`), die Bing-Bestätigung (`msvalidate.01`) und JSON-LD (`SoftwareApplication`, `WebSite`, `FAQPage`; Anleitungen `HowTo`, `BreadcrumbList`, `FAQPage`) – Fragen und Schritte werden aus dem Seiteninhalt gelesen. Dazu `docs/sitemap.xml`; bei Textänderungen das Datum `changed` in `PAGES` anpassen.
+
+**robots.txt**: Suchmaschinen lesen sie nur an der Wurzel einer Domain, hier `https://cgdd-code.github.io/robots.txt`. Eine Datei in `docs/` läge unter `/tv2m4b-pub/robots.txt` und bliebe wirkungslos; deshalb gibt es keine. Ohne Datei ist alles erlaubt. Die Sitemap wird stattdessen in den Bing Webmaster Tools bzw. der Google Search Console eingetragen.
+
+Zielgruppe sind Anwender, nicht Entwickler: kurze Sätze, keine Kommandozeilen-Doku. Reihenfolge: Kopf (Beispiel-Cover `assets/screens/cover.jpg` mit nachgebauter Kapitelliste in HTML), drei Schritte, Funktionen, Bildschirmfotos, Sender (MediathekViewWeb), Installation (Quellcode eingeklappt unter „Für Entwickler“), „Gut zu wissen“, Fragen. Symbole kommen aus einem SVG-Sprite am Anfang von `<body>` (`<symbol id="i-…">`, Einsatz per `<use>`), Texte stehen je Sprache in `[[…||…]]`. Sprache und Farbschema: Die Sprache ergibt sich aus der Adresse, Hell/Dunkel merkt sich `localStorage`, sonst gilt `prefers-color-scheme`.
+
+Die Galerie zeigt echte Screenshots aus `docs/assets/screens/` (`suche`, `warteliste`, `cover-editor`, je mit `-dunkel`), erzeugt mit `scripts/make_screenshots.py --dark --landing` (siehe unten). `app.js` tauscht sie über `data-src-light`/`data-src-dark` passend zu Hell/Dunkel. Alle Bilder darin sind Perlin-Rauschen, alle Titel erfunden; das sagen die Leiste im Bild und jede Bildunterschrift. Alle Bilder der Projektseite sind WebP (gut ein Fünftel der PNG-Größe). `tests/test_landing.py` prüft, ob `docs/` zum Stand von `site/` und zur Version passt, dazu Verweise und Sprungmarken, Sprachverweise, Titellängen, JSON-LD, Sitemap, Senderliste (`mvw_api.ALL_CHANNELS`), die Platzhalter-Hinweise und den Footer.
 
 **Footer „Weitere Projekte“** (seit 0.4.0): `<ul class="projects">` verlinkt je öffentlichem Projekt von cgdd-code die Homepage (`data-repo="<Name>"`), das Repository und einen kurzen Slogan (DE/EN). `scripts/check_projects.py` vergleicht die Liste über `gh repo list` mit GitHub (ohne Forks, Archiviertes und tv2m4b selbst) und endet mit 1, wenn etwas fehlt oder verschwunden ist. **Vor jeder neuen Version der Projektseite ausführen**; `publish_release.sh` ruft es zusätzlich als Warnung auf.
+
+### Bilder der Anleitungen (`scripts/make_guide_screenshots.py`)
+
+Erzeugt `docs/assets/guide/a-*.webp` (Mediathek) und `b-*.webp` (eigenes Video), je hell und `-dunkel`, sowie die Vorschaubilder `og-de.jpg`/`og-en.jpg`. Es ist die echte Oberfläche mit erfundenen Daten: Die Demo-Hörbücher entstehen mit den Bausteinen des Programms (Kapitel, Bildtexte, Tags, Cover-Paket) aus Stille, ein leerer `free`-Block bringt sie auf die übliche Größe. Serverzustände (WebDAV, Audiobookshelf) sind fest eingetragen, es gibt keine Netzwerkzugriffe, der Schlüsselbund bleibt unberührt. `--only a` bzw. `--only b` erzeugt nur eine Anleitung; beide Aufrufe lassen sich gleichzeitig starten (zusammen rund eine Minute). Danach `build_site.py` ausführen, weil die Bildgrößen im HTML stehen.
 
 ### Screenshots (`scripts/make_screenshots.py`, seit 0.3.1)
 

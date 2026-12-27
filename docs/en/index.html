@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<!-- Erzeugt von scripts/build_site.py aus site/index.html – dort ändern, nicht hier. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tv2m4b – turn TV shows and videos into audiobooks (Mac)</title>
+  <meta name="description" content="Free Mac app: turns programmes from ARD, ZDF and ARTE and your own videos into M4B audiobooks with chapters and a cover. Open source, no account.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="msvalidate.01" content="FAEB2E672D676FDFBBD193542A453BAC" />
+  <link rel="canonical" href="https://cgdd-code.github.io/tv2m4b-pub/en/">
+  <link rel="alternate" hreflang="de" href="https://cgdd-code.github.io/tv2m4b-pub/">
+  <link rel="alternate" hreflang="en" href="https://cgdd-code.github.io/tv2m4b-pub/en/">
+  <link rel="alternate" hreflang="x-default" href="https://cgdd-code.github.io/tv2m4b-pub/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="tv2m4b">
+  <meta property="og:title" content="tv2m4b – turn TV shows and videos into audiobooks (Mac)">
+  <meta property="og:description" content="Free Mac app: turns programmes from ARD, ZDF and ARTE and your own videos into M4B audiobooks with chapters and a cover. Open source, no account.">
+  <meta property="og:url" content="https://cgdd-code.github.io/tv2m4b-pub/en/">
+  <meta property="og:image" content="https://cgdd-code.github.io/tv2m4b-pub/assets/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    /* Gespeicherte Darstellung (hell/dunkel) setzen, bevor die Seite gezeichnet wird. */
+    try {
+      var t = localStorage.getItem("tv2m4b-theme");
+      if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); }
+    } catch (error) { /* privater Modus: Systemeinstellung gilt */ }
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://cgdd-code.github.io/tv2m4b-pub/#app",
+   "name": "tv2m4b",
+   "url": "https://cgdd-code.github.io/tv2m4b-pub/en/",
+   "description": "Free Mac app: turns programmes from ARD, ZDF and ARTE and your own videos into M4B audiobooks with chapters and a cover. Open source, no account.",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "macOS 15+",
+   "softwareVersion": "0.4.1",
+   "downloadUrl": "https://github.com/cgdd-code/tv2m4b-pub/releases/latest",
+   "license": "https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE",
+   "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/og-en.jpg",
+   "inLanguage": "de",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "author": {
+    "@type": "Organization",
+    "name": "cgdd-code",
+    "url": "https://github.com/cgdd-code"
+   },
+   "sameAs": "https://github.com/cgdd-code/tv2m4b-pub"
+  },
+  {
+   "@type": "WebSite",
+   "name": "tv2m4b",
+   "url": "https://cgdd-code.github.io/tv2m4b-pub/en/",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "macOS says the app cannot be verified.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is normal the first time, because the app is not registered with Apple. In System Settings → Privacy & Security, click Open Anyway. If you like the terminal, you can use this command instead: xattr -dr com.apple.quarantine /Applications/tv2m4b.app"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where are my audiobooks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In the archive folder you chose on first launch – usually Documents/tv2m4b/archiv. In the app, the Archiv section lists every finished audiobook."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I convert my own videos or whole seasons?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Drag files or folders onto the queue (Warteliste), check the suggestion, add it. MP4, MKV, MOV, AVI, TS and other formats work. If there are several audio tracks, you can choose. Copy-protected films, such as iTunes Store purchases, do not work."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why are chapters only called “Kapitel 3 (20:00)”?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The programme has no subtitles, so there is no sentence to turn into a name, and the time stays. The audio is not affected."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Apple Books doesn't show chapter pictures.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The pictures are in the file, but Apple Books only shows the cover for audiobooks. Chapters and cover do appear there. IINA or VLC, for example, show the chapter pictures."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "An ORF or SRF programme fails with “HTTP 403”.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The programme is only available in Austria or Switzerland. That is not a bug in the app, and tv2m4b does not bypass such blocks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "“Server could not be found (DNS)”.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Name resolution on your network is stuck. In the settings, under Netzwerk, choose another DNS service (Cloudflare or Quad9) and check with DNS testen."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <!-- Symbole: einmal definiert, unten per <use> eingesetzt (einheitliche Strichstärke). -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></symbol>
+    <symbol id="i-chapters" viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></symbol>
+    <symbol id="i-cover" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6m-2.5-3.5L12 11l2.5 2.5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  </svg>
+
+  <a class="skip" href="#inhalt">
+    Skip to content
+  </a>
+
+  <!-- Hinweis auf die andere Sprache: app.js blendet ihn ein, wenn der Browser sie bevorzugt (keine Umleitung). -->
+  <p class="lang-hint" id="lang-hint" lang="de" hidden>
+    <a href="../" hreflang="de">Diese Seite gibt es auch auf Deutsch</a>
+    <button type="button" aria-label="Ausblenden">×</button>
+  </p>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../en/">
+        <img src="../assets/icon.png" width="1024" height="1024" alt="">
+        <span>tv2m4b</span>
+      </a>
+      <nav class="site-nav" aria-label="Abschnitte / Sections">
+        <a href="../en/#so-gehts">How it works</a>
+        <a href="../en/#funktionen">Features</a>
+        <a href="../en/#anleitungen">Guides</a>
+        <a href="../en/#installation">Install</a>
+        <a href="../en/#fragen">FAQ</a>
+      </nav>
+      <div class="header-tools">
+        <nav class="seg" aria-label="Sprache / Language">
+          <a href="../" hreflang="de" lang="de">DE</a>
+          <a href="../en/" hreflang="en" lang="en" aria-current="page">EN</a>
+        </nav>
+        <button type="button" class="pill" id="theme-toggle" aria-pressed="false">
+          <span class="when-light">Light</span>
+          <span class="when-dark">Dark</span>
+        </button>
+        <a class="pill" href="https://github.com/cgdd-code/tv2m4b-pub">
+          <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- Kopf: Versprechen in einem Satz, Download, rechts ein fertiges Beispiel-Hörbuch -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <h1>
+            Television, for listening.
+          </h1>
+          <p class="lead">
+            tv2m4b turns programmes from ARD, ZDF, ARTE and other public broadcasters into an audiobook – with chapters, pictures and a cover. It shines with audio-described versions, where a voice tells you what happens on screen. Your own videos and whole seasons work too.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/cgdd-code/tv2m4b-pub/releases">
+              <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+              Download for Mac
+            </a>
+            <a class="btn" href="#so-gehts">
+              See how it works
+            </a>
+          </div>
+          <ul class="badges">
+            <li>Free</li>
+            <li>Open source (MIT)</li>
+            <li>macOS 15+ · Apple silicon</li>
+            <li>No account, no tracking</li>
+          </ul>
+        </div>
+
+        <figure class="book" aria-labelledby="book-caption">
+          <img class="book-cover" fetchpriority="high" src="../assets/screens/cover.jpg" width="720" height="720"
+            alt="Cover of a sample audiobook “Expedition Nordmeer – Staffel 1”, background made of Perlin noise.">
+          <div class="book-chapters">
+            <p class="book-title">Expedition Nordmeer – Staffel 1</p>
+            <ol>
+              <li><span>S1·E1 – Im Reich des Eises</span><span>0:00</span></li>
+              <li><span>Der Wind dreht nach Norden.</span><span>10:00</span></li>
+              <li><span>S1·E2 – Die Küste der Wale</span><span>44:00</span></li>
+              <li><span>S1·E3 – Licht über dem Fjord</span><span>1:28:10</span></li>
+            </ol>
+          </div>
+          <figcaption id="book-caption">
+            Example – invented titles, images made of Perlin noise.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Drei Schritte -->
+    <section id="so-gehts" class="wrap">
+      <h2>
+        Three steps to an audiobook
+      </h2>
+      <ol class="steps">
+        <li>
+          <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>
+          <h3>Search</h3>
+          <p>
+            Type a programme or series. Audio-described versions come first, marked with a star. Or drag your own videos into the queue.
+          </p>
+        </li>
+        <li>
+          <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span>
+          <h3>Queue</h3>
+          <p>
+            Tick, add to the queue, start. Downloading and converting then run on their own.
+          </p>
+        </li>
+        <li>
+          <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg></span>
+          <h3>Listen</h3>
+          <p>
+            The finished M4B file is in your archive – ready for Apple Books or any other audiobook app.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Funktionen -->
+    <section id="funktionen" class="band">
+      <div class="wrap">
+        <h2>
+          What's inside the audiobook
+        </h2>
+        <div class="features">
+          <article>
+            <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-chapters"/></svg></span>
+            <h3>Named chapters</h3>
+            <p>
+              A chapter about every ten minutes, at the end of a sentence. Its name is the first sentence from the subtitles.
+            </p>
+          </article>
+          <article>
+            <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span>
+            <h3>A picture per chapter</h3>
+            <p>
+              Each chapter gets a still from the programme. Apps such as IINA or VLC show it.
+            </p>
+          </article>
+          <article>
+            <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-cover"/></svg></span>
+            <h3>Your own cover</h3>
+            <p>
+              Ten suggestions to pick from. Font, colours and picture can be adjusted.
+            </p>
+          </article>
+          <article>
+            <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span>
+            <h3>Audio description first</h3>
+            <p>
+              If a programme also exists with audio description, search shows that version first.
+            </p>
+          </article>
+          <article>
+            <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-stack"/></svg></span>
+            <h3>A series as one audiobook</h3>
+            <p>
+              Several episodes become one file, in the right order. The app can detect series for you.
+            </p>
+          </article>
+          <article>
+            <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></span>
+            <h3>To your own devices</h3>
+            <p>
+              If you like, tv2m4b uploads finished audiobooks to your WebDAV storage or your Audiobookshelf server.
+            </p>
+          </article>
+          <article class="wide">
+            <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg></span>
+            <h3>Your own videos and seasons</h3>
+            <p>
+              Drop in films or whole folders: tv2m4b reads series, season and episode from the file names and makes one audiobook per season. Your files are only read – never changed, deleted or uploaded.
+            </p>
+          </article>
+        </div>
+        <p class="aside">
+          <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+          <span>About 24 MB per hour, at an even volume. Everything happens on your Mac.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Bebilderte Anleitungen (eigene Seiten) -->
+    <section id="anleitungen" class="wrap">
+      <h2>Guides with pictures</h2>
+      <div class="cards">
+        <a class="card" href="../en/german-tv-documentary-to-audiobook/">
+          <img src="../assets/guide/a-suche.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/a-suche.webp" data-src-dark="../assets/guide/a-suche-dunkel.webp" alt="">
+          <strong>Turn a German TV documentary into an audiobook</strong>
+          <span>Find four parts from ZDF, combine them into one audiobook and upload it to WebDAV or Audiobookshelf.</span>
+        </a>
+        <a class="card" href="../en/convert-video-to-audiobook/">
+          <img src="../assets/guide/b-import.webp" width="1600" height="1078" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/b-import.webp" data-src-dark="../assets/guide/b-import-dunkel.webp" alt="">
+          <strong>Convert your own video to an audiobook</strong>
+          <span>From an MP4 or MKV file on your Mac to an M4B audiobook with chapters – all the way to the upload.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bildschirmfotos -->
+    <section id="bilder" class="wrap">
+      <h2>
+        What the app looks like
+      </h2>
+      <p class="intro">
+        Real screenshots. Titles and images are invented placeholders, nothing comes from a media library. Click to enlarge.
+      </p>
+      <ul class="gallery">
+        <li>
+          <figure>
+            <button type="button" class="zoom">
+              <img src="../assets/screens/suche.webp" width="1600" height="1068" loading="lazy"
+                data-src-light="../assets/screens/suche.webp"
+                data-src-dark="../assets/screens/suche-dunkel.webp"
+                alt="Search with eight invented hits. Five audio-described ones are tinted and starred, two episodes are ticked.">
+            </button>
+            <figcaption>
+              <strong>Search.</strong> Audio-described versions come first. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em>
+            </figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <button type="button" class="zoom">
+              <img src="../assets/screens/warteliste.webp" width="1600" height="1068" loading="lazy"
+                data-src-light="../assets/screens/warteliste.webp"
+                data-src-dark="../assets/screens/warteliste-dunkel.webp"
+                alt="Queue with three audiobooks: a three-episode series in progress, one finished, one waiting.">
+            </button>
+            <figcaption>
+              <strong>Queue.</strong> Three episodes become one audiobook. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="wide">
+          <figure>
+            <button type="button" class="zoom">
+              <img src="../assets/screens/cover-editor.webp" width="1600" height="912" loading="lazy"
+                data-src-light="../assets/screens/cover-editor.webp"
+                data-src-dark="../assets/screens/cover-editor-dunkel.webp"
+                alt="Cover editor with suggestions on the left, a large preview in the middle and settings for font and layout on the right. Backgrounds are Perlin noise.">
+            </button>
+            <figcaption>
+              <strong>Cover editor.</strong> Pick a suggestion, adjust, done. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Quelle der Sendungen -->
+    <section id="sender" class="band">
+      <div class="wrap">
+        <h2>
+          Where the programmes come from
+        </h2>
+        <p class="intro">
+          tv2m4b searches through <a href="https://mediathekviewweb.de">MediathekViewWeb</a>. This volunteer project gathers the public-service media libraries in one place – without it, tv2m4b would not exist. Thank you! These channels are included:
+        </p>
+        <div class="channel-groups">
+          <div>
+            <h3>Germany</h3>
+            <ul class="channels">
+              <li>ARD</li><li>ARD-alpha</li><li>BR</li><li>DW</li><li>Funk.net</li><li>HR</li><li>KiKA</li>
+              <li>MDR</li><li>NDR</li><li>ONE</li><li>PHOENIX</li><li>Radio Bremen TV</li><li>RBB</li><li>SR</li>
+              <li>SWR</li><li>tagesschau24</li><li>WDR</li><li>ZDF</li><li>ZDF-tivi</li><li>ZDFinfo</li><li>ZDFneo</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Austria</h3>
+            <ul class="channels"><li>ORF</li></ul>
+            <h3>Switzerland</h3>
+            <ul class="channels"><li>SRF</li></ul>
+            <h3>International</h3>
+            <ul class="channels"><li>3Sat</li><li>ARTE.DE</li><li>ARTE.FR</li><li>ARTE.EN</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation -->
+    <section id="installation" class="wrap">
+      <h2>
+        Install
+      </h2>
+      <p class="intro">
+        You need a Mac with Apple silicon (M1 or later) and macOS 15 or later.
+      </p>
+      <ol class="install">
+        <li>
+          <span>Get the DMG file from the <a href="https://github.com/cgdd-code/tv2m4b-pub/releases">download page</a> and open it.</span>
+        </li>
+        <li>
+          <span>Drag <strong>tv2m4b</strong> into the <strong>Applications</strong> folder.</span>
+        </li>
+        <li>
+          <span>Open the app. macOS warns you the first time, because the app is not registered with Apple. Click <strong>Done</strong>.</span>
+        </li>
+        <li>
+          <span>Open <strong>System Settings → Privacy &amp; Security</strong>, choose <strong>Open Anyway</strong> at the bottom and confirm. You only do this once.</span>
+        </li>
+      </ol>
+      <p class="aside">
+        <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>On first launch, the app suggests folders for audiobooks and working files. The suggestions usually fit. The app itself is in German.</span>
+      </p>
+
+      <details class="dev">
+        <summary>
+          For developers: run from source
+        </summary>
+        <p>
+          Python 3.12 or later. In a clone of the <a href="https://github.com/cgdd-code/tv2m4b-pub">repository</a>:
+        </p>
+        <div class="codeblock">
+          <button type="button" class="copy-btn" data-copy="src-start">
+            <span class="copy-idle">Copy</span>
+            <span class="copy-done">Copied</span>
+          </button>
+          <pre id="src-start"><code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+scripts/fetch_ffmpeg.sh
+.venv/bin/python run_tv2m4b.py</code></pre>
+        </div>
+        <p>
+          Tests: <code>.venv/bin/python -m pytest -q</code> · build your own app: <code>scripts/build_app.sh</code> · details in the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/TECHNIK.md">technical notes</a> (German).
+        </p>
+      </details>
+    </section>
+
+    <!-- Gut zu wissen -->
+    <section id="gut-zu-wissen" class="band">
+      <div class="wrap">
+        <h2>
+          Good to know
+        </h2>
+        <div class="know">
+          <ul class="ticks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+              <span>The audiobooks are for you only – not for passing on or publishing.</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+              <span>Search covers public broadcasters only, and only what is in the media library right now. Copy protection is never bypassed, not even for your own videos.</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+              <span>Chapter names only exist when the programme or video has subtitles.</span></li>
+          </ul>
+          <ul class="ticks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+              <span>ORF and SRF programmes are often only available in Austria or Switzerland.</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+              <span>A hobby project without warranty – not connected to the broadcasters, MediathekViewWeb or Apple.</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+              <span>The app collects no data and needs no account.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fragen -->
+    <section id="fragen" class="wrap faq">
+      <h2>
+        Common questions
+      </h2>
+
+      <details>
+        <summary>
+          macOS says the app cannot be verified.
+        </summary>
+        <p>
+          That is normal the first time, because the app is not registered with Apple. In System Settings → Privacy &amp; Security, click <strong>Open Anyway</strong>. If you like the terminal, you can use this command instead:
+        </p>
+        <div class="codeblock">
+          <button type="button" class="copy-btn" data-copy="src-quarantine">
+            <span class="copy-idle">Copy</span>
+            <span class="copy-done">Copied</span>
+          </button>
+          <pre id="src-quarantine"><code>xattr -dr com.apple.quarantine /Applications/tv2m4b.app</code></pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          Where are my audiobooks?
+        </summary>
+        <p>
+          In the archive folder you chose on first launch – usually <code>Documents/tv2m4b/archiv</code>. In the app, the <strong>Archiv</strong> section lists every finished audiobook.
+        </p>
+      </details>
+      <details>
+        <summary>
+          Can I convert my own videos or whole seasons?
+        </summary>
+        <p>
+          Yes. Drag files or folders onto the queue (<strong>Warteliste</strong>), check the suggestion, add it. MP4, MKV, MOV, AVI, TS and other formats work. If there are several audio tracks, you can choose. Copy-protected films, such as iTunes Store purchases, do not work.
+        </p>
+      </details>
+      <details>
+        <summary>
+          Why are chapters only called “Kapitel 3 (20:00)”?
+        </summary>
+        <p>
+          The programme has no subtitles, so there is no sentence to turn into a name, and the time stays. The audio is not affected.
+        </p>
+      </details>
+      <details>
+        <summary>
+          Apple Books doesn't show chapter pictures.
+        </summary>
+        <p>
+          The pictures are in the file, but Apple Books only shows the cover for audiobooks. Chapters and cover do appear there. IINA or VLC, for example, show the chapter pictures.
+        </p>
+      </details>
+      <details>
+        <summary>
+          An ORF or SRF programme fails with “HTTP 403”.
+        </summary>
+        <p>
+          The programme is only available in Austria or Switzerland. That is not a bug in the app, and tv2m4b does not bypass such blocks.
+        </p>
+      </details>
+      <details>
+        <summary>
+          “Server could not be found (DNS)”.
+        </summary>
+        <p>
+          Name resolution on your network is stuck. In the settings, under <strong>Netzwerk</strong>, choose another DNS service (Cloudflare or Quad9) and check with <strong>DNS testen</strong>.
+        </p>
+      </details>
+      <p class="aside">
+        <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>More in the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">user manual</a> (German) – also in the app under Help (⌘?). Found a bug? <a href="https://github.com/cgdd-code/tv2m4b-pub/issues">Report it here</a>.</span>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">
+          <img src="../assets/icon.png" width="1024" height="1024" alt="">
+          <span>tv2m4b 0.4.1</span>
+        </p>
+        <p>
+          Free software under the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT License</a>. The finished app also contains GPL parts (mutagen, FFmpeg); their source is included in the DMG.
+        </p>
+        <p>
+          The code was written in dialogue with an AI; the project owner set the requirements and checked the results. More than a thousand automated tests back it up.
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../en/german-tv-documentary-to-audiobook/">Guide: TV documentary to audiobook</a></li>
+        <li><a href="../en/convert-video-to-audiobook/">Guide: convert video to audiobook</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub">Source code</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/releases">Downloads</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/issues">Report a bug</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">Manual</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/SECURITY.md">Security</a></li>
+        <li><a href="https://mediathekviewweb.de">MediathekViewWeb</a></li>
+      </ul>
+    </div>
+    <!-- Weitere Projekte: vor jeder neuen Version mit scripts/check_projects.py prüfen -->
+    <div class="wrap more-projects">
+      <h2>More projects</h2>
+      <ul class="projects">
+        <li data-repo="screentool">
+          <a href="https://cgdd-code.github.io/screentool/">screentool</a>
+          <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>
+          <span>Finds any screenshot again – offline and private.</span>
+        </li>
+        <li data-repo="WikiNachEpub">
+          <a href="https://cgdd-code.github.io/WikiNachEpub/">WikiNachEpub</a>
+          <a class="repo" href="https://github.com/cgdd-code/WikiNachEpub" aria-label="WikiNachEpub – GitHub">GitHub</a>
+          <span>Wikipedia as an e-book, right in your browser.</span>
+        </li>
+        <li data-repo="checkmate-pulsbit-ecg">
+          <a href="https://cgdd-code.github.io/checkmate-pulsbit-ecg/">checkmate-pulsbit-ecg</a>
+          <a class="repo" href="https://github.com/cgdd-code/checkmate-pulsbit-ecg" aria-label="checkmate-pulsbit-ecg – GitHub">GitHub</a>
+          <span>Read and archive ECGs from the Checkme Plus. Not a medical device.</span>
+        </li>
+        <li data-repo="atemAPNOE">
+          <a href="https://cgdd-code.github.io/atemAPNOE/">atemAPNOE</a>
+          <a class="repo" href="https://github.com/cgdd-code/atemAPNOE" aria-label="atemAPNOE – GitHub">GitHub</a>
+          <span>Stellar ventilator data as clear charts. Not a medical device.</span>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <button type="button" data-step="-1">
+        Previous
+      </button>
+      <button type="button" data-step="1">
+        Next
+      </button>
+      <button type="button" class="lightbox-close" data-close>
+        Close
+      </button>
+    </div>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

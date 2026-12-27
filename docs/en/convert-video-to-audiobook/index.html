@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<!-- Erzeugt von scripts/build_site.py aus site/anleitung-video.html – dort ändern, nicht hier. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convert video to audiobook (M4B) on a Mac | tv2m4b</title>
+  <meta name="description" content="Convert MP4, MKV or MOV files into an M4B audiobook with chapters and a cover on your Mac, then upload it to Audiobookshelf or WebDAV. With pictures.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="msvalidate.01" content="FAEB2E672D676FDFBBD193542A453BAC" />
+  <link rel="canonical" href="https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/">
+  <link rel="alternate" hreflang="de" href="https://cgdd-code.github.io/tv2m4b-pub/video-in-hoerbuch-umwandeln/">
+  <link rel="alternate" hreflang="en" href="https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/">
+  <link rel="alternate" hreflang="x-default" href="https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="tv2m4b">
+  <meta property="og:title" content="Convert video to audiobook (M4B) on a Mac | tv2m4b">
+  <meta property="og:description" content="Convert MP4, MKV or MOV files into an M4B audiobook with chapters and a cover on your Mac, then upload it to Audiobookshelf or WebDAV. With pictures.">
+  <meta property="og:url" content="https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/">
+  <meta property="og:image" content="https://cgdd-code.github.io/tv2m4b-pub/assets/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script>
+    /* Gespeicherte Darstellung (hell/dunkel) setzen, bevor die Seite gezeichnet wird. */
+    try {
+      var t = localStorage.getItem("tv2m4b-theme");
+      if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); }
+    } catch (error) { /* privater Modus: Systemeinstellung gilt */ }
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "Convert a video to an audiobook",
+   "description": "Convert MP4, MKV or MOV files into an M4B audiobook with chapters and a cover on your Mac, then upload it to Audiobookshelf or WebDAV. With pictures.",
+   "inLanguage": "en",
+   "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/og-en.jpg",
+   "tool": {
+    "@type": "HowToTool",
+    "name": "tv2m4b"
+   },
+   "step": [
+    {
+     "@type": "HowToStep",
+     "name": "Import the video",
+     "text": "Drag the file from the Finder onto the Warteliste (queue), or click Eigene Videos … (own videos, ⌘O) there. tv2m4b checks the video and suggests a title and an audio track. If the video has several audio tracks, the app picks German audio description, otherwise German, otherwise the default track. Choose a different one under Tonspur (audio track). Double-click the title to change it. Autor/Quelle (author/source) becomes the artist of the audiobook. Then click Zur Warteliste hinzufügen (add to queue). Tip: if a subtitle file with the same name sits next to the video, such as Film.de.srt, the chapters get meaningful names from it. A picture such as poster.jpg in the same folder becomes the basis for the cover.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/#importieren",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/b-import.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Convert the video to M4B",
+     "text": "Click Abarbeitung starten / fortsetzen (start / resume). tv2m4b extracts the audio, evens out the volume, places chapters at the end of sentences and takes a still from the video for each chapter. Your original stays as it is: the app only reads it and never copies, changes or deletes it. If the video is on an external drive, keep it connected until the audiobook is finished.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/#umwandeln",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/b-warteliste.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Check chapters and metadata",
+     "text": "You will find the finished audiobook in the Archiv (archive). Under Metadaten bearbeiten … (edit metadata), the Kapitel (chapters) tab shows a chapter with a picture about every ten minutes. With subtitles it is named after the first sentence, otherwise for example “Kapitel 3 (20:00)”. Double-click any name to change it.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/#kapitel",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/b-kapitel.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Design a cover",
+     "text": "Cover gestalten … (design cover) opens the cover editor. Pick one of ten suggestions and adjust font, colours and picture. Stills from your video are available as backgrounds, too. Übernehmen (apply) writes the cover to the file.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/#cover",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/b-cover.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Release it for upload",
+     "text": "In the archive, tick ABS (Audiobookshelf), WebDAV or Beide (both). Without a tick, the audiobook stays on your Mac only, where you can open it in Apple Books, for example.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/#freigeben",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/b-archiv.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Upload the audiobook to Audiobookshelf",
+     "text": "The first time: enter the server address, click Anmelden … (log in, with an admin account) and choose or create a library. After that, Freigegebene übertragen (transfer released) is all it takes. tv2m4b sets title, description, chapters and cover from the file.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/#audiobookshelf",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/b-audiobookshelf.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Or upload it to WebDAV",
+     "text": "In the WebDAV section, enter server URL, user name, password and target folder, then test and save the connection. Freigegebene hochladen (upload released) transfers the audiobook. From there, open it with any audiobook app that supports WebDAV.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/#webdav",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/b-webdav.webp"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "tv2m4b",
+     "item": "https://cgdd-code.github.io/tv2m4b-pub/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Convert video to audiobook",
+     "item": "https://cgdd-code.github.io/tv2m4b-pub/en/convert-video-to-audiobook/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I convert a whole season at once?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Drag the folder onto the queue. tv2m4b reads series, season and episode from the file names, for example S01E02, and makes one audiobook per season."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why M4B rather than MP3?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "M4B is the usual audiobook format: chapters, cover and description live in a single file, and audiobook apps remember where you stopped."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do purchased films or DVDs work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "tv2m4b cannot process copy-protected films, such as iTunes Store purchases, and it does not bypass copy protection. Only convert videos you are allowed to use."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does tv2m4b keep chapter marks from the video?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The app sets its own chapters, about every ten minutes and at the end of a sentence. You can change the interval in the settings."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <!-- Symbole: einmal definiert, unten per <use> eingesetzt (einheitliche Strichstärke). -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></symbol>
+    <symbol id="i-chapters" viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></symbol>
+    <symbol id="i-cover" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6m-2.5-3.5L12 11l2.5 2.5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  </svg>
+
+  <a class="skip" href="#inhalt">
+    Skip to content
+  </a>
+
+  <!-- Hinweis auf die andere Sprache: app.js blendet ihn ein, wenn der Browser sie bevorzugt (keine Umleitung). -->
+  <p class="lang-hint" id="lang-hint" lang="de" hidden>
+    <a href="../../video-in-hoerbuch-umwandeln/" hreflang="de">Diese Seite gibt es auch auf Deutsch</a>
+    <button type="button" aria-label="Ausblenden">×</button>
+  </p>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../en/">
+        <img src="../../assets/icon.png" width="1024" height="1024" alt="">
+        <span>tv2m4b</span>
+      </a>
+      <nav class="site-nav" aria-label="Abschnitte / Sections">
+        <a href="../../en/#so-gehts">How it works</a>
+        <a href="../../en/#funktionen">Features</a>
+        <a href="../../en/#anleitungen">Guides</a>
+        <a href="../../en/#installation">Install</a>
+        <a href="../../en/#fragen">FAQ</a>
+      </nav>
+      <div class="header-tools">
+        <nav class="seg" aria-label="Sprache / Language">
+          <a href="../../video-in-hoerbuch-umwandeln/" hreflang="de" lang="de">DE</a>
+          <a href="../../en/convert-video-to-audiobook/" hreflang="en" lang="en" aria-current="page">EN</a>
+        </nav>
+        <button type="button" class="pill" id="theme-toggle" aria-pressed="false">
+          <span class="when-light">Light</span>
+          <span class="when-dark">Dark</span>
+        </button>
+        <a class="pill" href="https://github.com/cgdd-code/tv2m4b-pub">
+          <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt" class="guide">
+    <article class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../en/">tv2m4b</a> <span aria-hidden="true">›</span> Convert video to audiobook</nav>
+      <h1>Convert a video to an audiobook</h1>
+      <p class="lead">How to turn a video file on your Mac into an M4B audiobook with chapters and a cover, and how to get it onto your Audiobookshelf server or WebDAV storage. The conversion runs on your Mac; your video is not uploaded anywhere.</p>
+      <div class="guide-box">
+        <h2>What you need</h2>
+        <ul>
+          <li>a Mac with Apple silicon and macOS 15 or later</li>
+          <li>the free app <a href="../../en/#installation">tv2m4b</a> – its interface is in German, so this guide names each button and explains it</li>
+          <li>a video without copy protection: MP4, M4V, MKV, MOV, AVI, TS, WebM, WMV and other formats</li>
+        </ul>
+      </div>
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#importieren">Import the video</a></li>
+          <li><a href="#umwandeln">Convert</a></li>
+          <li><a href="#kapitel">Check the chapters</a></li>
+          <li><a href="#cover">Design the cover</a></li>
+          <li><a href="#freigeben">Release</a></li>
+          <li><a href="#audiobookshelf">Upload to Audiobookshelf</a></li>
+          <li><a href="#webdav">Upload to WebDAV</a></li>
+        </ol>
+      </nav>
+
+      <section class="guide-step" id="importieren">
+        <h2>Import the video</h2>
+        <p>Drag the file from the Finder onto the <strong>Warteliste</strong> (queue), or click <strong>Eigene Videos …</strong> (own videos, ⌘O) there. tv2m4b checks the video and suggests a title and an audio track.</p>
+        <p>If the video has several audio tracks, the app picks German audio description, otherwise German, otherwise the default track. Choose a different one under <strong>Tonspur</strong> (audio track). Double-click the title to change it. <strong>Autor/Quelle</strong> (author/source) becomes the artist of the audiobook. Then click <strong>Zur Warteliste hinzufügen</strong> (add to queue).</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/b-import.webp" width="1600" height="1078" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/b-import.webp" data-src-dark="../../assets/guide/b-import-dunkel.webp"
+            alt="Import dialog with one film: title, duration, selected audio track “Deutsch – Audiodeskription” and subtitles found.">
+        </button>
+        <figcaption>The suggestion for a film with three audio tracks. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+        <p class="tip"><strong>Tip:</strong> if a subtitle file with the same name sits next to the video, such as <code>Film.de.srt</code>, the chapters get meaningful names from it. A picture such as <code>poster.jpg</code> in the same folder becomes the basis for the cover.</p>
+      </section>
+
+      <section class="guide-step" id="umwandeln">
+        <h2>Convert the video to M4B</h2>
+        <p>Click <strong>Abarbeitung starten / fortsetzen</strong> (start / resume). tv2m4b extracts the audio, evens out the volume, places chapters at the end of sentences and takes a still from the video for each chapter.</p>
+        <p>Your original stays as it is: the app only reads it and never copies, changes or deletes it. If the video is on an external drive, keep it connected until the audiobook is finished.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/b-warteliste.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/b-warteliste.webp" data-src-dark="../../assets/guide/b-warteliste-dunkel.webp"
+            alt="Queue with your own video while its audio is being extracted.">
+        </button>
+        <figcaption>The audio is extracted, the video stays untouched. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="kapitel">
+        <h2>Check chapters and metadata</h2>
+        <p>You will find the finished audiobook in the <strong>Archiv</strong> (archive). Under <strong>Metadaten bearbeiten …</strong> (edit metadata), the <strong>Kapitel</strong> (chapters) tab shows a chapter with a picture about every ten minutes. With subtitles it is named after the first sentence, otherwise for example “Kapitel 3 (20:00)”. Double-click any name to change it.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/b-kapitel.webp" width="1600" height="1085" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/b-kapitel.webp" data-src-dark="../../assets/guide/b-kapitel-dunkel.webp"
+            alt="Chapter list of a film with nine chapters, names taken from the subtitles and a preview of the chapter picture.">
+        </button>
+        <figcaption>Nine chapters for a film of just over an hour and a half. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="cover">
+        <h2>Design a cover</h2>
+        <p><strong>Cover gestalten …</strong> (design cover) opens the cover editor. Pick one of ten suggestions and adjust font, colours and picture. Stills from your video are available as backgrounds, too. <strong>Übernehmen</strong> (apply) writes the cover to the file.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/b-cover.webp" width="1600" height="912" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/b-cover.webp" data-src-dark="../../assets/guide/b-cover-dunkel.webp"
+            alt="Cover editor with ten suggestions for your own film.">
+        </button>
+        <figcaption>Ten suggestions, all adjustable. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="freigeben">
+        <h2>Release it for upload</h2>
+        <p>In the archive, tick <strong>ABS</strong> (Audiobookshelf), <strong>WebDAV</strong> or <strong>Beide</strong> (both). Without a tick, the audiobook stays on your Mac only, where you can open it in Apple Books, for example.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/b-archiv.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/b-archiv.webp" data-src-dark="../../assets/guide/b-archiv-dunkel.webp"
+            alt="Archive with the converted film as an audiobook, 1:34 hours, released for both destinations.">
+        </button>
+        <figcaption>The film has become an M4B file of about 36 MB. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="audiobookshelf">
+        <h2>Upload the audiobook to Audiobookshelf</h2>
+        <p>The first time: enter the server address, click <strong>Anmelden …</strong> (log in, with an admin account) and choose or create a library. After that, <strong>Freigegebene übertragen</strong> (transfer released) is all it takes. tv2m4b sets title, description, chapters and cover from the file.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/b-audiobookshelf.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/b-audiobookshelf.webp" data-src-dark="../../assets/guide/b-audiobookshelf-dunkel.webp"
+            alt="Audiobookshelf section: the converted film is being transferred to the “tv2m4b” library.">
+        </button>
+        <figcaption>Uploading to Audiobookshelf. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="webdav">
+        <h2>Or upload it to WebDAV</h2>
+        <p>In the <strong>WebDAV</strong> section, enter server URL, user name, password and target folder, then test and save the connection. <strong>Freigegebene hochladen</strong> (upload released) transfers the audiobook. From there, open it with any audiobook app that supports WebDAV.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/b-webdav.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/b-webdav.webp" data-src-dark="../../assets/guide/b-webdav-dunkel.webp"
+            alt="WebDAV section: the converted film is uploading, the progress bar is at 64 percent.">
+        </button>
+        <figcaption>Uploading to WebDAV storage. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="faq" id="fragen">
+        <h2>Common questions</h2>
+        <details>
+          <summary>Can I convert a whole season at once?</summary>
+          <p>Yes. Drag the folder onto the queue. tv2m4b reads series, season and episode from the file names, for example <code>S01E02</code>, and makes one audiobook per season.</p>
+        </details>
+        <details>
+          <summary>Why M4B rather than MP3?</summary>
+          <p>M4B is the usual audiobook format: chapters, cover and description live in a single file, and audiobook apps remember where you stopped.</p>
+        </details>
+        <details>
+          <summary>Do purchased films or DVDs work?</summary>
+          <p>tv2m4b cannot process copy-protected films, such as iTunes Store purchases, and it does not bypass copy protection. Only convert videos you are allowed to use.</p>
+        </details>
+        <details>
+          <summary>Does tv2m4b keep chapter marks from the video?</summary>
+          <p>No. The app sets its own chapters, about every ten minutes and at the end of a sentence. You can change the interval in the settings.</p>
+        </details>
+      </section>
+
+      <aside class="next">
+        <a class="card" href="../../en/german-tv-documentary-to-audiobook/"><strong>Next: turn a German TV documentary into an audiobook</strong><span>Find four parts, combine and upload them</span></a>
+        <a class="btn btn-primary" href="https://github.com/cgdd-code/tv2m4b-pub/releases"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Download tv2m4b for Mac</a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">
+          <img src="../../assets/icon.png" width="1024" height="1024" alt="">
+          <span>tv2m4b 0.4.1</span>
+        </p>
+        <p>
+          Free software under the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT License</a>. The finished app also contains GPL parts (mutagen, FFmpeg); their source is included in the DMG.
+        </p>
+        <p>
+          The code was written in dialogue with an AI; the project owner set the requirements and checked the results. More than a thousand automated tests back it up.
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../../en/german-tv-documentary-to-audiobook/">Guide: TV documentary to audiobook</a></li>
+        <li><a href="../../en/convert-video-to-audiobook/">Guide: convert video to audiobook</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub">Source code</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/releases">Downloads</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/issues">Report a bug</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">Manual</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/SECURITY.md">Security</a></li>
+        <li><a href="https://mediathekviewweb.de">MediathekViewWeb</a></li>
+      </ul>
+    </div>
+    <!-- Weitere Projekte: vor jeder neuen Version mit scripts/check_projects.py prüfen -->
+    <div class="wrap more-projects">
+      <h2>More projects</h2>
+      <ul class="projects">
+        <li data-repo="screentool">
+          <a href="https://cgdd-code.github.io/screentool/">screentool</a>
+          <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>
+          <span>Finds any screenshot again – offline and private.</span>
+        </li>
+        <li data-repo="WikiNachEpub">
+          <a href="https://cgdd-code.github.io/WikiNachEpub/">WikiNachEpub</a>
+          <a class="repo" href="https://github.com/cgdd-code/WikiNachEpub" aria-label="WikiNachEpub – GitHub">GitHub</a>
+          <span>Wikipedia as an e-book, right in your browser.</span>
+        </li>
+        <li data-repo="checkmate-pulsbit-ecg">
+          <a href="https://cgdd-code.github.io/checkmate-pulsbit-ecg/">checkmate-pulsbit-ecg</a>
+          <a class="repo" href="https://github.com/cgdd-code/checkmate-pulsbit-ecg" aria-label="checkmate-pulsbit-ecg – GitHub">GitHub</a>
+          <span>Read and archive ECGs from the Checkme Plus. Not a medical device.</span>
+        </li>
+        <li data-repo="atemAPNOE">
+          <a href="https://cgdd-code.github.io/atemAPNOE/">atemAPNOE</a>
+          <a class="repo" href="https://github.com/cgdd-code/atemAPNOE" aria-label="atemAPNOE – GitHub">GitHub</a>
+          <span>Stellar ventilator data as clear charts. Not a medical device.</span>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <button type="button" data-step="-1">
+        Previous
+      </button>
+      <button type="button" data-step="1">
+        Next
+      </button>
+      <button type="button" class="lightbox-close" data-close>
+        Close
+      </button>
+    </div>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

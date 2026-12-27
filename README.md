@@ -4,7 +4,9 @@
 
 Version 0.4.1 · macOS 15 oder neuer, Mac mit Apple-Chip · Änderungen: [CHANGELOG.md](CHANGELOG.md)
 
-Kurze Projektseite: [docs/index.html](docs/index.html). Über GitHub Pages (Settings → Pages → Branch `main`, Ordner `/docs`) unter https://cgdd-code.github.io/tv2m4b-pub/.
+Projektseite: https://cgdd-code.github.io/tv2m4b-pub/ ([English](https://cgdd-code.github.io/tv2m4b-pub/en/))
+
+Anleitungen mit Bildern: [Mediathek-Doku als Hörbuch speichern](https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/) · [Video in ein Hörbuch umwandeln](https://cgdd-code.github.io/tv2m4b-pub/video-in-hoerbuch-umwandeln/)
 
 ![Suche: Treffer aus den Mediatheken, Hörfassungen hervorgehoben](docs/screenshots/suche.png)
 

@@ -1,0 +1,71 @@
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">
+          <img src="{{root}}assets/icon.png" width="1024" height="1024" alt="">
+          <span>tv2m4b {{version}}</span>
+        </p>
+        <p>
+          [[Freie Software unter der <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT-Lizenz</a>. Die fertige App enthält zusätzlich Teile unter der GPL (mutagen, FFmpeg); deren Quellcode liegt in der DMG bei.||Free software under the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT License</a>. The finished app also contains GPL parts (mutagen, FFmpeg); their source is included in the DMG.]]
+        </p>
+        <p>
+          [[Der Code entstand im Dialog mit einer KI; der Projektinhaber hat die Anforderungen gestellt und die Ergebnisse geprüft. Über tausend automatische Tests sichern ihn ab.||The code was written in dialogue with an AI; the project owner set the requirements and checked the results. More than a thousand automated tests back it up.]]
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="{{seite:mediathek}}">[[Anleitung: Mediathek-Doku als Hörbuch||Guide: TV documentary to audiobook]]</a></li>
+        <li><a href="{{seite:video}}">[[Anleitung: Video in Hörbuch umwandeln||Guide: convert video to audiobook]]</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub">[[Quellcode||Source code]]</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/releases">[[Downloads||Downloads]]</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/issues">[[Fehler melden||Report a bug]]</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">[[Handbuch||Manual]]</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/SECURITY.md">[[Sicherheit||Security]]</a></li>
+        <li><a href="https://mediathekviewweb.de">MediathekViewWeb</a></li>
+      </ul>
+    </div>
+    <!-- Weitere Projekte: vor jeder neuen Version mit scripts/check_projects.py prüfen -->
+    <div class="wrap more-projects">
+      <h2>[[Weitere Projekte||More projects]]</h2>
+      <ul class="projects">
+        <li data-repo="screentool">
+          <a href="https://cgdd-code.github.io/screentool/">screentool</a>
+          <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>
+          <span>[[Findet jeden Screenshot wieder – offline und privat.||Finds any screenshot again – offline and private.]]</span>
+        </li>
+        <li data-repo="WikiNachEpub">
+          <a href="https://cgdd-code.github.io/WikiNachEpub/">WikiNachEpub</a>
+          <a class="repo" href="https://github.com/cgdd-code/WikiNachEpub" aria-label="WikiNachEpub – GitHub">GitHub</a>
+          <span>[[Wikipedia als E-Book, direkt im Browser.||Wikipedia as an e-book, right in your browser.]]</span>
+        </li>
+        <li data-repo="checkmate-pulsbit-ecg">
+          <a href="https://cgdd-code.github.io/checkmate-pulsbit-ecg/">checkmate-pulsbit-ecg</a>
+          <a class="repo" href="https://github.com/cgdd-code/checkmate-pulsbit-ecg" aria-label="checkmate-pulsbit-ecg – GitHub">GitHub</a>
+          <span>[[EKGs vom Checkme Plus auslesen und archivieren. Kein Medizinprodukt.||Read and archive ECGs from the Checkme Plus. Not a medical device.]]</span>
+        </li>
+        <li data-repo="atemAPNOE">
+          <a href="https://cgdd-code.github.io/atemAPNOE/">atemAPNOE</a>
+          <a class="repo" href="https://github.com/cgdd-code/atemAPNOE" aria-label="atemAPNOE – GitHub">GitHub</a>
+          <span>[[Stellar-Beatmungsdaten als verständliche Diagramme. Kein Medizinprodukt.||Stellar ventilator data as clear charts. Not a medical device.]]</span>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <button type="button" data-step="-1">
+        [[Zurück||Previous]]
+      </button>
+      <button type="button" data-step="1">
+        [[Weiter||Next]]
+      </button>
+      <button type="button" class="lightbox-close" data-close>
+        [[Schließen||Close]]
+      </button>
+    </div>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+  <script src="{{root}}assets/app.js"></script>

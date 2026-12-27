@@ -1,41 +1,137 @@
 <!DOCTYPE html>
-<html lang="de"
-  data-title-de="tv2m4b – Fernsehen zum Zuhören"
-  data-title-en="tv2m4b – television, for listening"
-  data-desc-de="tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher mit Kapiteln und Cover – auch aus eigenen Videos. Kostenlose Mac-App, Open Source."
-  data-desc-en="tv2m4b turns programmes from public-service media libraries into audiobooks with chapters and a cover – your own videos too. A free Mac app, open source.">
+<!-- Erzeugt von scripts/build_site.py aus site/index.html – dort ändern, nicht hier. -->
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>tv2m4b – Fernsehen zum Zuhören</title>
-  <meta name="description" content="tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher mit Kapiteln und Cover – auch aus eigenen Videos. Kostenlose Mac-App, Open Source.">
+  <title>tv2m4b – Mediathek und Videos als Hörbuch (M4B) für Mac</title>
+  <meta name="description" content="Kostenlose Mac-App: macht aus Sendungen von ARD, ZDF, ARTE und aus eigenen Videos Hörbücher (M4B) mit Kapiteln und Cover. Open Source, ohne Konto.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="msvalidate.01" content="FAEB2E672D676FDFBBD193542A453BAC" />
+  <link rel="canonical" href="https://cgdd-code.github.io/tv2m4b-pub/">
+  <link rel="alternate" hreflang="de" href="https://cgdd-code.github.io/tv2m4b-pub/">
+  <link rel="alternate" hreflang="en" href="https://cgdd-code.github.io/tv2m4b-pub/en/">
+  <link rel="alternate" hreflang="x-default" href="https://cgdd-code.github.io/tv2m4b-pub/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="tv2m4b">
+  <meta property="og:title" content="tv2m4b – Mediathek und Videos als Hörbuch (M4B) für Mac">
+  <meta property="og:description" content="Kostenlose Mac-App: macht aus Sendungen von ARD, ZDF, ARTE und aus eigenen Videos Hörbücher (M4B) mit Kapiteln und Cover. Open Source, ohne Konto.">
+  <meta property="og:url" content="https://cgdd-code.github.io/tv2m4b-pub/">
+  <meta property="og:image" content="https://cgdd-code.github.io/tv2m4b-pub/assets/og-de.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/icon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
   <script>
-    /* Sprache und Darstellung setzen, bevor die Seite gezeichnet wird.
-       Gespeicherte Wahl gewinnt, sonst Browsersprache bzw. Systemeinstellung. */
-    (function () {
-      var root = document.documentElement;
-      var lang = "";
-      var theme = null;
-      try {
-        lang = localStorage.getItem("tv2m4b-lang") || "";
-        theme = localStorage.getItem("tv2m4b-theme");
-      } catch (error) {
-        lang = "";
-      }
-      if (lang !== "de" && lang !== "en") {
-        lang = (navigator.language || "").toLowerCase().indexOf("de") === 0 ? "de" : "en";
-      }
-      root.lang = lang;
-      if (theme === "light" || theme === "dark") {
-        root.setAttribute("data-theme", theme);
-      }
-      var title = root.getAttribute(lang === "en" ? "data-title-en" : "data-title-de");
-      if (title) {
-        document.title = title;
-      }
-    })();
+    /* Gespeicherte Darstellung (hell/dunkel) setzen, bevor die Seite gezeichnet wird. */
+    try {
+      var t = localStorage.getItem("tv2m4b-theme");
+      if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); }
+    } catch (error) { /* privater Modus: Systemeinstellung gilt */ }
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://cgdd-code.github.io/tv2m4b-pub/#app",
+   "name": "tv2m4b",
+   "url": "https://cgdd-code.github.io/tv2m4b-pub/",
+   "description": "Kostenlose Mac-App: macht aus Sendungen von ARD, ZDF, ARTE und aus eigenen Videos Hörbücher (M4B) mit Kapiteln und Cover. Open Source, ohne Konto.",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "macOS 15+",
+   "softwareVersion": "0.4.1",
+   "downloadUrl": "https://github.com/cgdd-code/tv2m4b-pub/releases/latest",
+   "license": "https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE",
+   "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/og-de.jpg",
+   "inLanguage": "de",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "author": {
+    "@type": "Organization",
+    "name": "cgdd-code",
+    "url": "https://github.com/cgdd-code"
+   },
+   "sameAs": "https://github.com/cgdd-code/tv2m4b-pub"
+  },
+  {
+   "@type": "WebSite",
+   "name": "tv2m4b",
+   "url": "https://cgdd-code.github.io/tv2m4b-pub/",
+   "inLanguage": "de"
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "de",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "macOS sagt, die App könne nicht überprüft werden.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Das ist beim ersten Öffnen normal, weil die App nicht bei Apple registriert ist. Unter Systemeinstellungen → Datenschutz & Sicherheit auf Dennoch öffnen klicken. Wer das Terminal mag, kann stattdessen diesen Befehl nutzen: xattr -dr com.apple.quarantine /Applications/tv2m4b.app"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wo finde ich meine Hörbücher?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Im Archiv-Ordner, den du beim ersten Start gewählt hast – meist Dokumente/tv2m4b/archiv. In der App zeigt der Bereich Archiv alle fertigen Hörbücher."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kann ich eigene Videos oder ganze Staffeln umwandeln?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Dateien oder Ordner auf die Warteliste ziehen, den Vorschlag prüfen, hinzufügen. MP4, MKV, MOV, AVI, TS und weitere Formate gehen. Gibt es mehrere Tonspuren, kannst du wählen. Kopiergeschützte Filme, etwa aus dem iTunes Store, gehen nicht."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Warum heißen die Kapitel nur „Kapitel 3 (20:00)“?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Die Sendung hat keine Untertitel. Dann gibt es keinen Satz, aus dem ein Name werden könnte, und die Zeitangabe bleibt. Der Ton ist davon nicht betroffen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Apple Bücher zeigt keine Kapitelbilder.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Die Bilder sind in der Datei, aber Apple Bücher zeigt bei Hörbüchern nur das Cover. Kapitel und Cover sind dort zu sehen. Die Kapitelbilder zeigen zum Beispiel IINA oder VLC."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Eine ORF- oder SRF-Sendung bricht mit „HTTP 403“ ab.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Die Sendung ist nur in Österreich bzw. der Schweiz abrufbar. Das ist kein Fehler der App, und tv2m4b umgeht solche Sperren nicht."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "„Server konnte nicht gefunden werden (DNS)“.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Die Namensauflösung im eigenen Netz hakt. In den Einstellungen unter Netzwerk einen anderen DNS-Dienst wählen (Cloudflare oder Quad9) und mit DNS testen prüfen."
+     }
+    }
+   ]
+  }
+ ]
+}
   </script>
 </head>
 <body>
@@ -57,33 +153,36 @@
   </svg>
 
   <a class="skip" href="#inhalt">
-    <span class="lang-de">Zum Inhalt</span>
-    <span class="lang-en">Skip to content</span>
+    Zum Inhalt
   </a>
+
+  <!-- Hinweis auf die andere Sprache: app.js blendet ihn ein, wenn der Browser sie bevorzugt (keine Umleitung). -->
+  <p class="lang-hint" id="lang-hint" lang="en" hidden>
+    <a href="./en/" hreflang="en">This page is also available in English</a>
+    <button type="button" aria-label="Hide">×</button>
+  </p>
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#inhalt">
+      <a class="brand" href="./">
         <img src="./assets/icon.png" width="1024" height="1024" alt="">
         <span>tv2m4b</span>
       </a>
       <nav class="site-nav" aria-label="Abschnitte / Sections">
-        <a href="#so-gehts"><span class="lang-de">So geht's</span><span class="lang-en">How it works</span></a>
-        <a href="#funktionen"><span class="lang-de">Funktionen</span><span class="lang-en">Features</span></a>
-        <a href="#bilder"><span class="lang-de">Bilder</span><span class="lang-en">Screenshots</span></a>
-        <a href="#installation"><span class="lang-de">Installation</span><span class="lang-en">Install</span></a>
-        <a href="#fragen"><span class="lang-de">Fragen</span><span class="lang-en">FAQ</span></a>
+        <a href="./#so-gehts">So geht's</a>
+        <a href="./#funktionen">Funktionen</a>
+        <a href="./#anleitungen">Anleitungen</a>
+        <a href="./#installation">Installation</a>
+        <a href="./#fragen">Fragen</a>
       </nav>
       <div class="header-tools">
-        <div class="seg" role="group" aria-label="Sprache / Language">
-          <button type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
-          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
-        </div>
+        <nav class="seg" aria-label="Sprache / Language">
+          <a href="./" hreflang="de" lang="de" aria-current="page">DE</a>
+          <a href="./en/" hreflang="en" lang="en">EN</a>
+        </nav>
         <button type="button" class="pill" id="theme-toggle" aria-pressed="false">
-          <span class="when-light lang-de">Hell</span>
-          <span class="when-light lang-en">Light</span>
-          <span class="when-dark lang-de">Dunkel</span>
-          <span class="when-dark lang-en">Dark</span>
+          <span class="when-light">Hell</span>
+          <span class="when-dark">Dunkel</span>
         </button>
         <a class="pill" href="https://github.com/cgdd-code/tv2m4b-pub">
           <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -99,37 +198,31 @@
       <div class="wrap hero-inner">
         <div class="hero-text">
           <h1>
-            <span class="lang-de">Fernsehen zum Zuhören.</span>
-            <span class="lang-en">Television, for listening.</span>
+            Fernsehen zum Zuhören.
           </h1>
           <p class="lead">
-            <span class="lang-de">tv2m4b macht aus Sendungen von ARD, ZDF, ARTE und Co. ein Hörbuch – mit Kapiteln, Bildern und Cover. Besonders schön mit Hörfassungen, in denen eine Stimme erzählt, was im Bild passiert. Auch eigene Videos und ganze Staffeln werden zum Hörbuch.</span>
-            <span class="lang-en">tv2m4b turns programmes from ARD, ZDF, ARTE and other public broadcasters into an audiobook – with chapters, pictures and a cover. It shines with audio-described versions, where a voice tells you what happens on screen. Your own videos and whole seasons work too.</span>
+            tv2m4b macht aus Sendungen von ARD, ZDF, ARTE und Co. ein Hörbuch – mit Kapiteln, Bildern und Cover. Besonders schön mit Hörfassungen, in denen eine Stimme erzählt, was im Bild passiert. Auch eigene Videos und ganze Staffeln werden zum Hörbuch.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="https://github.com/cgdd-code/tv2m4b-pub/releases">
               <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
-              <span class="lang-de">Für Mac herunterladen</span>
-              <span class="lang-en">Download for Mac</span>
+              Für Mac herunterladen
             </a>
             <a class="btn" href="#so-gehts">
-              <span class="lang-de">So funktioniert's</span>
-              <span class="lang-en">See how it works</span>
+              So funktioniert's
             </a>
           </div>
           <ul class="badges">
-            <li><span class="lang-de">Kostenlos</span><span class="lang-en">Free</span></li>
-            <li><span class="lang-de">Open Source (MIT)</span><span class="lang-en">Open source (MIT)</span></li>
-            <li><span class="lang-de">macOS 15+ · Apple-Chip</span><span class="lang-en">macOS 15+ · Apple silicon</span></li>
-            <li><span class="lang-de">Kein Konto, kein Tracking</span><span class="lang-en">No account, no tracking</span></li>
+            <li>Kostenlos</li>
+            <li>Open Source (MIT)</li>
+            <li>macOS 15+ · Apple-Chip</li>
+            <li>Kein Konto, kein Tracking</li>
           </ul>
         </div>
 
         <figure class="book" aria-labelledby="book-caption">
-          <img class="book-cover" src="./assets/screens/cover.jpg" width="720" height="720"
-            alt="Cover eines Beispiel-Hörbuchs „Expedition Nordmeer – Staffel 1“, Hintergrund aus Perlin-Rauschen."
-            data-alt-de="Cover eines Beispiel-Hörbuchs „Expedition Nordmeer – Staffel 1“, Hintergrund aus Perlin-Rauschen."
-            data-alt-en="Cover of a sample audiobook “Expedition Nordmeer – Staffel 1”, background made of Perlin noise.">
+          <img class="book-cover" fetchpriority="high" src="./assets/screens/cover.jpg" width="720" height="720"
+            alt="Cover eines Beispiel-Hörbuchs „Expedition Nordmeer – Staffel 1“, Hintergrund aus Perlin-Rauschen.">
           <div class="book-chapters">
             <p class="book-title">Expedition Nordmeer – Staffel 1</p>
             <ol>
@@ -140,8 +233,7 @@
             </ol>
           </div>
           <figcaption id="book-caption">
-            <span class="lang-de">Beispiel – Titel erfunden, Bilder aus Perlin-Rauschen.</span>
-            <span class="lang-en">Example – invented titles, images made of Perlin noise.</span>
+            Beispiel – Titel erfunden, Bilder aus Perlin-Rauschen.
           </figcaption>
         </figure>
       </div>
@@ -150,32 +242,28 @@
     <!-- Drei Schritte -->
     <section id="so-gehts" class="wrap">
       <h2>
-        <span class="lang-de">In drei Schritten zum Hörbuch</span>
-        <span class="lang-en">Three steps to an audiobook</span>
+        In drei Schritten zum Hörbuch
       </h2>
       <ol class="steps">
         <li>
           <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>
-          <h3><span class="lang-de">Suchen</span><span class="lang-en">Search</span></h3>
+          <h3>Suchen</h3>
           <p>
-            <span class="lang-de">Sendung oder Reihe eingeben. Hörfassungen stehen oben und sind mit einem Stern markiert. Oder eigene Videos in die Warteliste ziehen.</span>
-            <span class="lang-en">Type a programme or series. Audio-described versions come first, marked with a star. Or drag your own videos into the queue.</span>
+            Sendung oder Reihe eingeben. Hörfassungen stehen oben und sind mit einem Stern markiert. Oder eigene Videos in die Warteliste ziehen.
           </p>
         </li>
         <li>
           <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span>
-          <h3><span class="lang-de">Vormerken</span><span class="lang-en">Queue</span></h3>
+          <h3>Vormerken</h3>
           <p>
-            <span class="lang-de">Häkchen setzen, zur Warteliste hinzufügen, starten. Laden und Umwandeln laufen dann von allein.</span>
-            <span class="lang-en">Tick, add to the queue, start. Downloading and converting then run on their own.</span>
+            Häkchen setzen, zur Warteliste hinzufügen, starten. Laden und Umwandeln laufen dann von allein.
           </p>
         </li>
         <li>
           <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg></span>
-          <h3><span class="lang-de">Anhören</span><span class="lang-en">Listen</span></h3>
+          <h3>Anhören</h3>
           <p>
-            <span class="lang-de">Die fertige M4B-Datei liegt im Archiv – bereit für Apple Bücher oder jede andere Hörbuch-App.</span>
-            <span class="lang-en">The finished M4B file is in your archive – ready for Apple Books or any other audiobook app.</span>
+            Die fertige M4B-Datei liegt im Archiv – bereit für Apple Bücher oder jede andere Hörbuch-App.
           </p>
         </li>
       </ol>
@@ -185,131 +273,130 @@
     <section id="funktionen" class="band">
       <div class="wrap">
         <h2>
-          <span class="lang-de">Was im Hörbuch steckt</span>
-          <span class="lang-en">What's inside the audiobook</span>
+          Was im Hörbuch steckt
         </h2>
         <div class="features">
           <article>
             <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-chapters"/></svg></span>
-            <h3><span class="lang-de">Kapitel mit Namen</span><span class="lang-en">Named chapters</span></h3>
+            <h3>Kapitel mit Namen</h3>
             <p>
-              <span class="lang-de">Etwa alle zehn Minuten ein Kapitel, an einer Satzgrenze. Der Name ist der erste Satz aus den Untertiteln.</span>
-              <span class="lang-en">A chapter about every ten minutes, at the end of a sentence. Its name is the first sentence from the subtitles.</span>
+              Etwa alle zehn Minuten ein Kapitel, an einer Satzgrenze. Der Name ist der erste Satz aus den Untertiteln.
             </p>
           </article>
           <article>
             <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span>
-            <h3><span class="lang-de">Ein Bild je Kapitel</span><span class="lang-en">A picture per chapter</span></h3>
+            <h3>Ein Bild je Kapitel</h3>
             <p>
-              <span class="lang-de">Zu jedem Kapitel ein Standbild aus der Sendung. Apps wie IINA oder VLC zeigen es an.</span>
-              <span class="lang-en">Each chapter gets a still from the programme. Apps such as IINA or VLC show it.</span>
+              Zu jedem Kapitel ein Standbild aus der Sendung. Apps wie IINA oder VLC zeigen es an.
             </p>
           </article>
           <article>
             <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-cover"/></svg></span>
-            <h3><span class="lang-de">Eigenes Cover</span><span class="lang-en">Your own cover</span></h3>
+            <h3>Eigenes Cover</h3>
             <p>
-              <span class="lang-de">Zehn Vorschläge zur Auswahl. Schrift, Farben und Bild lassen sich anpassen.</span>
-              <span class="lang-en">Ten suggestions to pick from. Font, colours and picture can be adjusted.</span>
+              Zehn Vorschläge zur Auswahl. Schrift, Farben und Bild lassen sich anpassen.
             </p>
           </article>
           <article>
             <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span>
-            <h3><span class="lang-de">Hörfassungen zuerst</span><span class="lang-en">Audio description first</span></h3>
+            <h3>Hörfassungen zuerst</h3>
             <p>
-              <span class="lang-de">Gibt es eine Sendung auch mit Audiodeskription, zeigt die Suche diese Fassung zuerst.</span>
-              <span class="lang-en">If a programme also exists with audio description, search shows that version first.</span>
+              Gibt es eine Sendung auch mit Audiodeskription, zeigt die Suche diese Fassung zuerst.
             </p>
           </article>
           <article>
             <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-stack"/></svg></span>
-            <h3><span class="lang-de">Serien als ein Hörbuch</span><span class="lang-en">A series as one audiobook</span></h3>
+            <h3>Serien als ein Hörbuch</h3>
             <p>
-              <span class="lang-de">Mehrere Folgen werden eine Datei, in der richtigen Reihenfolge. Serien erkennt die App auf Wunsch selbst.</span>
-              <span class="lang-en">Several episodes become one file, in the right order. The app can detect series for you.</span>
+              Mehrere Folgen werden eine Datei, in der richtigen Reihenfolge. Serien erkennt die App auf Wunsch selbst.
             </p>
           </article>
           <article>
             <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></span>
-            <h3><span class="lang-de">Auf eigene Geräte</span><span class="lang-en">To your own devices</span></h3>
+            <h3>Auf eigene Geräte</h3>
             <p>
-              <span class="lang-de">Auf Wunsch lädt tv2m4b fertige Hörbücher auf deinen WebDAV-Speicher oder deinen Audiobookshelf-Server.</span>
-              <span class="lang-en">If you like, tv2m4b uploads finished audiobooks to your WebDAV storage or your Audiobookshelf server.</span>
+              Auf Wunsch lädt tv2m4b fertige Hörbücher auf deinen WebDAV-Speicher oder deinen Audiobookshelf-Server.
             </p>
           </article>
           <article class="wide">
             <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg></span>
-            <h3><span class="lang-de">Eigene Videos und Staffeln</span><span class="lang-en">Your own videos and seasons</span></h3>
+            <h3>Eigene Videos und Staffeln</h3>
             <p>
-              <span class="lang-de">Filme oder ganze Ordner hineinziehen: tv2m4b erkennt Serie, Staffel und Folge am Dateinamen und macht je Staffel ein Hörbuch. Deine Dateien werden nur gelesen – nichts wird verändert, gelöscht oder hochgeladen.</span>
-              <span class="lang-en">Drop in films or whole folders: tv2m4b reads series, season and episode from the file names and makes one audiobook per season. Your files are only read – never changed, deleted or uploaded.</span>
+              Filme oder ganze Ordner hineinziehen: tv2m4b erkennt Serie, Staffel und Folge am Dateinamen und macht je Staffel ein Hörbuch. Deine Dateien werden nur gelesen – nichts wird verändert, gelöscht oder hochgeladen.
             </p>
           </article>
         </div>
         <p class="aside">
           <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
-          <span class="lang-de">Rund 24 MB pro Stunde, gleichmäßig laut. Alles passiert auf deinem Mac.</span>
-          <span class="lang-en">About 24 MB per hour, at an even volume. Everything happens on your Mac.</span>
+          <span>Rund 24 MB pro Stunde, gleichmäßig laut. Alles passiert auf deinem Mac.</span>
         </p>
+      </div>
+    </section>
+
+    <!-- Bebilderte Anleitungen (eigene Seiten) -->
+    <section id="anleitungen" class="wrap">
+      <h2>Anleitungen mit Bildern</h2>
+      <div class="cards">
+        <a class="card" href="./mediathek-doku-als-hoerbuch/">
+          <img src="./assets/guide/a-suche.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="./assets/guide/a-suche.webp" data-src-dark="./assets/guide/a-suche-dunkel.webp" alt="">
+          <strong>Mediathek-Doku als Hörbuch speichern</strong>
+          <span>Vier Teile beim ZDF suchen, zu einem Hörbuch zusammenfassen und auf WebDAV oder Audiobookshelf laden.</span>
+        </a>
+        <a class="card" href="./video-in-hoerbuch-umwandeln/">
+          <img src="./assets/guide/b-import.webp" width="1600" height="1078" loading="lazy" decoding="async"
+            data-src-light="./assets/guide/b-import.webp" data-src-dark="./assets/guide/b-import-dunkel.webp" alt="">
+          <strong>Eigenes Video in ein Hörbuch umwandeln</strong>
+          <span>Aus einer MP4- oder MKV-Datei auf dem Mac wird ein M4B-Hörbuch mit Kapiteln – bis zum Upload.</span>
+        </a>
       </div>
     </section>
 
     <!-- Bildschirmfotos -->
     <section id="bilder" class="wrap">
       <h2>
-        <span class="lang-de">So sieht die App aus</span>
-        <span class="lang-en">What the app looks like</span>
+        So sieht die App aus
       </h2>
       <p class="intro">
-        <span class="lang-de">Echte Bildschirmfotos. Titel und Bilder sind erfundene Platzhalter, nichts stammt aus einer Mediathek. Zum Vergrößern anklicken.</span>
-        <span class="lang-en">Real screenshots. Titles and images are invented placeholders, nothing comes from a media library. Click to enlarge.</span>
+        Echte Bildschirmfotos. Titel und Bilder sind erfundene Platzhalter, nichts stammt aus einer Mediathek. Zum Vergrößern anklicken.
       </p>
       <ul class="gallery">
         <li>
           <figure>
             <button type="button" class="zoom">
-              <img src="./assets/screens/suche.png" width="1600" height="1068" loading="lazy"
-                data-src-light="./assets/screens/suche.png"
-                data-src-dark="./assets/screens/suche-dunkel.png"
-                alt="Suche mit acht erfundenen Treffern. Fünf Hörfassungen sind gelb hinterlegt und mit Stern markiert, zwei Folgen angehakt."
-                data-alt-de="Suche mit acht erfundenen Treffern. Fünf Hörfassungen sind gelb hinterlegt und mit Stern markiert, zwei Folgen angehakt."
-                data-alt-en="Search with eight invented hits. Five audio-described ones are tinted and starred, two episodes are ticked.">
+              <img src="./assets/screens/suche.webp" width="1600" height="1068" loading="lazy"
+                data-src-light="./assets/screens/suche.webp"
+                data-src-dark="./assets/screens/suche-dunkel.webp"
+                alt="Suche mit acht erfundenen Treffern. Fünf Hörfassungen sind gelb hinterlegt und mit Stern markiert, zwei Folgen angehakt.">
             </button>
             <figcaption>
-              <span class="lang-de"><strong>Suche.</strong> Hörfassungen stehen oben. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></span>
-              <span class="lang-en"><strong>Search.</strong> Audio-described versions come first. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></span>
+              <strong>Suche.</strong> Hörfassungen stehen oben. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em>
             </figcaption>
           </figure>
         </li>
         <li>
           <figure>
             <button type="button" class="zoom">
-              <img src="./assets/screens/warteliste.png" width="1600" height="1068" loading="lazy"
-                data-src-light="./assets/screens/warteliste.png"
-                data-src-dark="./assets/screens/warteliste-dunkel.png"
-                alt="Warteliste mit drei Hörbüchern: eine Serie aus drei Folgen in Arbeit, ein fertiges Hörbuch, ein wartendes."
-                data-alt-de="Warteliste mit drei Hörbüchern: eine Serie aus drei Folgen in Arbeit, ein fertiges Hörbuch, ein wartendes."
-                data-alt-en="Queue with three audiobooks: a three-episode series in progress, one finished, one waiting.">
+              <img src="./assets/screens/warteliste.webp" width="1600" height="1068" loading="lazy"
+                data-src-light="./assets/screens/warteliste.webp"
+                data-src-dark="./assets/screens/warteliste-dunkel.webp"
+                alt="Warteliste mit drei Hörbüchern: eine Serie aus drei Folgen in Arbeit, ein fertiges Hörbuch, ein wartendes.">
             </button>
             <figcaption>
-              <span class="lang-de"><strong>Warteliste.</strong> Drei Folgen werden ein Hörbuch. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></span>
-              <span class="lang-en"><strong>Queue.</strong> Three episodes become one audiobook. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></span>
+              <strong>Warteliste.</strong> Drei Folgen werden ein Hörbuch. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em>
             </figcaption>
           </figure>
         </li>
         <li class="wide">
           <figure>
             <button type="button" class="zoom">
-              <img src="./assets/screens/cover-editor.png" width="1600" height="912" loading="lazy"
-                data-src-light="./assets/screens/cover-editor.png"
-                data-src-dark="./assets/screens/cover-editor-dunkel.png"
-                alt="Cover-Editor mit Vorschlägen links, großer Vorschau in der Mitte und Einstellungen für Schrift und Aufbau rechts. Hintergründe sind Perlin-Rauschen."
-                data-alt-de="Cover-Editor mit Vorschlägen links, großer Vorschau in der Mitte und Einstellungen für Schrift und Aufbau rechts. Hintergründe sind Perlin-Rauschen."
-                data-alt-en="Cover editor with suggestions on the left, a large preview in the middle and settings for font and layout on the right. Backgrounds are Perlin noise.">
+              <img src="./assets/screens/cover-editor.webp" width="1600" height="912" loading="lazy"
+                data-src-light="./assets/screens/cover-editor.webp"
+                data-src-dark="./assets/screens/cover-editor-dunkel.webp"
+                alt="Cover-Editor mit Vorschlägen links, großer Vorschau in der Mitte und Einstellungen für Schrift und Aufbau rechts. Hintergründe sind Perlin-Rauschen.">
             </button>
             <figcaption>
-              <span class="lang-de"><strong>Cover-Editor.</strong> Vorschlag wählen, anpassen, fertig. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></span>
-              <span class="lang-en"><strong>Cover editor.</strong> Pick a suggestion, adjust, done. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></span>
+              <strong>Cover-Editor.</strong> Vorschlag wählen, anpassen, fertig. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em>
             </figcaption>
           </figure>
         </li>
@@ -320,16 +407,14 @@
     <section id="sender" class="band">
       <div class="wrap">
         <h2>
-          <span class="lang-de">Woher die Sendungen kommen</span>
-          <span class="lang-en">Where the programmes come from</span>
+          Woher die Sendungen kommen
         </h2>
         <p class="intro">
-          <span class="lang-de">tv2m4b sucht über <a href="https://mediathekviewweb.de">MediathekViewWeb</a>. Das ehrenamtliche Projekt sammelt die Angebote der öffentlich-rechtlichen Mediatheken an einem Ort – ohne diese Arbeit gäbe es tv2m4b nicht. Danke! Folgende Sender sind dabei:</span>
-          <span class="lang-en">tv2m4b searches through <a href="https://mediathekviewweb.de">MediathekViewWeb</a>. This volunteer project gathers the public-service media libraries in one place – without it, tv2m4b would not exist. Thank you! These channels are included:</span>
+          tv2m4b sucht über <a href="https://mediathekviewweb.de">MediathekViewWeb</a>. Das ehrenamtliche Projekt sammelt die Angebote der öffentlich-rechtlichen Mediatheken an einem Ort – ohne diese Arbeit gäbe es tv2m4b nicht. Danke! Folgende Sender sind dabei:
         </p>
         <div class="channel-groups">
           <div>
-            <h3><span class="lang-de">Deutschland</span><span class="lang-en">Germany</span></h3>
+            <h3>Deutschland</h3>
             <ul class="channels">
               <li>ARD</li><li>ARD-alpha</li><li>BR</li><li>DW</li><li>Funk.net</li><li>HR</li><li>KiKA</li>
               <li>MDR</li><li>NDR</li><li>ONE</li><li>PHOENIX</li><li>Radio Bremen TV</li><li>RBB</li><li>SR</li>
@@ -337,11 +422,11 @@
             </ul>
           </div>
           <div>
-            <h3><span class="lang-de">Österreich</span><span class="lang-en">Austria</span></h3>
+            <h3>Österreich</h3>
             <ul class="channels"><li>ORF</li></ul>
-            <h3><span class="lang-de">Schweiz</span><span class="lang-en">Switzerland</span></h3>
+            <h3>Schweiz</h3>
             <ul class="channels"><li>SRF</li></ul>
-            <h3><span class="lang-de">International</span><span class="lang-en">International</span></h3>
+            <h3>International</h3>
             <ul class="channels"><li>3Sat</li><li>ARTE.DE</li><li>ARTE.FR</li><li>ARTE.EN</li></ul>
           </div>
         </div>
@@ -351,60 +436,48 @@
     <!-- Installation -->
     <section id="installation" class="wrap">
       <h2>
-        <span class="lang-de">Installieren</span>
-        <span class="lang-en">Install</span>
+        Installieren
       </h2>
       <p class="intro">
-        <span class="lang-de">Du brauchst einen Mac mit Apple-Chip (M1 oder neuer) und macOS 15 oder neuer.</span>
-        <span class="lang-en">You need a Mac with Apple silicon (M1 or later) and macOS 15 or later.</span>
+        Du brauchst einen Mac mit Apple-Chip (M1 oder neuer) und macOS 15 oder neuer.
       </p>
       <ol class="install">
         <li>
-          <span class="lang-de">Die DMG-Datei von der <a href="https://github.com/cgdd-code/tv2m4b-pub/releases">Download-Seite</a> laden und öffnen.</span>
-          <span class="lang-en">Get the DMG file from the <a href="https://github.com/cgdd-code/tv2m4b-pub/releases">download page</a> and open it.</span>
+          <span>Die DMG-Datei von der <a href="https://github.com/cgdd-code/tv2m4b-pub/releases">Download-Seite</a> laden und öffnen.</span>
         </li>
         <li>
-          <span class="lang-de"><strong>tv2m4b</strong> in den Ordner <strong>Programme</strong> ziehen.</span>
-          <span class="lang-en">Drag <strong>tv2m4b</strong> into the <strong>Applications</strong> folder.</span>
+          <span><strong>tv2m4b</strong> in den Ordner <strong>Programme</strong> ziehen.</span>
         </li>
         <li>
-          <span class="lang-de">Die App öffnen. macOS warnt beim ersten Mal, weil die App nicht bei Apple registriert ist. Auf <strong>Fertig</strong> klicken.</span>
-          <span class="lang-en">Open the app. macOS warns you the first time, because the app is not registered with Apple. Click <strong>Done</strong>.</span>
+          <span>Die App öffnen. macOS warnt beim ersten Mal, weil die App nicht bei Apple registriert ist. Auf <strong>Fertig</strong> klicken.</span>
         </li>
         <li>
-          <span class="lang-de"><strong>Systemeinstellungen → Datenschutz &amp; Sicherheit</strong> öffnen, ganz unten <strong>Dennoch öffnen</strong> wählen und bestätigen. Das ist nur einmal nötig.</span>
-          <span class="lang-en">Open <strong>System Settings → Privacy &amp; Security</strong>, choose <strong>Open Anyway</strong> at the bottom and confirm. You only do this once.</span>
+          <span><strong>Systemeinstellungen → Datenschutz &amp; Sicherheit</strong> öffnen, ganz unten <strong>Dennoch öffnen</strong> wählen und bestätigen. Das ist nur einmal nötig.</span>
         </li>
       </ol>
       <p class="aside">
         <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
-        <span class="lang-de">Beim ersten Start schlägt die App Ordner für Hörbücher und Zwischendateien vor. Die Vorschläge passen meist.</span>
-        <span class="lang-en">On first launch, the app suggests folders for audiobooks and working files. The suggestions usually fit. The app itself is in German.</span>
+        <span>Beim ersten Start schlägt die App Ordner für Hörbücher und Zwischendateien vor. Die Vorschläge passen meist.</span>
       </p>
 
       <details class="dev">
         <summary>
-          <span class="lang-de">Für Entwickler: aus dem Quellcode starten</span>
-          <span class="lang-en">For developers: run from source</span>
+          Für Entwickler: aus dem Quellcode starten
         </summary>
         <p>
-          <span class="lang-de">Python 3.12 oder neuer. Im geklonten <a href="https://github.com/cgdd-code/tv2m4b-pub">Repository</a>:</span>
-          <span class="lang-en">Python 3.12 or later. In a clone of the <a href="https://github.com/cgdd-code/tv2m4b-pub">repository</a>:</span>
+          Python 3.12 oder neuer. Im geklonten <a href="https://github.com/cgdd-code/tv2m4b-pub">Repository</a>:
         </p>
         <div class="codeblock">
           <button type="button" class="copy-btn" data-copy="src-start">
-            <span class="copy-idle lang-de">Kopieren</span>
-            <span class="copy-idle lang-en">Copy</span>
-            <span class="copy-done lang-de">Kopiert</span>
-            <span class="copy-done lang-en">Copied</span>
+            <span class="copy-idle">Kopieren</span>
+            <span class="copy-done">Kopiert</span>
           </button>
           <pre id="src-start"><code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
 scripts/fetch_ffmpeg.sh
 .venv/bin/python run_tv2m4b.py</code></pre>
         </div>
         <p>
-          <span class="lang-de">Tests: <code>.venv/bin/python -m pytest -q</code> · eigenes App-Paket: <code>scripts/build_app.sh</code> · Details im <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/TECHNIK.md">technischen Handbuch</a>.</span>
-          <span class="lang-en">Tests: <code>.venv/bin/python -m pytest -q</code> · build your own app: <code>scripts/build_app.sh</code> · details in the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/TECHNIK.md">technical notes</a> (German).</span>
+          Tests: <code>.venv/bin/python -m pytest -q</code> · eigenes App-Paket: <code>scripts/build_app.sh</code> · Details im <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/TECHNIK.md">technischen Handbuch</a>.
         </p>
       </details>
     </section>
@@ -413,31 +486,24 @@ scripts/fetch_ffmpeg.sh
     <section id="gut-zu-wissen" class="band">
       <div class="wrap">
         <h2>
-          <span class="lang-de">Gut zu wissen</span>
-          <span class="lang-en">Good to know</span>
+          Gut zu wissen
         </h2>
         <div class="know">
           <ul class="ticks">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-              <span class="lang-de">Die Hörbücher sind nur für dich – nicht zum Weitergeben oder Veröffentlichen.</span>
-              <span class="lang-en">The audiobooks are for you only – not for passing on or publishing.</span></li>
+              <span>Die Hörbücher sind nur für dich – nicht zum Weitergeben oder Veröffentlichen.</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-              <span class="lang-de">Die Suche findet nur öffentlich-rechtliche Sender und nur, was gerade in der Mediathek steht. Kopierschutz wird nie umgangen, auch nicht bei eigenen Videos.</span>
-              <span class="lang-en">Search covers public broadcasters only, and only what is in the media library right now. Copy protection is never bypassed, not even for your own videos.</span></li>
+              <span>Die Suche findet nur öffentlich-rechtliche Sender und nur, was gerade in der Mediathek steht. Kopierschutz wird nie umgangen, auch nicht bei eigenen Videos.</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-              <span class="lang-de">Kapitelnamen gibt es nur, wenn die Sendung oder das Video Untertitel hat.</span>
-              <span class="lang-en">Chapter names only exist when the programme or video has subtitles.</span></li>
+              <span>Kapitelnamen gibt es nur, wenn die Sendung oder das Video Untertitel hat.</span></li>
           </ul>
           <ul class="ticks">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-              <span class="lang-de">Sendungen von ORF und SRF sind oft nur in Österreich bzw. der Schweiz abrufbar.</span>
-              <span class="lang-en">ORF and SRF programmes are often only available in Austria or Switzerland.</span></li>
+              <span>Sendungen von ORF und SRF sind oft nur in Österreich bzw. der Schweiz abrufbar.</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-              <span class="lang-de">Ein Hobbyprojekt ohne Gewähr – ohne Verbindung zu den Sendern, MediathekViewWeb oder Apple.</span>
-              <span class="lang-en">A hobby project without warranty – not connected to the broadcasters, MediathekViewWeb or Apple.</span></li>
+              <span>Ein Hobbyprojekt ohne Gewähr – ohne Verbindung zu den Sendern, MediathekViewWeb oder Apple.</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-              <span class="lang-de">Die App sammelt keine Daten und braucht kein Konto.</span>
-              <span class="lang-en">The app collects no data and needs no account.</span></li>
+              <span>Die App sammelt keine Daten und braucht kein Konto.</span></li>
           </ul>
         </div>
       </div>
@@ -446,93 +512,75 @@ scripts/fetch_ffmpeg.sh
     <!-- Fragen -->
     <section id="fragen" class="wrap faq">
       <h2>
-        <span class="lang-de">Häufige Fragen</span>
-        <span class="lang-en">Common questions</span>
+        Häufige Fragen
       </h2>
 
       <details>
         <summary>
-          <span class="lang-de">macOS sagt, die App könne nicht überprüft werden.</span>
-          <span class="lang-en">macOS says the app cannot be verified.</span>
+          macOS sagt, die App könne nicht überprüft werden.
         </summary>
         <p>
-          <span class="lang-de">Das ist beim ersten Öffnen normal, weil die App nicht bei Apple registriert ist. Unter Systemeinstellungen → Datenschutz &amp; Sicherheit auf <strong>Dennoch öffnen</strong> klicken. Wer das Terminal mag, kann stattdessen diesen Befehl nutzen:</span>
-          <span class="lang-en">That is normal the first time, because the app is not registered with Apple. In System Settings → Privacy &amp; Security, click <strong>Open Anyway</strong>. If you like the terminal, you can use this command instead:</span>
+          Das ist beim ersten Öffnen normal, weil die App nicht bei Apple registriert ist. Unter Systemeinstellungen → Datenschutz &amp; Sicherheit auf <strong>Dennoch öffnen</strong> klicken. Wer das Terminal mag, kann stattdessen diesen Befehl nutzen:
         </p>
         <div class="codeblock">
           <button type="button" class="copy-btn" data-copy="src-quarantine">
-            <span class="copy-idle lang-de">Kopieren</span>
-            <span class="copy-idle lang-en">Copy</span>
-            <span class="copy-done lang-de">Kopiert</span>
-            <span class="copy-done lang-en">Copied</span>
+            <span class="copy-idle">Kopieren</span>
+            <span class="copy-done">Kopiert</span>
           </button>
           <pre id="src-quarantine"><code>xattr -dr com.apple.quarantine /Applications/tv2m4b.app</code></pre>
         </div>
       </details>
       <details>
         <summary>
-          <span class="lang-de">Wo finde ich meine Hörbücher?</span>
-          <span class="lang-en">Where are my audiobooks?</span>
+          Wo finde ich meine Hörbücher?
         </summary>
         <p>
-          <span class="lang-de">Im Archiv-Ordner, den du beim ersten Start gewählt hast – meist <code>Dokumente/tv2m4b/archiv</code>. In der App zeigt der Bereich <strong>Archiv</strong> alle fertigen Hörbücher.</span>
-          <span class="lang-en">In the archive folder you chose on first launch – usually <code>Documents/tv2m4b/archiv</code>. In the app, the <strong>Archiv</strong> section lists every finished audiobook.</span>
+          Im Archiv-Ordner, den du beim ersten Start gewählt hast – meist <code>Dokumente/tv2m4b/archiv</code>. In der App zeigt der Bereich <strong>Archiv</strong> alle fertigen Hörbücher.
         </p>
       </details>
       <details>
         <summary>
-          <span class="lang-de">Kann ich eigene Videos oder ganze Staffeln umwandeln?</span>
-          <span class="lang-en">Can I convert my own videos or whole seasons?</span>
+          Kann ich eigene Videos oder ganze Staffeln umwandeln?
         </summary>
         <p>
-          <span class="lang-de">Ja. Dateien oder Ordner auf die <strong>Warteliste</strong> ziehen, den Vorschlag prüfen, hinzufügen. MP4, MKV, MOV, AVI, TS und weitere Formate gehen. Gibt es mehrere Tonspuren, kannst du wählen. Kopiergeschützte Filme, etwa aus dem iTunes Store, gehen nicht.</span>
-          <span class="lang-en">Yes. Drag files or folders onto the queue (<strong>Warteliste</strong>), check the suggestion, add it. MP4, MKV, MOV, AVI, TS and other formats work. If there are several audio tracks, you can choose. Copy-protected films, such as iTunes Store purchases, do not work.</span>
+          Ja. Dateien oder Ordner auf die <strong>Warteliste</strong> ziehen, den Vorschlag prüfen, hinzufügen. MP4, MKV, MOV, AVI, TS und weitere Formate gehen. Gibt es mehrere Tonspuren, kannst du wählen. Kopiergeschützte Filme, etwa aus dem iTunes Store, gehen nicht.
         </p>
       </details>
       <details>
         <summary>
-          <span class="lang-de">Warum heißen die Kapitel nur „Kapitel 3 (20:00)“?</span>
-          <span class="lang-en">Why are chapters only called “Kapitel 3 (20:00)”?</span>
+          Warum heißen die Kapitel nur „Kapitel 3 (20:00)“?
         </summary>
         <p>
-          <span class="lang-de">Die Sendung hat keine Untertitel. Dann gibt es keinen Satz, aus dem ein Name werden könnte, und die Zeitangabe bleibt. Der Ton ist davon nicht betroffen.</span>
-          <span class="lang-en">The programme has no subtitles, so there is no sentence to turn into a name, and the time stays. The audio is not affected.</span>
+          Die Sendung hat keine Untertitel. Dann gibt es keinen Satz, aus dem ein Name werden könnte, und die Zeitangabe bleibt. Der Ton ist davon nicht betroffen.
         </p>
       </details>
       <details>
         <summary>
-          <span class="lang-de">Apple Bücher zeigt keine Kapitelbilder.</span>
-          <span class="lang-en">Apple Books doesn't show chapter pictures.</span>
+          Apple Bücher zeigt keine Kapitelbilder.
         </summary>
         <p>
-          <span class="lang-de">Die Bilder sind in der Datei, aber Apple Bücher zeigt bei Hörbüchern nur das Cover. Kapitel und Cover sind dort zu sehen. Die Kapitelbilder zeigen zum Beispiel IINA oder VLC.</span>
-          <span class="lang-en">The pictures are in the file, but Apple Books only shows the cover for audiobooks. Chapters and cover do appear there. IINA or VLC, for example, show the chapter pictures.</span>
+          Die Bilder sind in der Datei, aber Apple Bücher zeigt bei Hörbüchern nur das Cover. Kapitel und Cover sind dort zu sehen. Die Kapitelbilder zeigen zum Beispiel IINA oder VLC.
         </p>
       </details>
       <details>
         <summary>
-          <span class="lang-de">Eine ORF- oder SRF-Sendung bricht mit „HTTP 403“ ab.</span>
-          <span class="lang-en">An ORF or SRF programme fails with “HTTP 403”.</span>
+          Eine ORF- oder SRF-Sendung bricht mit „HTTP 403“ ab.
         </summary>
         <p>
-          <span class="lang-de">Die Sendung ist nur in Österreich bzw. der Schweiz abrufbar. Das ist kein Fehler der App, und tv2m4b umgeht solche Sperren nicht.</span>
-          <span class="lang-en">The programme is only available in Austria or Switzerland. That is not a bug in the app, and tv2m4b does not bypass such blocks.</span>
+          Die Sendung ist nur in Österreich bzw. der Schweiz abrufbar. Das ist kein Fehler der App, und tv2m4b umgeht solche Sperren nicht.
         </p>
       </details>
       <details>
         <summary>
-          <span class="lang-de">„Server konnte nicht gefunden werden (DNS)“.</span>
-          <span class="lang-en">“Server could not be found (DNS)”.</span>
+          „Server konnte nicht gefunden werden (DNS)“.
         </summary>
         <p>
-          <span class="lang-de">Die Namensauflösung im eigenen Netz hakt. In den Einstellungen unter <strong>Netzwerk</strong> einen anderen DNS-Dienst wählen (Cloudflare oder Quad9) und mit <strong>DNS testen</strong> prüfen.</span>
-          <span class="lang-en">Name resolution on your network is stuck. In the settings, under <strong>Netzwerk</strong>, choose another DNS service (Cloudflare or Quad9) and check with <strong>DNS testen</strong>.</span>
+          Die Namensauflösung im eigenen Netz hakt. In den Einstellungen unter <strong>Netzwerk</strong> einen anderen DNS-Dienst wählen (Cloudflare oder Quad9) und mit <strong>DNS testen</strong> prüfen.
         </p>
       </details>
       <p class="aside">
         <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
-        <span class="lang-de">Mehr im <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">Benutzerhandbuch</a> – auch in der App unter Hilfe (⌘?). Fehler gefunden? <a href="https://github.com/cgdd-code/tv2m4b-pub/issues">Hier melden</a>.</span>
-        <span class="lang-en">More in the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">user manual</a> (German) – also in the app under Help (⌘?). Found a bug? <a href="https://github.com/cgdd-code/tv2m4b-pub/issues">Report it here</a>.</span>
+        <span>Mehr im <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">Benutzerhandbuch</a> – auch in der App unter Hilfe (⌘?). Fehler gefunden? <a href="https://github.com/cgdd-code/tv2m4b-pub/issues">Hier melden</a>.</span>
       </p>
     </section>
   </main>
@@ -545,50 +593,46 @@ scripts/fetch_ffmpeg.sh
           <span>tv2m4b 0.4.1</span>
         </p>
         <p>
-          <span class="lang-de">Freie Software unter der <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT-Lizenz</a>. Die fertige App enthält zusätzlich Teile unter der GPL (mutagen, FFmpeg); deren Quellcode liegt in der DMG bei.</span>
-          <span class="lang-en">Free software under the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT License</a>. The finished app also contains GPL parts (mutagen, FFmpeg); their source is included in the DMG.</span>
+          Freie Software unter der <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT-Lizenz</a>. Die fertige App enthält zusätzlich Teile unter der GPL (mutagen, FFmpeg); deren Quellcode liegt in der DMG bei.
         </p>
         <p>
-          <span class="lang-de">Der Code entstand im Dialog mit einer KI; der Projektinhaber hat die Anforderungen gestellt und die Ergebnisse geprüft. Über tausend automatische Tests sichern ihn ab.</span>
-          <span class="lang-en">The code was written in dialogue with an AI; the project owner set the requirements and checked the results. More than a thousand automated tests back it up.</span>
+          Der Code entstand im Dialog mit einer KI; der Projektinhaber hat die Anforderungen gestellt und die Ergebnisse geprüft. Über tausend automatische Tests sichern ihn ab.
         </p>
       </div>
       <ul class="footer-links">
-        <li><a href="https://github.com/cgdd-code/tv2m4b-pub"><span class="lang-de">Quellcode</span><span class="lang-en">Source code</span></a></li>
-        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/releases"><span class="lang-de">Downloads</span><span class="lang-en">Downloads</span></a></li>
-        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/issues"><span class="lang-de">Fehler melden</span><span class="lang-en">Report a bug</span></a></li>
-        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md"><span class="lang-de">Handbuch</span><span class="lang-en">Manual</span></a></li>
-        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/SECURITY.md"><span class="lang-de">Sicherheit</span><span class="lang-en">Security</span></a></li>
+        <li><a href="./mediathek-doku-als-hoerbuch/">Anleitung: Mediathek-Doku als Hörbuch</a></li>
+        <li><a href="./video-in-hoerbuch-umwandeln/">Anleitung: Video in Hörbuch umwandeln</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub">Quellcode</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/releases">Downloads</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/issues">Fehler melden</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">Handbuch</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/SECURITY.md">Sicherheit</a></li>
         <li><a href="https://mediathekviewweb.de">MediathekViewWeb</a></li>
       </ul>
     </div>
     <!-- Weitere Projekte: vor jeder neuen Version mit scripts/check_projects.py prüfen -->
     <div class="wrap more-projects">
-      <h2><span class="lang-de">Weitere Projekte</span><span class="lang-en">More projects</span></h2>
+      <h2>Weitere Projekte</h2>
       <ul class="projects">
         <li data-repo="screentool">
           <a href="https://cgdd-code.github.io/screentool/">screentool</a>
           <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>
-          <span class="lang-de">Findet jeden Screenshot wieder – offline und privat.</span>
-          <span class="lang-en">Finds any screenshot again – offline and private.</span>
+          <span>Findet jeden Screenshot wieder – offline und privat.</span>
         </li>
         <li data-repo="WikiNachEpub">
           <a href="https://cgdd-code.github.io/WikiNachEpub/">WikiNachEpub</a>
           <a class="repo" href="https://github.com/cgdd-code/WikiNachEpub" aria-label="WikiNachEpub – GitHub">GitHub</a>
-          <span class="lang-de">Wikipedia als E-Book, direkt im Browser.</span>
-          <span class="lang-en">Wikipedia as an e-book, right in your browser.</span>
+          <span>Wikipedia als E-Book, direkt im Browser.</span>
         </li>
         <li data-repo="checkmate-pulsbit-ecg">
           <a href="https://cgdd-code.github.io/checkmate-pulsbit-ecg/">checkmate-pulsbit-ecg</a>
           <a class="repo" href="https://github.com/cgdd-code/checkmate-pulsbit-ecg" aria-label="checkmate-pulsbit-ecg – GitHub">GitHub</a>
-          <span class="lang-de">EKGs vom Checkme Plus auslesen und archivieren. Kein Medizinprodukt.</span>
-          <span class="lang-en">Read and archive ECGs from the Checkme Plus. Not a medical device.</span>
+          <span>EKGs vom Checkme Plus auslesen und archivieren. Kein Medizinprodukt.</span>
         </li>
         <li data-repo="atemAPNOE">
           <a href="https://cgdd-code.github.io/atemAPNOE/">atemAPNOE</a>
           <a class="repo" href="https://github.com/cgdd-code/atemAPNOE" aria-label="atemAPNOE – GitHub">GitHub</a>
-          <span class="lang-de">Stellar-Beatmungsdaten als verständliche Diagramme. Kein Medizinprodukt.</span>
-          <span class="lang-en">Stellar ventilator data as clear charts. Not a medical device.</span>
+          <span>Stellar-Beatmungsdaten als verständliche Diagramme. Kein Medizinprodukt.</span>
         </li>
       </ul>
     </div>
@@ -597,16 +641,13 @@ scripts/fetch_ffmpeg.sh
   <dialog id="lightbox" aria-labelledby="lightbox-caption">
     <div class="lightbox-bar">
       <button type="button" data-step="-1">
-        <span class="lang-de">Zurück</span>
-        <span class="lang-en">Previous</span>
+        Zurück
       </button>
       <button type="button" data-step="1">
-        <span class="lang-de">Weiter</span>
-        <span class="lang-en">Next</span>
+        Weiter
       </button>
       <button type="button" class="lightbox-close" data-close>
-        <span class="lang-de">Schließen</span>
-        <span class="lang-en">Close</span>
+        Schließen
       </button>
     </div>
     <figure>

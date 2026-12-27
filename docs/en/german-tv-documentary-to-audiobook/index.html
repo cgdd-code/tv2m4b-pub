@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<!-- Erzeugt von scripts/build_site.py aus site/anleitung-mediathek.html – dort ändern, nicht hier. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>German TV documentary to audiobook: a guide | tv2m4b</title>
+  <meta name="description" content="Step by step with pictures: find a four-part documentary in a German media library, turn it into one M4B audiobook and upload it to WebDAV or Audiobookshelf.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="msvalidate.01" content="FAEB2E672D676FDFBBD193542A453BAC" />
+  <link rel="canonical" href="https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/">
+  <link rel="alternate" hreflang="de" href="https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/">
+  <link rel="alternate" hreflang="en" href="https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/">
+  <link rel="alternate" hreflang="x-default" href="https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="tv2m4b">
+  <meta property="og:title" content="German TV documentary to audiobook: a guide | tv2m4b">
+  <meta property="og:description" content="Step by step with pictures: find a four-part documentary in a German media library, turn it into one M4B audiobook and upload it to WebDAV or Audiobookshelf.">
+  <meta property="og:url" content="https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/">
+  <meta property="og:image" content="https://cgdd-code.github.io/tv2m4b-pub/assets/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script>
+    /* Gespeicherte Darstellung (hell/dunkel) setzen, bevor die Seite gezeichnet wird. */
+    try {
+      var t = localStorage.getItem("tv2m4b-theme");
+      if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); }
+    } catch (error) { /* privater Modus: Systemeinstellung gilt */ }
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "Turn a German TV documentary into an audiobook",
+   "description": "Step by step with pictures: find a four-part documentary in a German media library, turn it into one M4B audiobook and upload it to WebDAV or Audiobookshelf.",
+   "inLanguage": "en",
+   "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/og-en.jpg",
+   "tool": {
+    "@type": "HowToTool",
+    "name": "tv2m4b"
+   },
+   "step": [
+    {
+     "@type": "HowToStep",
+     "name": "Search the media library",
+     "text": "Open Suche (search), type the title and press Return. Through MediathekViewWeb, tv2m4b searches the media libraries of ARD, ZDF, ARTE, 3sat and other broadcasters at once. To see a single broadcaster only, pick it under Einzelne Sender (individual channels), here ZDF. Tick all four parts and click Ausgewählte zur Warteliste hinzufügen (add selected to queue). Your ticks survive a new search, in case one part is listed under a different title. Tip: yellow rows with a star are audio-described versions. A voice explains what happens on screen, which usually makes them the better choice for listening.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/#suchen",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-suche.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Combine the four parts into one audiobook",
+     "text": "In the Warteliste (queue), each part starts out as its own audiobook. Click Serien erkennen … (detect series): tv2m4b reads the episode numbers from the titles, such as “Folge 2”, “Teil 2” or “(2/4)”, and suggests one audiobook in the right order. If a part is missing, the preview says so. If the suggestion looks right, click Übernehmen (apply). Double-click the title to change it. ⌘Z undoes everything.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/#zusammenfassen",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-serie.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Download and convert to M4B",
+     "text": "Click Abarbeitung starten / fortsetzen (start / resume). The app does the rest: it downloads each part in the smallest video quality, extracts the audio, evens out the volume and deletes the downloaded video right away. Once all four parts are ready, they become a single M4B file. You can pause or quit at any time. The next start picks up where it left off.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/#umwandeln",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-warteliste.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Check chapters and metadata",
+     "text": "The finished audiobook is in the Archiv (archive). Select it and click Metadaten bearbeiten … (edit metadata). On the Kapitel (chapters) tab, each part starts with its title, followed by another chapter about every ten minutes. Its name is the first sentence from the subtitles. Double-click chapter names and picture captions to change them; title and description are on the Metadaten tab. Speichern (save) writes the changes to the file without re-encoding the audio.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/#kapitel",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-kapitel.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Pick a cover",
+     "text": "The audiobook already has a cover. If you don't like it, open Cover gestalten … (design cover). Ten suggestions are on the left; font, colours and layout are on the right. Übernehmen (apply) writes the new cover to the file.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/#cover",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-cover.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Release the audiobook for upload",
+     "text": "tv2m4b only uploads what you release. In the archive, tick WebDAV, ABS (Audiobookshelf) or Beide (both). If you only want to listen on your Mac or in Apple Books, you are done here.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/#freigeben",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-archiv.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Upload the audiobook to WebDAV",
+     "text": "In the WebDAV section, enter server URL, user name, password and target folder once. Check them with Verbindung testen (test connection), then click Verbindung speichern (save connection). The password goes into your Mac's keychain. Koofr needs a separate app password. Freigegebene hochladen (upload released) transfers all new and changed audiobooks. tv2m4b never deletes anything on the server.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/#webdav",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-webdav.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Upload the audiobook to Audiobookshelf",
+     "text": "In the Audiobookshelf section, enter your server's address and click Anmelden … (log in). You need an account with admin rights. The password is only used for logging in; what gets stored is a separate API key. Then choose a library, or create one with Bibliothek anlegen … (create library). Freigegebene übertragen (transfer released) uploads the audiobook and sets title, author, series, description, chapters and cover. If you change something later, tv2m4b replaces the audiobook in place and your listening progress is kept.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/#audiobookshelf",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-audiobookshelf.webp"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "tv2m4b",
+     "item": "https://cgdd-code.github.io/tv2m4b-pub/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "TV documentary to audiobook",
+     "item": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "May I save media-library programmes as audiobooks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The audiobooks are meant for you only, not for passing on or publishing. So only upload them to storage and servers that are not open to the public. tv2m4b bypasses neither copy protection nor country blocks. This is not legal advice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How large is the audiobook?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 24 MB per hour. Four parts of 45 minutes each come to roughly 70 MB."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "One part is missing from the search. What now?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Programmes leave the media libraries after a while, sometimes one part before the others. Search for the series title alone and switch on auch in Beschreibung suchen (search descriptions too). If the part still doesn't show up, it is not available right now."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Uploads to Audiobookshelf fail for large audiobooks.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If your server sits behind Cloudflare, its smaller plans allow at most 100 MB per upload. Under Upload-User erzeugen … (create upload user) you can set up a second address that goes around Cloudflare, for example on your home network."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <!-- Symbole: einmal definiert, unten per <use> eingesetzt (einheitliche Strichstärke). -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></symbol>
+    <symbol id="i-chapters" viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></symbol>
+    <symbol id="i-cover" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6m-2.5-3.5L12 11l2.5 2.5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  </svg>
+
+  <a class="skip" href="#inhalt">
+    Skip to content
+  </a>
+
+  <!-- Hinweis auf die andere Sprache: app.js blendet ihn ein, wenn der Browser sie bevorzugt (keine Umleitung). -->
+  <p class="lang-hint" id="lang-hint" lang="de" hidden>
+    <a href="../../mediathek-doku-als-hoerbuch/" hreflang="de">Diese Seite gibt es auch auf Deutsch</a>
+    <button type="button" aria-label="Ausblenden">×</button>
+  </p>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../en/">
+        <img src="../../assets/icon.png" width="1024" height="1024" alt="">
+        <span>tv2m4b</span>
+      </a>
+      <nav class="site-nav" aria-label="Abschnitte / Sections">
+        <a href="../../en/#so-gehts">How it works</a>
+        <a href="../../en/#funktionen">Features</a>
+        <a href="../../en/#anleitungen">Guides</a>
+        <a href="../../en/#installation">Install</a>
+        <a href="../../en/#fragen">FAQ</a>
+      </nav>
+      <div class="header-tools">
+        <nav class="seg" aria-label="Sprache / Language">
+          <a href="../../mediathek-doku-als-hoerbuch/" hreflang="de" lang="de">DE</a>
+          <a href="../../en/german-tv-documentary-to-audiobook/" hreflang="en" lang="en" aria-current="page">EN</a>
+        </nav>
+        <button type="button" class="pill" id="theme-toggle" aria-pressed="false">
+          <span class="when-light">Light</span>
+          <span class="when-dark">Dark</span>
+        </button>
+        <a class="pill" href="https://github.com/cgdd-code/tv2m4b-pub">
+          <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt" class="guide">
+    <article class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../en/">tv2m4b</a> <span aria-hidden="true">›</span> TV documentary to audiobook</nav>
+      <h1>Turn a German TV documentary into an audiobook</h1>
+      <p class="lead">This guide walks through one example from start to finish: find a four-part documentary from the broadcaster ZDF, combine all parts into one M4B audiobook and upload it to your own WebDAV storage or Audiobookshelf server.</p>
+      <div class="guide-box">
+        <h2>What you need</h2>
+        <ul>
+          <li>a Mac with Apple silicon and macOS 15 or later</li>
+          <li>the free app <a href="../../en/#installation">tv2m4b</a> – its interface is in German, so this guide names each button and explains it</li>
+          <li>for uploading, if you want to: a WebDAV account or an Audiobookshelf server</li>
+        </ul>
+      </div>
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#suchen">Search</a></li>
+          <li><a href="#zusammenfassen">Combine the parts</a></li>
+          <li><a href="#umwandeln">Convert</a></li>
+          <li><a href="#kapitel">Check the chapters</a></li>
+          <li><a href="#cover">Design the cover</a></li>
+          <li><a href="#freigeben">Release</a></li>
+          <li><a href="#webdav">Upload to WebDAV</a></li>
+          <li><a href="#audiobookshelf">Upload to Audiobookshelf</a></li>
+        </ol>
+      </nav>
+
+      <section class="guide-step" id="suchen">
+        <h2>Search the media library</h2>
+        <p>Open <strong>Suche</strong> (search), type the title and press Return. Through MediathekViewWeb, tv2m4b searches the media libraries of ARD, ZDF, ARTE, 3sat and other broadcasters at once. To see a single broadcaster only, pick it under <strong>Einzelne Sender</strong> (individual channels), here ZDF.</p>
+        <p>Tick all four parts and click <strong>Ausgewählte zur Warteliste hinzufügen</strong> (add selected to queue). Your ticks survive a new search, in case one part is listed under a different title.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/a-suche.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/a-suche.webp" data-src-dark="../../assets/guide/a-suche-dunkel.webp"
+            alt="Search in tv2m4b: four episodes of a ZDF documentary are ticked, audio-described versions are highlighted in yellow.">
+        </button>
+        <figcaption>All four parts found and ticked. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+        <p class="tip"><strong>Tip:</strong> yellow rows with a star are audio-described versions. A voice explains what happens on screen, which usually makes them the better choice for listening.</p>
+      </section>
+
+      <section class="guide-step" id="zusammenfassen">
+        <h2>Combine the four parts into one audiobook</h2>
+        <p>In the <strong>Warteliste</strong> (queue), each part starts out as its own audiobook. Click <strong>Serien erkennen …</strong> (detect series): tv2m4b reads the episode numbers from the titles, such as “Folge 2”, “Teil 2” or “(2/4)”, and suggests one audiobook in the right order. If a part is missing, the preview says so.</p>
+        <p>If the suggestion looks right, click <strong>Übernehmen</strong> (apply). Double-click the title to change it. ⌘Z undoes everything.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/a-serie.webp" width="1600" height="904" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/a-serie.webp" data-src-dark="../../assets/guide/a-serie-dunkel.webp"
+            alt="“Detect series” preview: four episodes of the documentary are combined into one audiobook.">
+        </button>
+        <figcaption>Four programmes become one audiobook. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="umwandeln">
+        <h2>Download and convert to M4B</h2>
+        <p>Click <strong>Abarbeitung starten / fortsetzen</strong> (start / resume). The app does the rest: it downloads each part in the smallest video quality, extracts the audio, evens out the volume and deletes the downloaded video right away. Once all four parts are ready, they become a single M4B file.</p>
+        <p>You can pause or quit at any time. The next start picks up where it left off.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/a-warteliste.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/a-warteliste.webp" data-src-dark="../../assets/guide/a-warteliste-dunkel.webp"
+            alt="Queue: two parts are ready, the third is being processed, the fourth is downloading.">
+        </button>
+        <figcaption>While one part downloads, the previous one is already being processed. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="kapitel">
+        <h2>Check chapters and metadata</h2>
+        <p>The finished audiobook is in the <strong>Archiv</strong> (archive). Select it and click <strong>Metadaten bearbeiten …</strong> (edit metadata). On the <strong>Kapitel</strong> (chapters) tab, each part starts with its title, followed by another chapter about every ten minutes. Its name is the first sentence from the subtitles.</p>
+        <p>Double-click chapter names and picture captions to change them; title and description are on the <strong>Metadaten</strong> tab. <strong>Speichern</strong> (save) writes the changes to the file without re-encoding the audio.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/a-kapitel.webp" width="1600" height="1085" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/a-kapitel.webp" data-src-dark="../../assets/guide/a-kapitel-dunkel.webp"
+            alt="Chapter list of the audiobook with start time, chapter names and a picture for each chapter.">
+        </button>
+        <figcaption>20 chapters, each with its own picture. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="cover">
+        <h2>Pick a cover</h2>
+        <p>The audiobook already has a cover. If you don't like it, open <strong>Cover gestalten …</strong> (design cover). Ten suggestions are on the left; font, colours and layout are on the right. <strong>Übernehmen</strong> (apply) writes the new cover to the file.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/a-cover.webp" width="1600" height="912" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/a-cover.webp" data-src-dark="../../assets/guide/a-cover-dunkel.webp"
+            alt="Cover editor with suggestions on the left, a large preview in the middle and settings on the right.">
+        </button>
+        <figcaption>Click a suggestion, adjust it, apply. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="freigeben">
+        <h2>Release the audiobook for upload</h2>
+        <p>tv2m4b only uploads what you release. In the archive, tick <strong>WebDAV</strong>, <strong>ABS</strong> (Audiobookshelf) or <strong>Beide</strong> (both). If you only want to listen on your Mac or in Apple Books, you are done here.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/a-archiv.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/a-archiv.webp" data-src-dark="../../assets/guide/a-archiv-dunkel.webp"
+            alt="Archive with the finished audiobook, released for WebDAV and Audiobookshelf.">
+        </button>
+        <figcaption>The ticks on the right set the destination. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="webdav">
+        <h2>Upload the audiobook to WebDAV</h2>
+        <p>In the <strong>WebDAV</strong> section, enter server URL, user name, password and target folder once. Check them with <strong>Verbindung testen</strong> (test connection), then click <strong>Verbindung speichern</strong> (save connection). The password goes into your Mac's keychain. Koofr needs a separate app password.</p>
+        <p><strong>Freigegebene hochladen</strong> (upload released) transfers all new and changed audiobooks. tv2m4b never deletes anything on the server.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/a-webdav.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/a-webdav.webp" data-src-dark="../../assets/guide/a-webdav-dunkel.webp"
+            alt="WebDAV section: login details at the top, below them the audiobook with a progress bar while uploading.">
+        </button>
+        <figcaption>Uploading to WebDAV storage. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="audiobookshelf">
+        <h2>Upload the audiobook to Audiobookshelf</h2>
+        <p>In the <strong>Audiobookshelf</strong> section, enter your server's address and click <strong>Anmelden …</strong> (log in). You need an account with admin rights. The password is only used for logging in; what gets stored is a separate API key. Then choose a library, or create one with <strong>Bibliothek anlegen …</strong> (create library).</p>
+        <p><strong>Freigegebene übertragen</strong> (transfer released) uploads the audiobook and sets title, author, series, description, chapters and cover. If you change something later, tv2m4b replaces the audiobook in place and your listening progress is kept.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../../assets/guide/a-audiobookshelf.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../../assets/guide/a-audiobookshelf.webp" data-src-dark="../../assets/guide/a-audiobookshelf-dunkel.webp"
+            alt="Audiobookshelf section: logged in, library selected, the audiobook is being transferred.">
+        </button>
+        <figcaption>Afterwards the audiobook is ready in the Audiobookshelf app. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="faq" id="fragen">
+        <h2>Common questions</h2>
+        <details>
+          <summary>May I save media-library programmes as audiobooks?</summary>
+          <p>The audiobooks are meant for you only, not for passing on or publishing. So only upload them to storage and servers that are not open to the public. tv2m4b bypasses neither copy protection nor country blocks. This is not legal advice.</p>
+        </details>
+        <details>
+          <summary>How large is the audiobook?</summary>
+          <p>About 24 MB per hour. Four parts of 45 minutes each come to roughly 70 MB.</p>
+        </details>
+        <details>
+          <summary>One part is missing from the search. What now?</summary>
+          <p>Programmes leave the media libraries after a while, sometimes one part before the others. Search for the series title alone and switch on <strong>auch in Beschreibung suchen</strong> (search descriptions too). If the part still doesn't show up, it is not available right now.</p>
+        </details>
+        <details>
+          <summary>Uploads to Audiobookshelf fail for large audiobooks.</summary>
+          <p>If your server sits behind Cloudflare, its smaller plans allow at most 100 MB per upload. Under <strong>Upload-User erzeugen …</strong> (create upload user) you can set up a second address that goes around Cloudflare, for example on your home network.</p>
+        </details>
+      </section>
+
+      <aside class="next">
+        <a class="card" href="../../en/convert-video-to-audiobook/"><strong>Next: convert your own video to an audiobook</strong><span>With MP4, MKV or MOV files from your Mac</span></a>
+        <a class="btn btn-primary" href="https://github.com/cgdd-code/tv2m4b-pub/releases"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Download tv2m4b for Mac</a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">
+          <img src="../../assets/icon.png" width="1024" height="1024" alt="">
+          <span>tv2m4b 0.4.1</span>
+        </p>
+        <p>
+          Free software under the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT License</a>. The finished app also contains GPL parts (mutagen, FFmpeg); their source is included in the DMG.
+        </p>
+        <p>
+          The code was written in dialogue with an AI; the project owner set the requirements and checked the results. More than a thousand automated tests back it up.
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../../en/german-tv-documentary-to-audiobook/">Guide: TV documentary to audiobook</a></li>
+        <li><a href="../../en/convert-video-to-audiobook/">Guide: convert video to audiobook</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub">Source code</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/releases">Downloads</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/issues">Report a bug</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">Manual</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/SECURITY.md">Security</a></li>
+        <li><a href="https://mediathekviewweb.de">MediathekViewWeb</a></li>
+      </ul>
+    </div>
+    <!-- Weitere Projekte: vor jeder neuen Version mit scripts/check_projects.py prüfen -->
+    <div class="wrap more-projects">
+      <h2>More projects</h2>
+      <ul class="projects">
+        <li data-repo="screentool">
+          <a href="https://cgdd-code.github.io/screentool/">screentool</a>
+          <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>
+          <span>Finds any screenshot again – offline and private.</span>
+        </li>
+        <li data-repo="WikiNachEpub">
+          <a href="https://cgdd-code.github.io/WikiNachEpub/">WikiNachEpub</a>
+          <a class="repo" href="https://github.com/cgdd-code/WikiNachEpub" aria-label="WikiNachEpub – GitHub">GitHub</a>
+          <span>Wikipedia as an e-book, right in your browser.</span>
+        </li>
+        <li data-repo="checkmate-pulsbit-ecg">
+          <a href="https://cgdd-code.github.io/checkmate-pulsbit-ecg/">checkmate-pulsbit-ecg</a>
+          <a class="repo" href="https://github.com/cgdd-code/checkmate-pulsbit-ecg" aria-label="checkmate-pulsbit-ecg – GitHub">GitHub</a>
+          <span>Read and archive ECGs from the Checkme Plus. Not a medical device.</span>
+        </li>
+        <li data-repo="atemAPNOE">
+          <a href="https://cgdd-code.github.io/atemAPNOE/">atemAPNOE</a>
+          <a class="repo" href="https://github.com/cgdd-code/atemAPNOE" aria-label="atemAPNOE – GitHub">GitHub</a>
+          <span>Stellar ventilator data as clear charts. Not a medical device.</span>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <button type="button" data-step="-1">
+        Previous
+      </button>
+      <button type="button" data-step="1">
+        Next
+      </button>
+      <button type="button" class="lightbox-close" data-close>
+        Close
+      </button>
+    </div>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<!-- Erzeugt von scripts/build_site.py aus site/anleitung-mediathek.html – dort ändern, nicht hier. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mediathek-Doku als Hörbuch: Anleitung mit Bildern | tv2m4b</title>
+  <meta name="description" content="Schritt für Schritt mit Bildern: vierteilige Doku in der ZDF-Mediathek finden, als ein M4B-Hörbuch speichern und auf WebDAV oder Audiobookshelf laden.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="msvalidate.01" content="FAEB2E672D676FDFBBD193542A453BAC" />
+  <link rel="canonical" href="https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/">
+  <link rel="alternate" hreflang="de" href="https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/">
+  <link rel="alternate" hreflang="en" href="https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/">
+  <link rel="alternate" hreflang="x-default" href="https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="tv2m4b">
+  <meta property="og:title" content="Mediathek-Doku als Hörbuch: Anleitung mit Bildern | tv2m4b">
+  <meta property="og:description" content="Schritt für Schritt mit Bildern: vierteilige Doku in der ZDF-Mediathek finden, als ein M4B-Hörbuch speichern und auf WebDAV oder Audiobookshelf laden.">
+  <meta property="og:url" content="https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/">
+  <meta property="og:image" content="https://cgdd-code.github.io/tv2m4b-pub/assets/og-de.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    /* Gespeicherte Darstellung (hell/dunkel) setzen, bevor die Seite gezeichnet wird. */
+    try {
+      var t = localStorage.getItem("tv2m4b-theme");
+      if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); }
+    } catch (error) { /* privater Modus: Systemeinstellung gilt */ }
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "Eine Doku aus der Mediathek als Hörbuch speichern",
+   "description": "Schritt für Schritt mit Bildern: vierteilige Doku in der ZDF-Mediathek finden, als ein M4B-Hörbuch speichern und auf WebDAV oder Audiobookshelf laden.",
+   "inLanguage": "de",
+   "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/og-de.jpg",
+   "tool": {
+    "@type": "HowToTool",
+    "name": "tv2m4b"
+   },
+   "step": [
+    {
+     "@type": "HowToStep",
+     "name": "Die Dokumentation in der Mediathek suchen",
+     "text": "Öffne den Bereich Suche, gib den Titel ein und drücke die Eingabetaste. tv2m4b durchsucht über MediathekViewWeb die Mediatheken von ARD, ZDF, ARTE, 3sat und weiteren Sendern auf einmal. Willst du nur einen Sender sehen, wähle ihn unter Einzelne Sender, hier ZDF. Setze vor allen vier Teilen ein Häkchen und klicke auf Ausgewählte zur Warteliste hinzufügen. Die Häkchen bleiben auch bei einer neuen Suche erhalten, falls ein Teil unter einem anderen Titel steht. Tipp: Gelbe Zeilen mit Stern sind Hörfassungen. Darin beschreibt eine Stimme, was im Bild passiert. Zum reinen Zuhören sind sie meist die bessere Wahl.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/#suchen",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-suche.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Die vier Teile zu einem Hörbuch zusammenfassen",
+     "text": "In der Warteliste ist zunächst jeder Teil ein eigenes Hörbuch. Klicke auf Serien erkennen: tv2m4b liest die Folgennummern aus den Titeln, etwa „Folge 2“, „Teil 2“ oder „(2/4)“, und schlägt ein gemeinsames Hörbuch in der richtigen Reihenfolge vor. Fehlt ein Teil, steht das in der Vorschau. Passt der Vorschlag, klicke auf Übernehmen. Den Titel änderst du per Doppelklick. Mit ⌘Z machst du alles rückgängig.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/#zusammenfassen",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-serie.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Laden und in M4B umwandeln",
+     "text": "Klicke auf Abarbeitung starten / fortsetzen. Den Rest erledigt die App: Sie lädt jeden Teil in der kleinsten Videoqualität, liest den Ton aus, gleicht die Lautstärke an und löscht das geladene Video sofort wieder. Sind alle vier Teile bereit, entsteht daraus eine einzige M4B-Datei. Du kannst jederzeit anhalten oder die App beenden. Beim nächsten Start geht es an derselben Stelle weiter.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/#umwandeln",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-warteliste.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Kapitel und Metadaten prüfen",
+     "text": "Das fertige Hörbuch liegt im Archiv. Markiere es und klicke auf Metadaten bearbeiten. Im Reiter Kapitel beginnt jeder Teil mit seinem Titel, danach folgt etwa alle zehn Minuten ein weiteres Kapitel. Sein Name ist der erste Satz aus den Untertiteln. Kapitelnamen und Bildtexte änderst du per Doppelklick, Titel und Beschreibung im Reiter Metadaten. Mit Speichern stehen die Änderungen in der Datei, ohne dass der Ton neu kodiert wird.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/#kapitel",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-kapitel.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Ein Cover aussuchen",
+     "text": "Ein Cover hat das Hörbuch schon. Gefällt es dir nicht, öffne Cover gestalten. Links stehen zehn Vorschläge, rechts Schrift, Farben und Aufbau. Übernehmen schreibt das neue Cover in die Datei.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/#cover",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-cover.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Das Hörbuch zum Hochladen freigeben",
+     "text": "tv2m4b lädt nur hoch, was du freigibst. Setze dafür im Archiv den Haken bei WebDAV, ABS (Audiobookshelf) oder Beide. Willst du das Hörbuch nur auf dem Mac oder in Apple Bücher hören, bist du hier fertig.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/#freigeben",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-archiv.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Hörbuch auf WebDAV hochladen",
+     "text": "Trage im Bereich WebDAV einmalig Server-URL, Benutzername, Passwort und Zielordner ein. Prüfe sie mit Verbindung testen und klicke auf Verbindung speichern. Das Passwort kommt in den Schlüsselbund deines Macs. Bei Koofr brauchst du ein eigenes App-Passwort. Freigegebene hochladen überträgt alle neuen und geänderten Hörbücher. Auf dem Server löscht tv2m4b nie etwas.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/#webdav",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-webdav.webp"
+    },
+    {
+     "@type": "HowToStep",
+     "name": "Hörbuch auf Audiobookshelf hochladen",
+     "text": "Trage im Bereich Audiobookshelf die Adresse deines Servers ein und klicke auf Anmelden. Du brauchst ein Konto mit Admin-Rechten. Das Passwort wird nur für die Anmeldung benutzt; gespeichert wird ein eigener API-Schlüssel. Wähle dann eine Bibliothek oder lege mit Bibliothek anlegen … eine eigene an. Freigegebene übertragen lädt das Hörbuch hoch und setzt Titel, Autor, Serie, Beschreibung, Kapitel und Cover. Änderst du später etwas, ersetzt tv2m4b das Hörbuch an Ort und Stelle. Dein Hörfortschritt bleibt dabei erhalten.",
+     "url": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/#audiobookshelf",
+     "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-audiobookshelf.webp"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "tv2m4b",
+     "item": "https://cgdd-code.github.io/tv2m4b-pub/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mediathek-Doku als Hörbuch",
+     "item": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "de",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Darf ich Sendungen aus der Mediathek als Hörbuch speichern?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Die Hörbücher sind nur für dich gedacht, nicht zum Weitergeben oder Veröffentlichen. Lade sie deshalb nur auf Speicher und Server, die nicht öffentlich zugänglich sind. tv2m4b umgeht weder Kopierschutz noch Ländersperren. Eine Rechtsberatung ist das nicht."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie groß wird das Hörbuch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rund 24 MB pro Stunde. Vier Teile zu je einer Dreiviertelstunde ergeben also etwa 70 MB."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ein Teil der Doku fehlt in der Suche. Was tun?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sendungen verschwinden nach einer Weile aus den Mediatheken, einzelne Teile auch früher. Suche nach dem Reihentitel ohne Zusatz und schalte auch in Beschreibung suchen ein. Taucht der Teil nicht auf, ist er gerade nicht abrufbar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Der Upload zu Audiobookshelf bricht bei großen Hörbüchern ab.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Läuft dein Server hinter Cloudflare, lässt der Dienst in den kleinen Tarifen höchstens 100 MB je Upload durch. Unter Upload-User erzeugen … richtest du eine zweite Adresse ein, die an Cloudflare vorbeiführt, zum Beispiel im Heimnetz."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <!-- Symbole: einmal definiert, unten per <use> eingesetzt (einheitliche Strichstärke). -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></symbol>
+    <symbol id="i-chapters" viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></symbol>
+    <symbol id="i-cover" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6m-2.5-3.5L12 11l2.5 2.5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  </svg>
+
+  <a class="skip" href="#inhalt">
+    Zum Inhalt
+  </a>
+
+  <!-- Hinweis auf die andere Sprache: app.js blendet ihn ein, wenn der Browser sie bevorzugt (keine Umleitung). -->
+  <p class="lang-hint" id="lang-hint" lang="en" hidden>
+    <a href="../en/german-tv-documentary-to-audiobook/" hreflang="en">This page is also available in English</a>
+    <button type="button" aria-label="Hide">×</button>
+  </p>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/icon.png" width="1024" height="1024" alt="">
+        <span>tv2m4b</span>
+      </a>
+      <nav class="site-nav" aria-label="Abschnitte / Sections">
+        <a href="../#so-gehts">So geht's</a>
+        <a href="../#funktionen">Funktionen</a>
+        <a href="../#anleitungen">Anleitungen</a>
+        <a href="../#installation">Installation</a>
+        <a href="../#fragen">Fragen</a>
+      </nav>
+      <div class="header-tools">
+        <nav class="seg" aria-label="Sprache / Language">
+          <a href="../mediathek-doku-als-hoerbuch/" hreflang="de" lang="de" aria-current="page">DE</a>
+          <a href="../en/german-tv-documentary-to-audiobook/" hreflang="en" lang="en">EN</a>
+        </nav>
+        <button type="button" class="pill" id="theme-toggle" aria-pressed="false">
+          <span class="when-light">Hell</span>
+          <span class="when-dark">Dunkel</span>
+        </button>
+        <a class="pill" href="https://github.com/cgdd-code/tv2m4b-pub">
+          <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt" class="guide">
+    <article class="wrap">
+      <nav class="crumbs" aria-label="Brotkrumen"><a href="../">tv2m4b</a> <span aria-hidden="true">›</span> Mediathek-Doku als Hörbuch</nav>
+      <h1>Eine Doku aus der Mediathek als Hörbuch speichern</h1>
+      <p class="lead">Diese Anleitung zeigt den ganzen Weg an einem Beispiel: eine vierteilige Dokumentation beim ZDF suchen, alle Teile zu einem M4B-Hörbuch zusammenfassen und auf den eigenen WebDAV-Speicher oder Audiobookshelf-Server laden.</p>
+      <div class="guide-box">
+        <h2>Was du brauchst</h2>
+        <ul>
+          <li>einen Mac mit Apple-Chip und macOS 15 oder neuer</li>
+          <li>die kostenlose App <a href="../#installation">tv2m4b</a></li>
+          <li>für den Upload, falls gewünscht: einen WebDAV-Zugang oder einen Audiobookshelf-Server</li>
+        </ul>
+      </div>
+      <nav class="toc" aria-label="Inhalt">
+        <ol>
+          <li><a href="#suchen">Doku suchen</a></li>
+          <li><a href="#zusammenfassen">Teile zusammenfassen</a></li>
+          <li><a href="#umwandeln">Umwandeln</a></li>
+          <li><a href="#kapitel">Kapitel prüfen</a></li>
+          <li><a href="#cover">Cover gestalten</a></li>
+          <li><a href="#freigeben">Freigeben</a></li>
+          <li><a href="#webdav">Auf WebDAV laden</a></li>
+          <li><a href="#audiobookshelf">Auf Audiobookshelf laden</a></li>
+        </ol>
+      </nav>
+
+      <section class="guide-step" id="suchen">
+        <h2>Die Dokumentation in der Mediathek suchen</h2>
+        <p>Öffne den Bereich <strong>Suche</strong>, gib den Titel ein und drücke die Eingabetaste. tv2m4b durchsucht über MediathekViewWeb die Mediatheken von ARD, ZDF, ARTE, 3sat und weiteren Sendern auf einmal. Willst du nur einen Sender sehen, wähle ihn unter <strong>Einzelne Sender</strong>, hier ZDF.</p>
+        <p>Setze vor allen vier Teilen ein Häkchen und klicke auf <strong>Ausgewählte zur Warteliste hinzufügen</strong>. Die Häkchen bleiben auch bei einer neuen Suche erhalten, falls ein Teil unter einem anderen Titel steht.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../assets/guide/a-suche.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/a-suche.webp" data-src-dark="../assets/guide/a-suche-dunkel.webp"
+            alt="Suche in tv2m4b: vier Folgen einer Dokumentation vom ZDF sind angehakt, die Hörfassungen gelb markiert.">
+        </button>
+        <figcaption>Vier Teile gefunden und angehakt. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></figcaption>
+      </figure>
+        <p class="tip"><strong>Tipp:</strong> Gelbe Zeilen mit Stern sind Hörfassungen. Darin beschreibt eine Stimme, was im Bild passiert. Zum reinen Zuhören sind sie meist die bessere Wahl.</p>
+      </section>
+
+      <section class="guide-step" id="zusammenfassen">
+        <h2>Die vier Teile zu einem Hörbuch zusammenfassen</h2>
+        <p>In der <strong>Warteliste</strong> ist zunächst jeder Teil ein eigenes Hörbuch. Klicke auf <strong>Serien erkennen</strong>: tv2m4b liest die Folgennummern aus den Titeln, etwa „Folge 2“, „Teil 2“ oder „(2/4)“, und schlägt ein gemeinsames Hörbuch in der richtigen Reihenfolge vor. Fehlt ein Teil, steht das in der Vorschau.</p>
+        <p>Passt der Vorschlag, klicke auf <strong>Übernehmen</strong>. Den Titel änderst du per Doppelklick. Mit ⌘Z machst du alles rückgängig.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../assets/guide/a-serie.webp" width="1600" height="904" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/a-serie.webp" data-src-dark="../assets/guide/a-serie-dunkel.webp"
+            alt="Vorschau „Serien erkennen“: vier Folgen der Dokumentation werden zu einem Hörbuch zusammengefasst.">
+        </button>
+        <figcaption>Aus vier Sendungen wird ein Hörbuch. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="umwandeln">
+        <h2>Laden und in M4B umwandeln</h2>
+        <p>Klicke auf <strong>Abarbeitung starten / fortsetzen</strong>. Den Rest erledigt die App: Sie lädt jeden Teil in der kleinsten Videoqualität, liest den Ton aus, gleicht die Lautstärke an und löscht das geladene Video sofort wieder. Sind alle vier Teile bereit, entsteht daraus eine einzige M4B-Datei.</p>
+        <p>Du kannst jederzeit anhalten oder die App beenden. Beim nächsten Start geht es an derselben Stelle weiter.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../assets/guide/a-warteliste.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/a-warteliste.webp" data-src-dark="../assets/guide/a-warteliste-dunkel.webp"
+            alt="Warteliste: zwei Teile sind bereit, der dritte wird verarbeitet, der vierte lädt.">
+        </button>
+        <figcaption>Während ein Teil lädt, wird der vorige schon verarbeitet. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="kapitel">
+        <h2>Kapitel und Metadaten prüfen</h2>
+        <p>Das fertige Hörbuch liegt im <strong>Archiv</strong>. Markiere es und klicke auf <strong>Metadaten bearbeiten</strong>. Im Reiter <strong>Kapitel</strong> beginnt jeder Teil mit seinem Titel, danach folgt etwa alle zehn Minuten ein weiteres Kapitel. Sein Name ist der erste Satz aus den Untertiteln.</p>
+        <p>Kapitelnamen und Bildtexte änderst du per Doppelklick, Titel und Beschreibung im Reiter <strong>Metadaten</strong>. Mit <strong>Speichern</strong> stehen die Änderungen in der Datei, ohne dass der Ton neu kodiert wird.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../assets/guide/a-kapitel.webp" width="1600" height="1085" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/a-kapitel.webp" data-src-dark="../assets/guide/a-kapitel-dunkel.webp"
+            alt="Kapitelliste des Hörbuchs mit Startzeit, Kapitelnamen und einem Bild je Kapitel.">
+        </button>
+        <figcaption>20 Kapitel, jedes mit eigenem Bild. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="cover">
+        <h2>Ein Cover aussuchen</h2>
+        <p>Ein Cover hat das Hörbuch schon. Gefällt es dir nicht, öffne <strong>Cover gestalten</strong>. Links stehen zehn Vorschläge, rechts Schrift, Farben und Aufbau. <strong>Übernehmen</strong> schreibt das neue Cover in die Datei.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../assets/guide/a-cover.webp" width="1600" height="912" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/a-cover.webp" data-src-dark="../assets/guide/a-cover-dunkel.webp"
+            alt="Cover-Editor mit Vorschlägen links, großer Vorschau in der Mitte und Einstellungen rechts.">
+        </button>
+        <figcaption>Vorschlag anklicken, anpassen, übernehmen. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="freigeben">
+        <h2>Das Hörbuch zum Hochladen freigeben</h2>
+        <p>tv2m4b lädt nur hoch, was du freigibst. Setze dafür im Archiv den Haken bei <strong>WebDAV</strong>, <strong>ABS</strong> (Audiobookshelf) oder <strong>Beide</strong>. Willst du das Hörbuch nur auf dem Mac oder in Apple Bücher hören, bist du hier fertig.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../assets/guide/a-archiv.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/a-archiv.webp" data-src-dark="../assets/guide/a-archiv-dunkel.webp"
+            alt="Archiv mit dem fertigen Hörbuch, freigegeben für WebDAV und Audiobookshelf.">
+        </button>
+        <figcaption>Die Haken rechts bestimmen das Ziel. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="webdav">
+        <h2>Hörbuch auf WebDAV hochladen</h2>
+        <p>Trage im Bereich <strong>WebDAV</strong> einmalig Server-URL, Benutzername, Passwort und Zielordner ein. Prüfe sie mit <strong>Verbindung testen</strong> und klicke auf <strong>Verbindung speichern</strong>. Das Passwort kommt in den Schlüsselbund deines Macs. Bei Koofr brauchst du ein eigenes App-Passwort.</p>
+        <p><strong>Freigegebene hochladen</strong> überträgt alle neuen und geänderten Hörbücher. Auf dem Server löscht tv2m4b nie etwas.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../assets/guide/a-webdav.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/a-webdav.webp" data-src-dark="../assets/guide/a-webdav-dunkel.webp"
+            alt="Bereich WebDAV: Zugangsdaten oben, darunter das Hörbuch mit Fortschrittsbalken beim Hochladen.">
+        </button>
+        <figcaption>Der Upload auf den WebDAV-Speicher läuft. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="guide-step" id="audiobookshelf">
+        <h2>Hörbuch auf Audiobookshelf hochladen</h2>
+        <p>Trage im Bereich <strong>Audiobookshelf</strong> die Adresse deines Servers ein und klicke auf <strong>Anmelden</strong>. Du brauchst ein Konto mit Admin-Rechten. Das Passwort wird nur für die Anmeldung benutzt; gespeichert wird ein eigener API-Schlüssel. Wähle dann eine Bibliothek oder lege mit <strong>Bibliothek anlegen …</strong> eine eigene an.</p>
+        <p><strong>Freigegebene übertragen</strong> lädt das Hörbuch hoch und setzt Titel, Autor, Serie, Beschreibung, Kapitel und Cover. Änderst du später etwas, ersetzt tv2m4b das Hörbuch an Ort und Stelle. Dein Hörfortschritt bleibt dabei erhalten.</p>
+        <figure class="shot">
+        <button type="button" class="zoom">
+          <img src="../assets/guide/a-audiobookshelf.webp" width="1600" height="1068" loading="lazy" decoding="async"
+            data-src-light="../assets/guide/a-audiobookshelf.webp" data-src-dark="../assets/guide/a-audiobookshelf-dunkel.webp"
+            alt="Bereich Audiobookshelf: angemeldet, Bibliothek gewählt, das Hörbuch wird übertragen.">
+        </button>
+        <figcaption>Danach steht das Hörbuch in der Audiobookshelf-App bereit. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></figcaption>
+      </figure>
+      </section>
+
+      <section class="faq" id="fragen">
+        <h2>Häufige Fragen</h2>
+        <details>
+          <summary>Darf ich Sendungen aus der Mediathek als Hörbuch speichern?</summary>
+          <p>Die Hörbücher sind nur für dich gedacht, nicht zum Weitergeben oder Veröffentlichen. Lade sie deshalb nur auf Speicher und Server, die nicht öffentlich zugänglich sind. tv2m4b umgeht weder Kopierschutz noch Ländersperren. Eine Rechtsberatung ist das nicht.</p>
+        </details>
+        <details>
+          <summary>Wie groß wird das Hörbuch?</summary>
+          <p>Rund 24 MB pro Stunde. Vier Teile zu je einer Dreiviertelstunde ergeben also etwa 70 MB.</p>
+        </details>
+        <details>
+          <summary>Ein Teil der Doku fehlt in der Suche. Was tun?</summary>
+          <p>Sendungen verschwinden nach einer Weile aus den Mediatheken, einzelne Teile auch früher. Suche nach dem Reihentitel ohne Zusatz und schalte <strong>auch in Beschreibung suchen</strong> ein. Taucht der Teil nicht auf, ist er gerade nicht abrufbar.</p>
+        </details>
+        <details>
+          <summary>Der Upload zu Audiobookshelf bricht bei großen Hörbüchern ab.</summary>
+          <p>Läuft dein Server hinter Cloudflare, lässt der Dienst in den kleinen Tarifen höchstens 100 MB je Upload durch. Unter <strong>Upload-User erzeugen …</strong> richtest du eine zweite Adresse ein, die an Cloudflare vorbeiführt, zum Beispiel im Heimnetz.</p>
+        </details>
+      </section>
+
+      <aside class="next">
+        <a class="card" href="../video-in-hoerbuch-umwandeln/"><strong>Weiter: eigenes Video in ein Hörbuch umwandeln</strong><span>Mit MP4-, MKV- oder MOV-Dateien von deinem Mac</span></a>
+        <a class="btn btn-primary" href="https://github.com/cgdd-code/tv2m4b-pub/releases"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> tv2m4b für Mac herunterladen</a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">
+          <img src="../assets/icon.png" width="1024" height="1024" alt="">
+          <span>tv2m4b 0.4.1</span>
+        </p>
+        <p>
+          Freie Software unter der <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT-Lizenz</a>. Die fertige App enthält zusätzlich Teile unter der GPL (mutagen, FFmpeg); deren Quellcode liegt in der DMG bei.
+        </p>
+        <p>
+          Der Code entstand im Dialog mit einer KI; der Projektinhaber hat die Anforderungen gestellt und die Ergebnisse geprüft. Über tausend automatische Tests sichern ihn ab.
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../mediathek-doku-als-hoerbuch/">Anleitung: Mediathek-Doku als Hörbuch</a></li>
+        <li><a href="../video-in-hoerbuch-umwandeln/">Anleitung: Video in Hörbuch umwandeln</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub">Quellcode</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/releases">Downloads</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/issues">Fehler melden</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/docs/BENUTZERHANDBUCH.md">Handbuch</a></li>
+        <li><a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/SECURITY.md">Sicherheit</a></li>
+        <li><a href="https://mediathekviewweb.de">MediathekViewWeb</a></li>
+      </ul>
+    </div>
+    <!-- Weitere Projekte: vor jeder neuen Version mit scripts/check_projects.py prüfen -->
+    <div class="wrap more-projects">
+      <h2>Weitere Projekte</h2>
+      <ul class="projects">
+        <li data-repo="screentool">
+          <a href="https://cgdd-code.github.io/screentool/">screentool</a>
+          <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>
+          <span>Findet jeden Screenshot wieder – offline und privat.</span>
+        </li>
+        <li data-repo="WikiNachEpub">
+          <a href="https://cgdd-code.github.io/WikiNachEpub/">WikiNachEpub</a>
+          <a class="repo" href="https://github.com/cgdd-code/WikiNachEpub" aria-label="WikiNachEpub – GitHub">GitHub</a>
+          <span>Wikipedia als E-Book, direkt im Browser.</span>
+        </li>
+        <li data-repo="checkmate-pulsbit-ecg">
+          <a href="https://cgdd-code.github.io/checkmate-pulsbit-ecg/">checkmate-pulsbit-ecg</a>
+          <a class="repo" href="https://github.com/cgdd-code/checkmate-pulsbit-ecg" aria-label="checkmate-pulsbit-ecg – GitHub">GitHub</a>
+          <span>EKGs vom Checkme Plus auslesen und archivieren. Kein Medizinprodukt.</span>
+        </li>
+        <li data-repo="atemAPNOE">
+          <a href="https://cgdd-code.github.io/atemAPNOE/">atemAPNOE</a>
+          <a class="repo" href="https://github.com/cgdd-code/atemAPNOE" aria-label="atemAPNOE – GitHub">GitHub</a>
+          <span>Stellar-Beatmungsdaten als verständliche Diagramme. Kein Medizinprodukt.</span>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <button type="button" data-step="-1">
+        Zurück
+      </button>
+      <button type="button" data-step="1">
+        Weiter
+      </button>
+      <button type="button" class="lightbox-close" data-close>
+        Schließen
+      </button>
+    </div>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

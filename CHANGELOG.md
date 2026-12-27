@@ -1,5 +1,14 @@
 # Änderungen an tv2m4b
 
+## Projektseite – 27.12.2026
+
+Nur die Projektseite, die App bleibt bei 0.4.1.
+
+- **Zwei Anleitungen mit Bildern**, je auf Deutsch und Englisch: vierteilige Mediathek-Doku als Hörbuch und eigenes Video als Hörbuch, jeweils bis zum Upload auf WebDAV und Audiobookshelf. Die Bilder zeigen die echte App mit erfundenen Beispielen (`scripts/make_guide_screenshots.py`).
+- **Eigene Adressen je Sprache** (Englisch unter `/en/`), damit Suchmaschinen beide Fassungen finden. Die Seiten entstehen jetzt aus gemeinsamen Quellen in `site/` (`scripts/build_site.py`).
+- **Suchmaschinen**: Sitemap, Sprachverweise, Vorschaubilder für geteilte Links, strukturierte Daten, Bestätigung für die Bing Webmaster Tools.
+- Bilder der Projektseite als WebP – deutlich kleinere Downloads.
+
 ## 0.4.1 – 27.12.2026
 
 ### Behoben

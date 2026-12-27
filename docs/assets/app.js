@@ -1,13 +1,13 @@
-/* Verhalten der Projektseite: Sprache, Hell/Dunkel (inkl. heller/dunkler Screenshots),
-   Kopieren, Lightbox.
-   Die Texte stehen im HTML (je eine Spanne je Sprache). Dieses Skript schaltet
-   nur um und speichert die Wahl. Ohne JavaScript bleibt die deutsche Fassung. */
+/* Verhalten der Projektseite: Hell/Dunkel (inkl. heller/dunkler Screenshots), Kopieren,
+   Lightbox, Hinweis auf die andere Sprache.
+   Jede Sprache hat eigene Seiten (gebaut mit scripts/build_site.py); hier wird nichts übersetzt
+   und nie automatisch umgeleitet. Ohne JavaScript bleiben alle Inhalte lesbar. */
 
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  var LANG_KEY = "tv2m4b-lang";
+  var HINT_KEY = "tv2m4b-lang-hint";
   var THEME_KEY = "tv2m4b-theme";
 
   function storageGet(key) {
@@ -38,28 +38,13 @@
     return systemTheme();
   }
 
-  function syncChrome(lang) {
-    document.querySelectorAll("[data-lang]").forEach(function (button) {
-      button.setAttribute("aria-pressed", button.getAttribute("data-lang") === lang ? "true" : "false");
-    });
-    document.querySelectorAll("img[data-alt-de]").forEach(function (img) {
-      img.alt = img.getAttribute(lang === "en" ? "data-alt-en" : "data-alt-de") || "";
-    });
-    var title = root.getAttribute(lang === "en" ? "data-title-en" : "data-title-de");
-    if (title) {
-      document.title = title;
-    }
-    var desc = document.querySelector('meta[name="description"]');
-    var descText = root.getAttribute(lang === "en" ? "data-desc-en" : "data-desc-de");
-    if (desc && descText) {
-      desc.setAttribute("content", descText);
-    }
+  function syncChrome() {
     var theme = currentTheme();
     var themeButton = document.getElementById("theme-toggle");
     if (themeButton) {
       themeButton.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     }
-    /* Screenshots der Galerie: helle bzw. dunkle Fassung passend zur Seite. */
+    /* Screenshots: helle bzw. dunkle Fassung passend zur Seite. */
     document.querySelectorAll("img[data-src-dark]").forEach(function (img) {
       var src = img.getAttribute(theme === "dark" ? "data-src-dark" : "data-src-light");
       if (src && img.getAttribute("src") !== src) {
@@ -71,27 +56,24 @@
     }
   }
 
-  function applyLang(lang, persist) {
-    root.lang = lang === "en" ? "en" : "de";
-    if (persist) {
-      storageSet(LANG_KEY, root.lang);
-    }
-    syncChrome(root.lang);
-  }
-
   function applyTheme(theme, persist) {
     root.setAttribute("data-theme", theme);
     if (persist) {
       storageSet(THEME_KEY, theme);
     }
-    syncChrome(root.lang === "en" ? "en" : "de");
+    syncChrome();
   }
 
-  document.querySelectorAll("[data-lang]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      applyLang(button.getAttribute("data-lang"), true);
+  /* Bevorzugt der Browser die andere Sprache, einen Link dorthin anbieten (einmal ausblendbar). */
+  var hint = document.getElementById("lang-hint");
+  if (hint) {
+    var prefers = (navigator.language || "").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+    hint.hidden = prefers === root.lang || storageGet(HINT_KEY) === "aus";
+    hint.querySelector("button").addEventListener("click", function () {
+      hint.hidden = true;
+      storageSet(HINT_KEY, "aus");
     });
-  });
+  }
 
   var themeButton = document.getElementById("theme-toggle");
   if (themeButton) {
@@ -104,7 +86,7 @@
   if (media.addEventListener) {
     media.addEventListener("change", function () {
       if (!storageGet(THEME_KEY)) {
-        syncChrome(root.lang === "en" ? "en" : "de");
+        syncChrome();
       }
     });
   }
@@ -157,7 +139,7 @@
   var dialog = document.getElementById("lightbox");
   var lightImg = document.getElementById("lightbox-img");
   var lightCap = document.getElementById("lightbox-caption");
-  var figures = Array.prototype.slice.call(document.querySelectorAll(".gallery figure"));
+  var figures = Array.prototype.slice.call(document.querySelectorAll(".gallery figure, .shot"));
   var index = 0;
 
   function fillLightbox() {
@@ -222,5 +204,5 @@
     });
   }
 
-  applyLang(root.lang === "en" ? "en" : "de", false);
+  syncChrome();
 })();

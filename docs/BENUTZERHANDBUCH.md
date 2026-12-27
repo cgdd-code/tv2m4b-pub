@@ -6,6 +6,8 @@ tv2m4b sucht Sendungen in den Mediatheken von ARD, ZDF, ORF, SRF, 3sat, ARTE und
 
 > Die Inhalte der Mediatheken sind urheberrechtlich geschützt. Die Hörbücher sind nur für den privaten Gebrauch bestimmt.
 
+Zwei durchgehende Beispiele mit Bildern stehen auf der Projektseite: [Mediathek-Doku als Hörbuch speichern](https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/) und [Video in ein Hörbuch umwandeln](https://cgdd-code.github.io/tv2m4b-pub/video-in-hoerbuch-umwandeln/).
+
 ---
 
 ## 1. Installation

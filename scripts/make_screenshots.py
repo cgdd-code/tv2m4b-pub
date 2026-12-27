@@ -17,7 +17,7 @@ Alle Inhalte sind **erfunden** (Titel, Beschreibungen) bzw. hier **erzeugt**: Je
 die Screenshots frei verwendbar sind. Unter jedem Screenshot hängt eine Leiste, die genau das
 sagt („Platzhalter …“), auch wenn das Bild ohne Bildunterschrift weitergegeben wird.
 
-``--landing`` legt dieselben Bilder zusätzlich verkleinert (``LANDING_WIDTH``) unter
+``--landing`` legt dieselben Bilder zusätzlich verkleinert (``LANDING_WIDTH``, WebP) unter
 ``docs/assets/screens/`` ab – für die Projektseite ``docs/index.html`` – und dazu
 ``cover.jpg``, das fertige Demo-Cover für den Kopf der Seite.
 Das Programm arbeitet dabei in einem temporären Ordner; echte Einstellungen, Warteliste
@@ -248,7 +248,8 @@ def main() -> int:
     if not shutil.which("afconvert"):
         print("afconvert fehlt (nur unter macOS verfügbar)")
         return 1
-    from PySide6.QtCore import Qt
+    from PIL import Image
+    from PySide6.QtCore import QBuffer, Qt
     from PySide6.QtWidgets import QApplication
 
     app = QApplication(sys.argv[:1])
@@ -276,8 +277,11 @@ def main() -> int:
         print("→", path.relative_to(ROOT))
         if landing:  # verkleinerte Kopie für die Projektseite
             small = pixmap.scaledToWidth(LANDING_WIDTH, Qt.TransformationMode.SmoothTransformation)
-            path = LANDING_OUT / f"{name}{suffix}.png"
-            small.save(str(path))
+            path = LANDING_OUT / f"{name}{suffix}.webp"  # WebP: gut ein Fünftel der PNG-Größe
+            buf = QBuffer()
+            buf.open(QBuffer.OpenModeFlag.WriteOnly)
+            small.save(buf, "PNG")
+            Image.open(io.BytesIO(bytes(buf.data()))).convert("RGB").save(path, "WEBP", quality=84, method=6)
             print("→", path.relative_to(ROOT))
 
     schemes = [("", Qt.ColorScheme.Light)] + ([("-dunkel", Qt.ColorScheme.Dark)] if dark else [])

@@ -265,7 +265,8 @@ section {
   padding: 0.15rem;
 }
 
-.seg button {
+.seg a {
+  text-decoration: none;
   font: inherit;
   border: 0;
   background: transparent;
@@ -275,7 +276,7 @@ section {
   cursor: pointer;
 }
 
-.seg button[aria-pressed="true"] {
+.seg a[aria-current] {
   background: var(--ink);
   color: var(--bg);
 }
@@ -862,8 +863,7 @@ figcaption em {
   margin-top: 0.15rem;
 }
 
-html[lang="de"] .projects .lang-de,
-html[lang="en"] .projects .lang-en {
+.projects span {
   display: block;
 }
 
@@ -944,13 +944,197 @@ html[data-theme="dark"] .when-light {
   }
 }
 
-/* Sprachumschaltung gewinnt gegen die Darstellungsschalter. */
-html[lang="en"] .lang-de {
-  display: none !important;
+/* ---------- Hinweis auf die andere Sprache ---------- */
+
+.lang-hint {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  background: var(--accent-soft);
+  font-size: 0.92rem;
 }
 
-html:not([lang="en"]) .lang-en {
-  display: none !important;
+.lang-hint[hidden] {
+  display: none;
+}
+
+.lang-hint button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Karten zu den Anleitungen ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: block;
+  overflow: hidden;
+  padding: 1.2rem 1.3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card img {
+  display: block;
+  width: calc(100% + 2.6rem);
+  max-width: none;
+  height: 13rem;
+  margin: -1.2rem -1.3rem 1.1rem;
+  object-fit: cover;
+  object-position: top left;
+  border-bottom: 1px solid var(--line);
+}
+
+.card strong {
+  display: block;
+  color: var(--accent);
+}
+
+.card span {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ---------- Anleitungsseiten ---------- */
+
+.guide article {
+  max-width: 50rem;
+  padding-block: 2.2rem 4.5rem;
+}
+
+.guide h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+}
+
+.guide .lead {
+  max-width: none;
+}
+
+.crumbs {
+  margin-bottom: 1.6rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.guide-box {
+  padding: 1.3rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.guide-box h2 {
+  margin-bottom: 0.6rem;
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.guide-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.toc ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.toc a {
+  display: block;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.toc a::before {
+  counter-increment: toc;
+  content: counter(toc) ". ";
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.guide-step {
+  padding-block: 3rem 0;
+  counter-increment: guide;
+}
+
+.guide article {
+  counter-reset: guide;
+}
+
+.guide-step h2::before {
+  content: counter(guide) ". ";
+  color: var(--accent);
+}
+
+.guide-step h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 2.8vw, 1.9rem);
+}
+
+.shot {
+  margin: 1.6rem 0;
+}
+
+.tip {
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  background: var(--hl-soft);
+}
+
+.tip code {
+  background: transparent;
+  padding: 0;
+}
+
+.guide .faq {
+  padding-block: 4rem 0;
+}
+
+.next {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.next .card {
+  width: 100%;
 }
 
 /* ---------- Schmale Bildschirme ---------- */
@@ -961,6 +1145,7 @@ html:not([lang="en"]) .lang-en {
   .steps,
   .features,
   .gallery,
+  .cards,
   .channel-groups,
   .know,
   .footer-inner {
@@ -1022,6 +1207,7 @@ html:not([lang="en"]) .lang-en {
   }
 
   .btn,
+  .card,
   .zoom {
     transition: none;
   }
