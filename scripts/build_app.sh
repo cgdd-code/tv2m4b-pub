@@ -39,6 +39,8 @@ git archive --format=zip --prefix="tv2m4b-$VERSION/" -o "$STAGE/Quellcode/tv2m4b
 cp LICENSE "$STAGE/Quellcode/LICENSE.txt"
 cat > "$STAGE/Quellcode/LIES MICH.txt" <<TXT
 Quellcode von tv2m4b $VERSION (MIT-Lizenz, siehe LICENSE.txt).
+Ausnahme: Der Ordner tv2m4b/providers (Sendersuche, nach oerr-dl und MediathekView) steht unter der
+GPL-3.0; der Lizenztext liegt im ZIP in diesem Ordner.
 
 Die App enthält zusätzlich Bestandteile unter der GNU General Public License:
 - mutagen (GPL-2.0-or-later): https://github.com/quodlibet/mutagen
