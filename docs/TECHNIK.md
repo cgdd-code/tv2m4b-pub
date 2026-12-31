@@ -1,6 +1,6 @@
 # tv2m4b – Technische Dokumentation
 
-Stand: Version 0.5.0 (Änderungen siehe `CHANGELOG.md`). Dieses Dokument beschreibt den aktuellen Aufbau, die verwendeten Komponenten und Formate. **Es wird bei jeder Änderung am Programm mit aktualisiert**, ebenso wie `BENUTZERHANDBUCH.md`.
+Stand: Version 0.5.1 (Änderungen siehe `CHANGELOG.md`). Dieses Dokument beschreibt den aktuellen Aufbau, die verwendeten Komponenten und Formate. **Es wird bei jeder Änderung am Programm mit aktualisiert**, ebenso wie `BENUTZERHANDBUCH.md`.
 
 ---
 
@@ -68,6 +68,7 @@ tv2m4b/
 │   ├── dns.py                 Alternative Namensauflösung (DNS-over-HTTPS: Cloudflare/Quad9)
 │   ├── naming.py              Dateinamenskonvention und _V1/_V2
 │   ├── series.py              Folgennummern erkennen, Serien gruppieren, Reihenfolge/Lücken/Duplikate
+│   ├── versions.py            Hörfassung ↔ Normalfassung: gemischte Auswahl erkennen, Fassungen tauschen
 │   ├── webdav.py              PROPFIND/MKCOL/PUT, Abgleich nach Größe und Änderungszeit
 │   ├── release_state.py       Freigaben je Hörbuch und Ziel (Statusdatei im Archivordner)
 │   ├── abs_api.py             Audiobookshelf-API: Anmeldung/API-Schlüssel, Zertifikat, Bibliotheken, Upload
@@ -179,6 +180,7 @@ Vorgabe (`search_source = direkt`). Python-Fassung der Anbieter aus [oerr-dl](ht
 * Weggelassen werden Trailer, Gebärdensprache und derzeit Gesperrtes (die Anzahl steht als Hinweis über der Liste).
 * **„✓ schon archiviert“ über beide Suchen**: MediathekViewWeb vergibt eigene IDs. `web_key(url_website)` bildet deshalb aus der Mediathek-Adresse eine gemeinsame Kennung (`web:zdf:bangkok-112`); `tagging.read_known_keys` liest sie aus `source_urls` vorhandener Hörbücher, `QueueStore.queued_web_keys` aus der Warteliste.
 * **Suchreiter**: `SearchResult.series` füllt die Serienzeile, `load_season` hakt je Folge eine Fassung an, `series.one_book` ordnet „Als ein Hörbuch“.
+* **Gemischte Fassungen** (`versions.py`, seit 0.5.1): `add_as_book` prüft die geordnete Auswahl mit `is_mixed` und fragt nach. `swap` tauscht aus dem Vorrat (`_all` samt ausgeblendeten Dubletten, ausgelassene Doppelte): gleiche Kennung bis auf `#ad`, sonst gleiches Thema, gleicher Titel ohne Zusätze, gleiche Staffel/Folge/Teil und Laufzeit ±10 %. Originalversion, klare Sprache und Gebärdensprache zählen nicht als Normalfassung. Was fehlt, sucht `find` im Hintergrund (einmal je Serie, dann je Folge). Dafür entsteht ein eigener `DirectClient` mit demselben `Http`: „Weitere Treffer laden“ behält seinen Stand, Zwischenspeicher und Drosselung bleiben gemeinsam. Fehler der Suche stehen in der zweiten Rückfrage.
 
 ### 4.2 Download (`downloader.py`, `webimages.py`)
 
@@ -631,6 +633,7 @@ scripts/publish_release.sh   # DMG als GitHub-Release zum Tag vX.Y.Z veröffentl
 | Datei | Prüft |
 |---|---|
 | `test_providers.py` (0.5.0) | Direkte Suche mit aufgezeichneten Antworten (`fixtures/sender.zip`): Suche, Staffeln, Adressen je Sender, Token-Erneuerung, Ausfall eines Senders, HTTP 429, Hörfassung als eigener Eintrag, Jugendschutz, HLS-Tonspuren und Untertitel; Suchreiter: Staffel laden, als ein Hörbuch, Quelle umschalten |
+| `test_versions.py` (0.5.1) | Gemischte Fassungen: Zuordnung über Kennung und Titel, Zweiteiler, Sonderfassungen, Suche samt Ausfall; Suchreiter: alle Knöpfe beider Rückfragen, Abbruch behält Häkchen, Sperre während der Suche |
 | `test_mp4chapters.py` | Kapitel und Bilder schreiben/lesen, mutagen-Kompatibilität nach Tag-Änderung, Neuschreiben, **AVFoundation erkennt Kapitelbilder** |
 | `test_subtitles_chapters.py` | EBU-TT mit 10-h-Versatz, ORF-Sekunden, WebVTT, Zeitformate, Sätze, Raster, Ausrichtung, Namen, Regression „Satzrest vor Kapitelgrenze“ |
 | `test_misc.py` | Dateinamen und `_V1`, API-Query, Hörfassungen und Dubletten, INI-Roundtrip, Warteliste und Fortsetzen, Cover/Quadrat, Bildkandidaten |

@@ -285,6 +285,7 @@ def test_season_is_loaded_checked_and_added_as_one_book(tab, monkeypatch):
     assert asked == [(link, 2)] and set(tab.model.checked) == {"zdf:a#ad", "zdf:b"}  # Archiviertes nicht
     added = []
     tab.add_requested.connect(lambda *a: added.append(a))
+    tab._ask_mixed = lambda eps: "mixed"  # nur A gibt es als Hörfassung (siehe test_versions.py)
     tab.book_btn.click()
     (eps, as_group, title), = added
     assert as_group and title == "Serie – Staffel 2" and [e.id for e in eps] == ["zdf:a#ad", "zdf:b"]

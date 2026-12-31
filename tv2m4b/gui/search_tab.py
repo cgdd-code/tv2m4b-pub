@@ -22,6 +22,7 @@ from ..mvw_api import MediathekClient, SearchParams, dedupe, sort_for_display
 from ..providers import DirectClient, web_key
 from ..providers.client import UNSUPPORTED, is_url
 from ..series import one_book
+from ..versions import find, is_mixed, swap
 from . import theme
 from .widgets import ChannelFilter, CheckBoxDelegate, copy_text, format_duration, format_size, run_in_background
 
@@ -162,6 +163,8 @@ class SearchTab(QWidget):
         self._params: SearchParams | None = None
         self._all: list[Episode] = []
         self._busy = False
+        self._swapping = False  # sucht gerade andere Fassungen für „Als ein Hörbuch“
+        self._book_selection: list[Episode] = []  # Auswahl beim Klick auf „Als ein Hörbuch“
 
         layout = QVBoxLayout(self)
         # Suchzeile
@@ -303,7 +306,8 @@ class SearchTab(QWidget):
         arow.addWidget(self.clear_btn)
         self.book_btn = theme.with_icon(QPushButton("Als ein Hörbuch"), "merge")
         self.book_btn.setToolTip("Alle ausgewählten Sendungen als ein gemeinsames Hörbuch in die Warteliste legen –\n"
-                                 "bei Serien nach Folgennummer geordnet, doppelte Folgen nur einmal")
+                                 "bei Serien nach Folgennummer geordnet, doppelte Folgen nur einmal.\n"
+                                 "Warnt, wenn Hörfassungen und Normalfassungen gemischt sind.")
         self.book_btn.clicked.connect(self.add_as_book)
         arow.addWidget(self.book_btn)
         self.add_btn = theme.primary(QPushButton("Einzeln zur Warteliste"), "queue")
@@ -376,6 +380,7 @@ class SearchTab(QWidget):
         self._busy = busy
         self.search_btn.setEnabled(not busy)
         self.season_btn.setEnabled(not busy)
+        self._update_checked_label()
         if busy:
             self.more_btn.setEnabled(False)
             self.info.setText(text)
@@ -524,9 +529,10 @@ class SearchTab(QWidget):
         hidden = n - sum(1 for e in self.model.episodes if e.id in self.model.checked)
         text = f"{n} ausgewählt" + (f" (davon {hidden} aus früheren Suchen)" if hidden else "")
         self.checked_label.setText(text)
-        self.add_btn.setEnabled(n > 0)
-        self.book_btn.setEnabled(n > 1)
-        self.clear_btn.setEnabled(n > 0)
+        free = not self._swapping  # beim Suchen anderer Fassungen gilt die Auswahl vom Klick
+        self.add_btn.setEnabled(n > 0 and free)
+        self.book_btn.setEnabled(n > 1 and free)
+        self.clear_btn.setEnabled(n > 0 and free)
 
     def _toggle_row(self, proxy_index):
         e = self.model.episodes[self.proxy.mapToSource(proxy_index).row()]
@@ -571,17 +577,123 @@ class SearchTab(QWidget):
             eps = sorted(eps, key=lambda e: e.timestamp)  # älteste zuerst = Folgenreihenfolge
             self.add_requested.emit(eps, False, "")
 
+    # -- Als ein Hörbuch ---------------------------------------------------
     def add_as_book(self):
-        """Alle angehakten Sendungen als **ein** Hörbuch in die Warteliste legen."""
-        eps = list(self.model.checked.values())
-        if len(eps) < 2:
+        """Alle angehakten Sendungen als **ein** Hörbuch in die Warteliste legen.
+
+        Wären Hörfassungen und Normalfassungen gemischt, entscheidet der Nutzer: auf eine Fassung
+        tauschen, gemischt lassen oder abbrechen. Bis zur Entscheidung bleiben die Häkchen stehen.
+        """
+        checked = list(self.model.checked.values())
+        if len(checked) < 2 or self._swapping:
             return
-        title, ordered, left_out = one_book(eps)
-        self.add_requested.emit(ordered, True, title)
-        self.model.clear_checked()
+        self._book_selection = checked
+        title, eps, left_out = one_book(checked)
+        if not is_mixed(eps):
+            self._finish_book(title, eps, left_out)
+            return
+        choice = self._ask_mixed(eps)
+        if choice == "mixed":
+            self._finish_book(title, eps, left_out)
+        elif choice in ("ad", "normal"):
+            self._unify(eps, left_out, choice == "ad")
+
+    def _finish_book(self, title: str, eps: list[Episode], left_out: list[Episode], note: str = "") -> None:
+        self.add_requested.emit(eps, True, title)
+        # Nur die beim Klick angehakten: Was während der Suche nach Fassungen dazukam, bleibt ausgewählt.
+        self.model.set_checked(self._book_selection, False)
+        notes = [note] if note else []
         if left_out:
-            self._show_notes([f"{len(left_out)} doppelte Fassung(en) ausgelassen: "
-                              + ", ".join(e.title for e in left_out[:3]) + (" …" if len(left_out) > 3 else "")])
+            notes.append(f"{len(left_out)} doppelte Fassung(en) ausgelassen: "
+                         + ", ".join(e.title for e in left_out[:3]) + (" …" if len(left_out) > 3 else ""))
+        if notes:
+            self._show_notes(notes)
+
+    def _unify(self, eps: list[Episode], left_out: list[Episode], want_ad: bool) -> None:
+        """Alle Folgen auf eine Fassung bringen: aus den geladenen Treffern, sonst mit neuer Suche."""
+        # ``_all`` enthält auch ausgeblendete Dubletten, ``left_out`` angehakte aus früheren Suchen.
+        pool = left_out + self._all
+        _, missing = swap(eps, pool, want_ad)
+        if not missing:
+            self._unified(eps, pool, [], want_ad)
+            return
+        if self._busy:
+            QMessageBox.information(self, "Als ein Hörbuch", "Es läuft gerade eine Suche. Bitte warten, bis sie "
+                                                            "fertig ist, und dann erneut versuchen.")
+            return
+        # Eigener Client: „Weitere Treffer laden“ behält seinen Stand; Zwischenspeicher und Drosselung
+        # (beides in ``http``) bleiben gemeinsam.
+        client = DirectClient(http=self.client.http) if self.direct else self.client
+        more, info = self.more_btn.isEnabled(), self.info.text()
+        self._swapping = True
+        self._set_busy(True, "Andere Fassungen werden gesucht …")
+
+        def done(pool_more: list[Episode], problems: list[str]) -> None:
+            self._swapping = False
+            self._set_busy(False)
+            self.more_btn.setEnabled(more and self._params is not None)
+            self.info.setText(info)
+            self._unified(eps, pool + pool_more, problems, want_ad)
+
+        run_in_background(lambda report: find(client, missing, want_ad, report), lambda res: done(*res),
+                          lambda msg: done([], [msg]), lambda _f, text: self._swapping and self.info.setText(text))
+
+    def _unified(self, eps: list[Episode], pool: list[Episode], problems: list[str], want_ad: bool) -> None:
+        """Getauschte Folgen hinzufügen; fehlen welche, vorher nachfragen."""
+        new, missing = swap(eps, pool, want_ad)
+        if missing:
+            choice = self._ask_missing(missing, len(eps), problems, want_ad)
+            if choice == "found":
+                new = [e for e in new if e.is_audio_description == want_ad]
+            elif choice != "all":
+                return
+        swapped = len({e.id for e in new} - {e.id for e in eps})
+        title, ordered, left_out = one_book(new)
+        kind = "Hörfassung" if want_ad else "Normalfassung"
+        self._finish_book(title, ordered, left_out,
+                          f"{swapped} Folge(n) gegen die {kind} getauscht." if swapped else "")
+
+    def _ask_mixed(self, eps: list[Episode]) -> str:
+        """Warnung vor gemischten Fassungen: ``ad``, ``normal``, ``mixed`` oder ``""`` (Abbruch)."""
+        n_ad = sum(e.is_audio_description for e in eps)
+        n = len(eps) - n_ad
+        return self._choose(
+            "Gemischte Fassungen",
+            f"Die Auswahl mischt {n_ad} {'Hörfassung' if n_ad == 1 else 'Hörfassungen'} und "
+            f"{n} {'Normalfassung' if n == 1 else 'Normalfassungen'}.",
+            "Im Hörbuch würde das Bildgeschehen nur in einem Teil der Folgen beschrieben. tv2m4b kann "
+            "versuchen, alle Folgen in derselben Fassung zu finden.",
+            [("ad", "Nur Hörfassungen"), ("normal", "Nur Normalfassungen"), ("mixed", "Gemischt hinzufügen")])
+
+    def _ask_missing(self, missing: list[Episode], total: int, problems: list[str], want_ad: bool) -> str:
+        """Nicht alle Fassungen gefunden: ``all``, ``found`` oder ``""`` (Abbruch)."""
+        kind = "Hörfassung" if want_ad else "Normalfassung"
+        found = total - len(missing)
+        text = "\n".join(f"• {e.title}" for e in missing[:8])
+        if len(missing) > 8:
+            text += f"\n… und {len(missing) - 8} weitere"
+        if problems:
+            text += "\n\nDie Suche war nicht vollständig:\n" + "\n".join(p.split("\n")[0] for p in problems[:4])
+        buttons = [("all", "Trotzdem hinzufügen")]
+        if found:
+            buttons.append(("found", f"Nur die gefundenen ({found})"))
+        return self._choose(
+            f"{kind} nicht gefunden", f"Für {len(missing)} von {total} Folgen wurde keine {kind} gefunden.",
+            text + "\n\n„Trotzdem hinzufügen“ nimmt diese Folgen in der bisherigen Fassung.", buttons)
+
+    def _choose(self, title: str, text: str, details: str, buttons: list[tuple[str, str]]) -> str:
+        """Rückfrage mit eigenen Knöpfen; Abbrechen, Esc und Schließen liefern ``""``."""
+        box = QMessageBox(QMessageBox.Icon.Warning, title, text, QMessageBox.StandardButton.NoButton, self)
+        box.setTextFormat(Qt.TextFormat.PlainText)
+        box.setInformativeText(details)
+        keys = {box.addButton(label, QMessageBox.ButtonRole.AcceptRole): key for key, label in buttons}
+        cancel = box.addButton("Abbrechen", QMessageBox.ButtonRole.RejectRole)
+        box.setEscapeButton(cancel)
+        box.setDefaultButton(cancel)
+        box.exec()
+        choice = keys.get(box.clickedButton(), "")
+        box.deleteLater()
+        return choice
 
     def add_checked(self):
         """Alle angehakten Sendungen (aus allen Suchen) einzeln in die Warteliste legen."""

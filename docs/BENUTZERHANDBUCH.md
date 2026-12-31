@@ -117,7 +117,7 @@ Findet die Suche eine Serie, erscheint über der Liste die Zeile **Serie**:
 
 1. Serie und **Staffel** wählen. Die neueste Staffel steht oben. Dieselbe Serie kann bei ARD und ZDF auftauchen; nimm den Sender, von dem sie stammt.
 2. **Staffel laden** klicken. Alle verfügbaren Folgen stehen dann in der Liste und sind angehakt, wenn vorhanden als Hörfassung. Folgen, die schon in der Warteliste oder im Archiv liegen, bleiben ohne Häkchen.
-3. **Als ein Hörbuch** legt die Staffel fertig sortiert in die Warteliste.
+3. **Als ein Hörbuch** legt die Staffel fertig sortiert in die Warteliste. Gibt es nur einen Teil der Folgen als Hörfassung, fragt tv2m4b vorher nach (siehe [Gemischte Fassungen](#gemischte-fassungen)).
 
 Reihen ohne Staffeln, z. B. Magazine, bieten stattdessen **Folgen laden** mit den neuesten Folgen (höchstens 96). Die ZDF-Mediathek hat manchmal Lücken: Staffeln, die dort fehlen, stehen nicht zur Auswahl.
 
@@ -136,6 +136,25 @@ In den [Einstellungen](#9-einstellungen) unter **Suche** kannst du stattdessen *
 5. **Auswahl leeren** entfernt alle Häkchen, auch die aus früheren Suchen.
 
 Auch einzeln hinzugefügte Folgen lassen sich später in der Warteliste zu einem Hörbuch zusammenfassen (Abschnitt 4).
+
+### Gemischte Fassungen
+
+Enthält die Auswahl Hörfassungen und Normalfassungen, warnt **Als ein Hörbuch**, bevor etwas in die Warteliste kommt:
+
+* **Nur Hörfassungen** tauscht die Normalfassungen gegen Hörfassungen.
+* **Nur Normalfassungen** tauscht die Hörfassungen gegen Normalfassungen.
+* **Gemischt hinzufügen** übernimmt die Auswahl unverändert.
+* **Abbrechen** ändert nichts, die Häkchen bleiben.
+
+Zum Tauschen nimmt tv2m4b zuerst Fassungen aus den geladenen Treffern und sucht den Rest in den Mediatheken. Viele Folgen gibt es gar nicht als Hörfassung. Dann zeigt eine zweite Frage, welche fehlen:
+
+* **Trotzdem hinzufügen** nimmt die fehlenden Folgen in der bisherigen Fassung.
+* **Nur die gefundenen** lässt sie weg.
+* **Abbrechen** ändert nichts.
+
+Beim Zusammenführen in der Warteliste (Abschnitt 4) gibt es diese Warnung nicht.
+
+### Kontextmenü der Trefferliste
 
 **Rechtsklick** auf eine oder mehrere markierte Zeilen bietet: *Anhaken*, *Häkchen entfernen*, *Sofort zur Warteliste hinzufügen*, *Seite in der Mediathek öffnen*, *Titel kopieren*, *Mediathek-Adresse kopieren*, *Alle angezeigten anhaken* und *Auswahl leeren*.
 

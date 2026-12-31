@@ -1,5 +1,10 @@
 # Änderungen an tv2m4b
 
+## 0.5.1 – 31.12.2026
+
+### Neu
+- **Warnung vor gemischten Fassungen**: Hat nur ein Teil der Folgen eine Hörfassung, fragt „Als ein Hörbuch“ jetzt nach: nur Hörfassungen, nur Normalfassungen, gemischt hinzufügen oder abbrechen. Die passenden Fassungen sucht tv2m4b selbst. Fehlen welche, nennt es die Folgen und fragt, ob sie in der bisherigen Fassung dazukommen oder wegbleiben.
+
 ## 0.5.0 – 31.12.2026
 
 ### Neu
