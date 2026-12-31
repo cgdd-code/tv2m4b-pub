@@ -257,6 +257,7 @@ def main() -> int:
     from tv2m4b.gui import main_window
     from tv2m4b.gui.theme import apply_theme
     from tv2m4b.models import EpisodeState, GroupState
+    from tv2m4b.providers import SeriesLink
 
     OUT.mkdir(parents=True, exist_ok=True)
     if landing:
@@ -301,6 +302,7 @@ def main() -> int:
         win.search_tab.query.setText("Hörfassung")
         win.search_tab._all = eps
         win.search_tab._apply_view()
+        win.search_tab._set_series([SeriesLink("ZDF", "Expedition Nordmeer", "", [1, 2, 3])])
         win.search_tab.model.set_checked([eps[0], eps[1]], True)
         win.search_tab.table.selectRow(0)
         win.tabs.setCurrentWidget(win.search_tab)

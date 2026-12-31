@@ -138,7 +138,7 @@ class WelcomeDialog(QDialog):
         v.setContentsMargins(0, 0, 0, 0)
         v.addWidget(theme.set_role(QLabel("So geht's"), "pageTitle"))
         howto = QLabel(
-            "1. <b>Suche</b>: Sendung suchen, Häkchen setzen, „Zur Warteliste hinzufügen“.<br>"
+            "1. <b>Suche</b>: Sendung suchen, Häkchen setzen, „Einzeln zur Warteliste“ oder „Als ein Hörbuch“.<br>"
             "2. <b>Warteliste</b>: „Abarbeitung starten“ – tv2m4b lädt und wandelt um.<br>"
             "3. <b>Archiv</b>: fertige Hörbücher ansehen, Cover gestalten, freigeben.<br>"
             "Optional: <b>WebDAV</b> oder <b>Audiobookshelf</b> zum Hochladen.<br><br>"

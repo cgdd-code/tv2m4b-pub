@@ -63,7 +63,7 @@ PAGES: dict[str, Page] = {
          "und Cover. Open Source, ohne Konto.",
          "Free Mac app: turns programmes from ARD, ZDF and ARTE and your own videos into M4B audiobooks with chapters and "
          "a cover. Open source, no account."),
-        "2026-12-27"),
+        "2026-12-31"),
     "mediathek": Page(
         "anleitung-mediathek.html", ("mediathek-doku-als-hoerbuch/", "en/german-tv-documentary-to-audiobook/"),
         ("Mediathek-Doku als Hörbuch: Anleitung mit Bildern | tv2m4b", "German TV documentary to audiobook: a guide | tv2m4b"),
@@ -71,7 +71,7 @@ PAGES: dict[str, Page] = {
          "auf WebDAV oder Audiobookshelf laden.",
          "Step by step with pictures: find a four-part documentary in a German media library, turn it into one M4B "
          "audiobook and upload it to WebDAV or Audiobookshelf."),
-        "2026-12-27", ("Mediathek-Doku als Hörbuch", "TV documentary to audiobook")),
+        "2026-12-31", ("Mediathek-Doku als Hörbuch", "TV documentary to audiobook")),
     "video": Page(
         "anleitung-video.html", ("video-in-hoerbuch-umwandeln/", "en/convert-video-to-audiobook/"),
         ("Video in Hörbuch umwandeln (M4B, Mac): Anleitung | tv2m4b", "Convert video to audiobook (M4B) on a Mac | tv2m4b"),

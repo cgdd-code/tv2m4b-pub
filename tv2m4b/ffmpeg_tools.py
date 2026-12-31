@@ -11,6 +11,7 @@ Alle Funktionen unterstützen Abbruch über ein ``threading.Event``.
 
 from __future__ import annotations
 
+import os
 import json
 import logging
 import re
@@ -49,13 +50,15 @@ def run(
     cancel: threading.Event | None = None,
     on_stderr_line: Callable[[str], None] | None = None,
     on_stdout_line: Callable[[str], None] | None = None,
+    env: dict[str, str] | None = None,
 ) -> tuple[int, str]:
     """Programm ausführen, stdout/stderr zeilenweise auswerten, Abbruch ermöglichen.
 
     :return: (Exit-Code, die letzten ~200 Zeilen stderr)
     """
     log.debug("Starte: %s", " ".join(args))
-    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
+    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace",
+                            env={**os.environ, **env} if env else None)
     tail: list[str] = []
 
     def read_err():
@@ -342,9 +345,14 @@ def extract_subtitle(video: Path, track: int, out_srt: Path, cancel: threading.E
 
 
 def download_hls(url: str, out_file: Path, cancel: threading.Event | None = None,
-                 progress: Callable[[float], None] | None = None, duration: float = 0) -> None:
-    """HLS-Stream (``.m3u8``) ohne Neukodierung in eine MP4-Datei kopieren."""
-    args = [tool("ffmpeg"), "-hide_banner", "-nostdin", "-y", "-i", url, "-map", "0:v:0?", "-map", "0:a:0",
+                 progress: Callable[[float], None] | None = None, duration: float = 0, audio_url: str = "") -> None:
+    """HLS-Stream (``.m3u8``) ohne Neukodierung in eine MP4-Datei kopieren.
+
+    :param audio_url: eigene Playlist der Tonspur, falls sie nicht im Bild-Stream steckt (ARTE)
+    """
+    inputs = ["-i", url] + (["-i", audio_url] if audio_url else [])
+    args = [tool("ffmpeg"), "-hide_banner", "-nostdin", "-y", *inputs, "-map", "0:v:0?",
+            "-map", "1:a:0" if audio_url else "0:a:0",
             "-c", "copy", "-bsf:a", "aac_adtstoasc", "-progress", "pipe:1", "-nostats", "-f", "mp4", str(out_file)]
 
     def on_out(line: str):
@@ -354,6 +362,11 @@ def download_hls(url: str, out_file: Path, cancel: threading.Event | None = None
             except ValueError:
                 pass
 
-    code, tail = run(args, cancel, None, on_out)
+    # Das statische ffmpeg prüft Zertifikate, kennt aber keine Stammzertifikate – ohne diese Angabe
+    # scheitert jeder Abruf über https. Die Option -ca_file reicht nicht: Sie gilt nur für die Playlist,
+    # nicht für die Segmente.
+    import certifi
+
+    code, tail = run(args, cancel, None, on_out, env={"SSL_CERT_FILE": certifi.where()})
     if code != 0:
         raise ToolError(f"HLS-Download fehlgeschlagen:\n{tail[-1500:]}")

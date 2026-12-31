@@ -148,6 +148,7 @@ def main() -> int:
 
     app = QApplication(sys.argv[:1])
     from tv2m4b import cover, local_import
+    from tv2m4b.providers import SeriesLink
     from tv2m4b.config import Settings
     from tv2m4b.ffmpeg_tools import Track
     from tv2m4b.gui import import_dialog, main_window
@@ -271,6 +272,7 @@ def main() -> int:
         tab.channels.set_selected(["ZDF"])
         tab._all = eps
         tab._apply_view()
+        tab._set_series([SeriesLink("ZDF", SERIES, "", [1])])
         tab.model.set_checked(eps[:4], True)
         tab.table.selectRow(0)
         win.tabs.setCurrentWidget(tab)

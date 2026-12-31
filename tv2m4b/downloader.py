@@ -1,12 +1,17 @@
 """Download der Videodatei (kleinste Variante), der Untertitel und der Webseitenbilder.
 
 Auswahl der Videovariante:
-    MediathekViewWeb liefert bis zu drei URLs (``url_video_low``, ``url_video``,
+    Die Suche liefert bis zu drei URLs (``url_video_low``, ``url_video``,
     ``url_video_hd``). Gesucht ist die **kleinste Datei**. Dazu fragen wir per
     HEAD-Anfrage die Dateigröße jeder MP4-Variante ab und nehmen die kleinste.
     Ist keine Größe ermittelbar, gilt die Reihenfolge low → normal → hd.
     HLS-Streams (``.m3u8``) werden über ffmpeg geladen; bei einer
     Master-Playlist wählen wir die Variante mit der geringsten Bandbreite.
+
+HLS mit getrennten Spuren (ARTE, seit 0.5.0):
+    Bild, Ton und Untertitel liegen in eigenen Playlists, für alle Sprachen in **einer**
+    Master-Playlist. ``hls_streams`` sucht zum Bild die deutsche Tonspur. Ein Anhang an der
+    Adresse wählt die Spur: ``#ad`` = Hörfassung, ``#ut`` = deutsche Untertitel.
 
 Fortsetzen:
     Direkte MP4-Downloads werden in ``<name>.part`` geschrieben und bei einem
@@ -20,7 +25,7 @@ import re
 import threading
 from pathlib import Path
 from typing import Callable
-from urllib.parse import urljoin
+from urllib.parse import urldefrag, urljoin
 
 import httpx
 
@@ -70,17 +75,78 @@ def choose_video_url(ep: Episode) -> str:
     return (reachable or mp4)[0]
 
 
-def lowest_hls_variant(url: str) -> str:
-    """Bei einer HLS-Master-Playlist die Variante mit der geringsten Bandbreite wählen."""
+def _playlist(url: str) -> str:
+    """Text einer Playlist (leer bei Fehlern)."""
     try:
         with _client(15) as c:
             r = c.get(url)
             r.raise_for_status()
-            text = r.text
+            return r.text
     except httpx.HTTPError:
-        return url
-    if "#EXT-X-STREAM-INF" not in text:
-        return url
+        return ""
+
+
+def _media_tracks(text: str, kind: str) -> list[dict[str, str]]:
+    """Getrennte Spuren (``EXT-X-MEDIA``) einer Master-Playlist: ``kind`` = AUDIO oder SUBTITLES."""
+    out = []
+    for ln in text.splitlines():
+        if ln.startswith("#EXT-X-MEDIA:"):
+            attrs = {k: v.strip('"') for k, v in re.findall(r'([A-Z0-9-]+)=("[^"]*"|[^,]*)', ln[13:])}
+            if attrs.get("TYPE") == kind and attrs.get("URI"):
+                out.append(attrs)
+    return out
+
+
+def _german(track: dict[str, str]) -> bool:
+    return track.get("LANGUAGE", "").lower().startswith("de")
+
+
+def hls_streams(url: str) -> tuple[str, str]:
+    """Bild- und Ton-Adresse für ffmpeg; der Ton ist leer, wenn er im Bild-Stream steckt."""
+    url, wish = urldefrag(url)
+    text = _playlist(url)
+    video = _lowest_variant(url, text)
+    # Nur Tonspuren der gewählten Variante: Andere Gruppen können ein anderes Format haben.
+    lines = text.splitlines()
+    group = ""
+    for i, ln in enumerate(lines[:-1]):
+        if ln.startswith("#EXT-X-STREAM-INF") and urljoin(url, lines[i + 1].strip()) == video:
+            m = re.search(r'AUDIO="([^"]*)"', ln)
+            group = m.group(1) if m else ""
+    tracks = [t for t in _media_tracks(text, "AUDIO") if group and t.get("GROUP-ID") == group]
+    if wish == "ad":
+        described = [t for t in tracks if "describes-video" in t.get("CHARACTERISTICS", "") and _german(t)]
+        if not described:  # lieber abbrechen als still die falsche Fassung laden
+            raise DownloadError("Die Hörfassung ist in diesem Stream nicht (mehr) enthalten")
+        return video, urljoin(url, described[0]["URI"])
+    # Normalfassung: ohne Hörfassung und „Klare Sprache“; Deutsch zuerst, dann die Vorgabe des Senders
+    plain = [t for t in tracks if "accessibility" not in t.get("CHARACTERISTICS", "")] or tracks
+    plain.sort(key=lambda t: (not _german(t), t.get("DEFAULT") != "YES"))
+    return video, urljoin(url, plain[0]["URI"]) if plain else ""
+
+
+def _hls_subtitle(url: str) -> bytes | None:
+    """Deutsche Untertitel (WebVTT) aus einer Master-Playlist zusammensetzen."""
+    url, _ = urldefrag(url)
+    tracks = [t for t in _media_tracks(_playlist(url), "SUBTITLES") if _german(t) and t.get("FORCED") != "YES"]
+    # Untertitel für Gehörlose enthalten den ganzen Dialog, andere evtl. nur fremdsprachige Stellen.
+    tracks.sort(key=lambda t: "transcribes-spoken-dialog" not in t.get("CHARACTERISTICS", ""))
+    if not tracks:
+        return None
+    playlist = urljoin(url, tracks[0]["URI"])
+    parts = [urljoin(playlist, ln.strip()) for ln in _playlist(playlist).splitlines()
+             if ln.strip() and not ln.startswith("#")]
+    texts = []
+    with _client(20) as c:
+        for p in dict.fromkeys(parts):
+            r = c.get(p)
+            r.raise_for_status()
+            texts.append(r.text)
+    return "\n\n".join(texts).encode("utf-8") or None
+
+
+def _lowest_variant(url: str, text: str) -> str:
+    """Bei einer HLS-Master-Playlist (``text``) die Variante mit der geringsten Bandbreite wählen."""
     best_bw, best_url = None, url
     lines = text.splitlines()
     for i, ln in enumerate(lines):
@@ -104,7 +170,8 @@ def download_video(
     log.info("Lade %s → %s", url, target.name)
     if is_hls(url):
         tmp = target.with_suffix(".hls.mp4")
-        download_hls(lowest_hls_variant(url), tmp, cancel, progress, ep.duration)
+        video, audio = hls_streams(url)
+        download_hls(video, tmp, cancel, progress, ep.duration, audio)
         tmp.replace(target)
         return url
 
@@ -142,6 +209,8 @@ def download_subtitle(url: str) -> bytes | None:
     if not url:
         return None
     try:
+        if is_hls(url):
+            return _hls_subtitle(url)
         with _client(20) as c:
             r = c.get(url)
             r.raise_for_status()

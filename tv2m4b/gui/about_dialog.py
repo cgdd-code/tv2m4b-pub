@@ -139,12 +139,12 @@ class AboutDialog(QDialog):
         fonts = ", ".join(spec.name for spec in cover.FONTS.values())
         return (
             "<p>tv2m4b sucht Sendungen in den Mediatheken des öffentlich-rechtlichen Rundfunks "
-            "(über MediathekViewWeb), lädt sie in kleinster Qualität und macht daraus platzsparende "
+            "(ARD, ZDF, 3sat, ARTE; auf Wunsch über MediathekViewWeb), lädt sie in kleinster Qualität und macht daraus platzsparende "
             "M4B-Hörbücher mit Kapiteln, Kapitelbildern, Cover und Metadaten. Das geht auch mit eigenen "
             "Videodateien und ganzen Staffeln.</p>"
             f"<p><b>Vibe Coding.</b> {html.escape(legal.VIBECODE)}</p>"
             f"<p><b>Datenschutz.</b> {html.escape(legal.PRIVACY)}</p>"
-            "<p>Suche: MediathekViewWeb (mediathekviewweb.de) · Audio: Apple Core Audio (afconvert) · "
+            "<p>Suche: direkt bei den Sendern (nach oerr-dl und MediathekView) oder MediathekViewWeb · Audio: Apple Core Audio (afconvert) · "
             "Dekodierung: FFmpeg · Oberfläche: Qt for Python (PySide6)</p>"
             f"<p>Schriften: {html.escape(fonts)}</p>"
             f"<p>{_link(legal.PROJECT_URL, 'Projektseite auf GitHub')}</p>"

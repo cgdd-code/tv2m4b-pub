@@ -75,6 +75,16 @@ class SearchResult:
     total: int  # Gesamtzahl laut API (vor Client-Filter, max. 10000)
     offset: int
     raw_count: int  # Anzahl der von der API gelieferten Einträge dieser Seite
+    # -- nur direkte Suche (``providers``, seit 0.5.0) --
+    series: list = field(default_factory=list)  # ladbare Serien (``providers.SeriesLink``)
+    notes: list[str] = field(default_factory=list)  # Hinweise, z. B. „ZDF: … nicht erreichbar“
+    more: bool | None = None  # weitere Treffer? (None = aus offset/raw_count/total ableiten)
+
+    @property
+    def has_more(self) -> bool:
+        if self.more is not None:
+            return self.more
+        return self.offset + self.raw_count < self.total and self.raw_count > 0
 
 
 class MvwError(Exception):

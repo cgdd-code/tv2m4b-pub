@@ -1,5 +1,24 @@
 # Änderungen an tv2m4b
 
+## 0.5.0 – 31.12.2026
+
+### Neu
+- **Direkte Suche bei ARD, ZDF, 3sat und ARTE**: tv2m4b fragt die Mediatheken selbst und ist nicht mehr auf MediathekViewWeb angewiesen. Antwortet ein Sender nicht, erscheinen die Treffer der übrigen mit einem Hinweis.
+- **Ganze Staffel laden**: Findet die Suche eine Serie, lässt sich eine Staffel wählen und mit einem Klick laden – alle Folgen angehakt, wenn vorhanden als Hörfassung.
+- **Als ein Hörbuch**: Angehakte Sendungen kommen auf Wunsch gleich als ein sortiertes Hörbuch in die Warteliste.
+- **Mediathek-Adresse einfügen**: Die Adresse einer Sendung, Staffel oder Sammlung im Suchfeld öffnet sie direkt.
+
+### Geändert
+- **MediathekViewWeb ist jetzt die zweite Wahl** (Einstellungen → Suche). ORF, SRF und DW gibt es nur dort.
+- „✓“ erkennt Sendungen in Warteliste und Archiv auch dann, wenn sie über die andere Suche gefunden wurden.
+- Der Knopf „Ausgewählte zur Warteliste hinzufügen“ heißt jetzt „Einzeln zur Warteliste“.
+- Der Ordner `tv2m4b/providers/` steht unter der GPL-3.0 (nach oerr-dl und MediathekView), der übrige Quellcode weiter unter MIT.
+
+### Behoben
+- **Zweiteiler verloren eine Hälfte**: „Herzschmerzen (1) (S18/E08)“ und „(2) (S18/E08)“ galten beim Zusammenfassen als dieselbe Folge.
+- **Mehrere Staffeln in einem Hörbuch** (ohne „Staffeln getrennt“): Folgen mit gleicher Nummer aus verschiedenen Staffeln galten als doppelt und fielen weg.
+- **HLS-Downloads** scheiterten an der Zertifikatsprüfung; betroffen waren Sendungen, die es nur als Stream gibt (z. B. bei ARTE).
+
 ## Projektseite – 27.12.2026
 
 Nur die Projektseite, die App bleibt bei 0.4.1.

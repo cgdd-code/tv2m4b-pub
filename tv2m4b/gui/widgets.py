@@ -446,7 +446,7 @@ class ChannelFilter(QGroupBox):
         self.toggle_btn.setText("Einzelne Sender ▾" if vis else "Einzelne Sender ▸")
 
     def _group_clicked(self, name: str):
-        members = CHANNEL_GROUPS[name]
+        members = [c for c in CHANNEL_GROUPS[name] if self._channel_boxes[c].isEnabled()]
         all_on = all(self._channel_boxes[c].isChecked() for c in members)
         self._updating = True
         for c in members:
@@ -473,6 +473,16 @@ class ChannelFilter(QGroupBox):
         else:
             self.summary.setText(", ".join(sel))
         self.summary.setToolTip(self.summary.text())
+
+    def set_unavailable(self, channels: tuple[str, ...], tip: str = "") -> None:
+        """Sender ausgrauen, die die gewählte Suche nicht kennt (Häkchen bleiben für später erhalten)."""
+        for c, cb in self._channel_boxes.items():
+            cb.setEnabled(c not in channels)
+            cb.setToolTip(tip if c in channels else "")
+        for name, members in CHANNEL_GROUPS.items():
+            missing = all(c in channels for c in members)
+            self._group_boxes[name].setEnabled(not missing)
+            self._group_boxes[name].setToolTip(tip if missing else "")
 
     def selected(self) -> list[str]:
         return [c for c, cb in self._channel_boxes.items() if cb.isChecked()]

@@ -27,7 +27,7 @@ _VARIANT_PATTERN = re.compile(
 
 @dataclass
 class Episode:
-    """Eine Sendung aus der MediathekViewWeb-Suche (alle verfügbaren Metadaten).
+    """Eine Sendung aus der Suche – direkt beim Sender oder über MediathekViewWeb (alle verfügbaren Metadaten).
 
     Seit 0.4.0 auch eine **eigene Videodatei** (``local_import.py``): Dann ist ``local_path``
     gesetzt, die Adressen sind leer, ``channel`` enthält Autor/Quelle und ``topic`` die Serie.

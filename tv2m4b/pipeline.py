@@ -230,6 +230,14 @@ class QueueStore:
         with self.lock:
             return {j.episode.id for g in self.groups if g.state != GroupState.DONE for j in g.jobs}
 
+    def queued_web_keys(self) -> set[str]:
+        """Kennungen aus den Mediathek-Adressen der Warteliste (gleich für beide Suchen)."""
+        from .providers import web_key
+
+        with self.lock:
+            urls = [j.episode.url_website for g in self.groups if g.state != GroupState.DONE for j in g.jobs]
+        return {k for k in map(web_key, urls) if k}
+
     def add_group(self, title: str, episodes: list[Episode]) -> QueueGroup | None:
         """Neue Gruppe anlegen. Bereits wartende Sendungen werden übersprungen."""
         with self.lock:

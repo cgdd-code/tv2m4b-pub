@@ -113,7 +113,8 @@ def write_tags(path: Path, group: QueueGroup, cover_jpegs: list[bytes], transcri
         source = "aus eigenen Videodateien" if len(jobs) > 1 else "aus einer eigenen Videodatei"
     else:
         comment_lines = [f"Sender: {channel}", f"Thema: {first.topic}"]
-        source = "aus MediathekViewWeb-Daten" + (" und eigenen Videodateien" if any(local) else "")
+        direct = [j.episode.id.partition(":")[0] in ("ard", "zdf", "3sat", "arte") for j in jobs]
+        source = ("aus Daten der Mediatheken" if any(direct) else "aus MediathekViewWeb-Daten") + (" und eigenen Videodateien" if any(local) else "")
     from .series import parse_number
 
     for j in jobs:
@@ -371,8 +372,24 @@ def read_metadata(path: Path) -> FileMetadata:
     return md
 
 
+def read_known_keys(path: Path) -> list[str]:
+    """Kennungen für „✓ schon archiviert“: IDs der Sendungen und Kennungen aus ihren Mediathek-Adressen.
+
+    Über die Adresse (``providers.web_key``) werden Hörbücher auch dann erkannt, wenn sie mit der
+    anderen Suche gefunden wurden – MediathekViewWeb vergibt eigene IDs.
+    """
+    from .providers import web_key
+
+    try:
+        v = (MP4(path).tags or {}).get(FREEFORM_NS + "source_urls")
+        urls = bytes(v[0]).decode("utf-8").split("\n") if v else []
+    except Exception:
+        urls = []
+    return read_mvw_ids(path) + [k for k in map(web_key, urls) if k]
+
+
 def read_mvw_ids(path: Path) -> list[str]:
-    """Nur die MediathekViewWeb-IDs lesen (schnell, für die „schon archiviert“-Markierung)."""
+    """Nur die IDs der Sendungen lesen (MediathekViewWeb, Sender wie „zdf:…“ oder eigene Videos)."""
     try:
         m = MP4(path)
         v = (m.tags or {}).get(FREEFORM_NS + "mvw_ids")

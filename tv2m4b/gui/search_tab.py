@@ -1,4 +1,9 @@
-"""Reiter „Suche“: Suchfeld, Filter, Ergebnisliste mit Hervorhebung der Hörfassungen."""
+"""Reiter „Suche“: Suchfeld, Filter, Staffelauswahl, Ergebnisliste mit Hervorhebung der Hörfassungen.
+
+Gesucht wird direkt bei den Sendern (``providers.DirectClient``, Vorgabe seit 0.5.0) oder über
+MediathekViewWeb (``mvw_api.MediathekClient``); beide liefern ein ``SearchResult``. Nur die direkte
+Suche kennt Serien: Dann erscheint über der Liste die Zeile zum Laden einer ganzen Staffel.
+"""
 
 from __future__ import annotations
 
@@ -7,13 +12,16 @@ import logging
 from PySide6.QtCore import QAbstractTableModel, QModelIndex, QSortFilterProxyModel, Qt, QUrl, Signal
 from PySide6.QtGui import QBrush, QColor, QDesktopServices, QFont
 from PySide6.QtWidgets import (
-    QAbstractItemView, QCheckBox, QGridLayout, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMenu, QMessageBox,
+    QAbstractItemView, QCheckBox, QComboBox, QGridLayout, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMenu, QMessageBox,
     QPushButton, QSpinBox, QSplitter, QTableView, QTextBrowser, QVBoxLayout, QWidget,
 )
 
 from ..config import Settings
 from ..models import Episode
 from ..mvw_api import MediathekClient, SearchParams, dedupe, sort_for_display
+from ..providers import DirectClient, web_key
+from ..providers.client import UNSUPPORTED, is_url
+from ..series import one_book
 from . import theme
 from .widgets import ChannelFilter, CheckBoxDelegate, copy_text, format_duration, format_size, run_in_background
 
@@ -40,6 +48,10 @@ class ResultModel(QAbstractTableModel):
         self.known_ids: set[str] = set()  # in Warteliste oder Archiv
         self.checked: dict[str, Episode] = {}  # Auswahl über alle Suchen hinweg
         self.dark = False
+
+    def is_known(self, e: Episode) -> bool:
+        """Schon in Warteliste oder Archiv – auch wenn die Sendung über die andere Suche kam."""
+        return e.id in self.known_ids or web_key(e.url_website) in self.known_ids
 
     def flags(self, index):
         f = super().flags(index)
@@ -104,7 +116,7 @@ class ResultModel(QAbstractTableModel):
             return Qt.CheckState.Checked if e.id in self.checked else Qt.CheckState.Unchecked
         if role == Qt.ItemDataRole.DisplayRole:
             if col == 0:
-                return ("★" if e.is_audio_description else "") + ("✓" if e.id in self.known_ids else "")
+                return ("★" if e.is_audio_description else "") + ("✓" if self.is_known(e) else "")
             if col == 1:
                 return e.channel
             if col == 2:
@@ -129,7 +141,7 @@ class ResultModel(QAbstractTableModel):
             f = QFont()
             f.setBold(True)
             return f
-        if role == Qt.ItemDataRole.ForegroundRole and e.id in self.known_ids:
+        if role == Qt.ItemDataRole.ForegroundRole and self.is_known(e):
             return QBrush(theme.color("text_secondary"))  # schon in Warteliste/Archiv
         if role == Qt.ItemDataRole.ToolTipRole:
             return e.description[:500]
@@ -146,7 +158,7 @@ class SearchTab(QWidget):
         super().__init__()
         self.settings = settings
         self.known_ids_provider = known_ids_provider
-        self.client = MediathekClient()
+        self.client = self._make_client()
         self._params: SearchParams | None = None
         self._all: list[Episode] = []
         self._busy = False
@@ -209,6 +221,32 @@ class SearchTab(QWidget):
         frow.setColumnStretch(7, 1)
         layout.addLayout(frow)
 
+        # Hinweise der Suche (Sender nicht erreichbar, gesperrte Sendungen …)
+        self.notes = theme.banner(QLabel(), "warning")
+        self.notes.setWordWrap(True)
+        self.notes.setVisible(False)
+        layout.addWidget(self.notes)
+
+        # Staffel laden (nur direkte Suche, sichtbar bei gefundenen Serien)
+        self.series_bar = QWidget()
+        srow = QHBoxLayout(self.series_bar)
+        srow.setContentsMargins(0, 0, 0, 0)
+        srow.addWidget(QLabel("Serie:"))
+        self.series_box = QComboBox()
+        self.series_box.setMinimumContentsLength(24)
+        self.series_box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.series_box.currentIndexChanged.connect(self._fill_seasons)
+        srow.addWidget(self.series_box, 1)
+        self.season_box = QComboBox()
+        self.season_box.setMinimumContentsLength(11)
+        srow.addWidget(self.season_box)
+        self.season_btn = theme.with_icon(QPushButton("Staffel laden"), "series")
+        self.season_btn.setToolTip("Alle verfügbaren Folgen der gewählten Staffel laden und anhaken")
+        self.season_btn.clicked.connect(self.load_season)
+        srow.addWidget(self.season_btn)
+        self.series_bar.setVisible(False)
+        layout.addWidget(self.series_bar)
+
         # Ergebnisse + Details
         split = QSplitter(Qt.Orientation.Vertical)
         self.model = ResultModel()
@@ -246,7 +284,7 @@ class SearchTab(QWidget):
         layout.addWidget(split, 1)
 
         # Aktionen
-        # Links: Treffer (Anzahl, weitere laden) – rechts: Auswahl und die Hauptaktion
+        # Zwei Zeilen, damit das Fenster auf kleine Bildschirme passt: Treffer (Anzahl, weitere laden) …
         arow = QHBoxLayout()
         self.info = theme.set_role(QLabel(""), "count")
         self.info.setMinimumWidth(1)
@@ -255,25 +293,57 @@ class SearchTab(QWidget):
         self.more_btn.clicked.connect(self.load_more)
         self.more_btn.setEnabled(False)
         arow.addWidget(self.more_btn)
-        arow.addSpacing(theme.SPACE_L)
+        layout.addLayout(arow)
+        # … und darunter Auswahl und Hauptaktion
+        arow = QHBoxLayout()
         self.checked_label = theme.set_role(QLabel(), "count")
-        arow.addWidget(self.checked_label)
+        arow.addWidget(self.checked_label, 1)
         self.clear_btn = QPushButton("Auswahl leeren")
         self.clear_btn.clicked.connect(self.model.clear_checked)
         arow.addWidget(self.clear_btn)
-        self.add_btn = theme.primary(QPushButton("Ausgewählte zur Warteliste hinzufügen"), "queue")
+        self.book_btn = theme.with_icon(QPushButton("Als ein Hörbuch"), "merge")
+        self.book_btn.setToolTip("Alle ausgewählten Sendungen als ein gemeinsames Hörbuch in die Warteliste legen –\n"
+                                 "bei Serien nach Folgennummer geordnet, doppelte Folgen nur einmal")
+        self.book_btn.clicked.connect(self.add_as_book)
+        arow.addWidget(self.book_btn)
+        self.add_btn = theme.primary(QPushButton("Einzeln zur Warteliste"), "queue")
+        self.add_btn.setToolTip("Jede ausgewählte Sendung als eigenes Hörbuch in die Warteliste legen")
         self.add_btn.clicked.connect(self.add_checked)
         arow.addWidget(self.add_btn)
         layout.addLayout(arow)
-        hint = theme.hint_label("Häkchen setzen (auch über mehrere Suchen hinweg), dann hinzufügen. Jede Sendung "
-                                "wird zunächst ein eigenes Hörbuch – mehrere Folgen fasst du in der Warteliste "
-                                "zusammen.")
+        hint = theme.hint_label("Häkchen setzen (auch über mehrere Suchen hinweg), dann hinzufügen: „Einzeln“ macht aus "
+                                "jeder Sendung ein eigenes Hörbuch, „Als ein Hörbuch“ fasst alle zusammen.")
         layout.addWidget(hint)
+        self._apply_source()
         self._update_checked_label()
 
     # ------------------------------------------------------------------
+    @property
+    def direct(self) -> bool:
+        """Direkt bei den Sendern suchen (sonst MediathekViewWeb)?"""
+        return self.settings.search_source == "direkt"
+
+    def _make_client(self):
+        return DirectClient() if self.direct else MediathekClient()
+
     def update_settings(self, s: Settings):
+        changed = s.search_source != self.settings.search_source
         self.settings = s
+        if changed:
+            # Den alten Client nicht schließen: Eine laufende Suche benutzt ihn vielleicht noch.
+            self.client = self._make_client()
+            self._params = None  # „Weitere Treffer“ gehört zur alten Quelle
+            self.more_btn.setEnabled(False)
+            self._set_series([])
+            self._apply_source()
+
+    def _apply_source(self) -> None:
+        """Bedienelemente an die Suchquelle anpassen."""
+        self.channels.set_unavailable(UNSUPPORTED if self.direct else (),
+                                      "Nur über MediathekViewWeb (Einstellungen → Suche)")
+        self.query.setToolTip("Enter startet die Suche" + (
+            "\nAuch möglich: Adresse einer Sendung oder Serie aus der Mediathek von ARD, ZDF, 3sat oder ARTE"
+            if self.direct else ""))
 
     def _current_params(self, offset: int = 0) -> SearchParams:
         return SearchParams(
@@ -284,6 +354,10 @@ class SearchTab(QWidget):
 
     def search(self):
         if self._busy:
+            return
+        if not self.direct and is_url(self.query.text()):
+            QMessageBox.information(self, "Suche", "Mediathek-Adressen öffnet nur die direkte Suche "
+                                                   "(Einstellungen → Suche).")
             return
         if not self.query.text().strip() and not self.channels.selected():
             QMessageBox.information(self, "Suche", "Bitte einen Suchbegriff eingeben oder Sender auswählen.")
@@ -298,31 +372,93 @@ class SearchTab(QWidget):
         self._params.offset += self._params.size
         self._run(self._params)
 
+    def _set_busy(self, busy: bool, text: str = "") -> None:
+        self._busy = busy
+        self.search_btn.setEnabled(not busy)
+        self.season_btn.setEnabled(not busy)
+        if busy:
+            self.more_btn.setEnabled(False)
+            self.info.setText(text)
+
     def _run(self, params: SearchParams):
-        self._busy = True
-        self.search_btn.setEnabled(False)
-        self.more_btn.setEnabled(False)
-        self.info.setText("Suche läuft …")
-        run_in_background(lambda _r: self.client.search(params), self._on_result, self._on_error)
+        self._set_busy(True, "Suche läuft …")
+        client = self.client
+        run_in_background(lambda _r: client.search(params), self._on_result, self._on_error)
+
+    # -- Staffeln (direkte Suche) ----------------------------------------
+    def _set_series(self, links: list) -> None:
+        """Gefundene Serien zur Auswahl anbieten (leer = Zeile ausblenden)."""
+        self.series_box.blockSignals(True)
+        self.series_box.clear()
+        for s in links:
+            count = f"{len(s.seasons)} Staffel{'n' if len(s.seasons) != 1 else ''}" if s.seasons else "ohne Staffeln"
+            self.series_box.addItem(f"{s.title} ({s.provider}, {count})", s)
+        self.series_box.blockSignals(False)
+        self._fill_seasons()
+        self.series_bar.setVisible(bool(links))
+
+    def _fill_seasons(self, *_) -> None:
+        self.season_box.clear()
+        link = self.series_box.currentData()
+        if link is None:
+            return
+        for n in reversed(link.seasons):  # neueste zuerst
+            self.season_box.addItem(f"Staffel {n}", n)
+        if not link.seasons:
+            self.season_box.addItem("Neueste Folgen", None)
+        self.season_btn.setText("Staffel laden" if link.seasons else "Folgen laden")
+
+    def load_season(self) -> None:
+        """Gewählte Staffel laden; ihre Folgen ersetzen die Trefferliste und werden angehakt."""
+        link = self.series_box.currentData()
+        if link is None or self._busy:
+            return
+        season, client = self.season_box.currentData(), self.client
+        self._set_busy(True, "Staffel wird geladen …" if link.seasons else "Folgen werden geladen …")
+        run_in_background(lambda _r: client.load_season(link, season), self._on_season, self._on_error)
+
+    def _on_season(self, res) -> None:
+        self._set_busy(False)
+        self._params = None
+        self._all = list(res.episodes)
+        self._show_notes(res.notes)
+        self._apply_view()
+        # Je Folge eine Fassung anhaken (Hörfassung bevorzugt), auch wenn Dubletten eingeblendet sind.
+        best, _ = dedupe(self.model.episodes)
+        new = [e for e in best if not self.model.is_known(e)]
+        self.model.set_checked(new, True)
+        text = f"{len(best)} Folgen geladen, {len(new)} angehakt"
+        if len(new) < len(best):
+            text += f" ({len(best) - len(new)} schon in Warteliste oder Archiv)"
+        self.status.emit(text)
+
+    def _show_notes(self, notes: list[str]) -> None:
+        self.notes.setText("\n".join(notes))
+        self.notes.setVisible(bool(notes))
 
     def _on_error(self, msg: str):
-        self._busy = False
-        self.search_btn.setEnabled(True)
+        self._set_busy(False)
         self.info.setText("Fehler bei der Suche")
         QMessageBox.warning(self, "Suche fehlgeschlagen", msg)
 
     def _on_result(self, res):
-        self._busy = False
-        self.search_btn.setEnabled(True)
+        self._set_busy(False)
         seen = {e.id for e in self._all}
         self._all += [e for e in res.episodes if e.id not in seen]
-        self.more_btn.setEnabled(res.offset + res.raw_count < res.total and res.raw_count > 0)
+        self.more_btn.setEnabled(res.has_more)
+        if res.offset == 0:
+            self._set_series(res.series)
+        notes = list(res.notes)
+        if res.series and not self._all and res.offset == 0:
+            notes.append("Serie gefunden – bitte eine Staffel wählen und laden.")
+        self._show_notes(notes)
         self._apply_view()
         visible = self.model.episodes
-        self.status.emit(f"{res.total} Treffer bei MediathekViewWeb, {len(visible)} angezeigt")
+        self.status.emit(f"{len(visible)} Treffer direkt bei den Sendern" if self.direct else
+                         f"{res.total} Treffer bei MediathekViewWeb, {len(visible)} angezeigt")
         # Eindeutiger Treffer → direkt in die Warteliste.
         if (len(visible) == 1 and res.offset == 0 and self.settings.auto_add_unique
-                and visible[0].id not in self.model.known_ids):
+                and not (self.direct and (res.has_more or res.series)) and not self.model.is_known(visible[0])):
             self.add_requested.emit([visible[0]], False, visible[0].title)
             self.status.emit(f"Eindeutiger Treffer „{visible[0].title}“ wurde zur Warteliste hinzugefügt")
 
@@ -339,7 +475,9 @@ class SearchTab(QWidget):
         n_ad = sum(e.is_audio_description for e in eps)
         if not eps:
             self.empty.set_text("Keine Treffer", "Anderen Suchbegriff versuchen oder Filter (Sender, Laufzeit, "
-                                "„nur Hörfassungen“) lockern.")
+                                "„nur Hörfassungen“) lockern."
+                                + (" ORF, SRF und DW findet nur MediathekViewWeb (Einstellungen → Suche)."
+                                   if self.direct else ""))
         self.info.setText(f"{len(eps)} Treffer · {n_ad} Hörfassung(en) ★")
         self.info.setToolTip(f"{len(eps)} Sendungen angezeigt, davon {n_ad} Hörfassung(en) (★)")
         self._update_checked_label()
@@ -387,6 +525,7 @@ class SearchTab(QWidget):
         text = f"{n} ausgewählt" + (f" (davon {hidden} aus früheren Suchen)" if hidden else "")
         self.checked_label.setText(text)
         self.add_btn.setEnabled(n > 0)
+        self.book_btn.setEnabled(n > 1)
         self.clear_btn.setEnabled(n > 0)
 
     def _toggle_row(self, proxy_index):
@@ -431,6 +570,18 @@ class SearchTab(QWidget):
         if eps:
             eps = sorted(eps, key=lambda e: e.timestamp)  # älteste zuerst = Folgenreihenfolge
             self.add_requested.emit(eps, False, "")
+
+    def add_as_book(self):
+        """Alle angehakten Sendungen als **ein** Hörbuch in die Warteliste legen."""
+        eps = list(self.model.checked.values())
+        if len(eps) < 2:
+            return
+        title, ordered, left_out = one_book(eps)
+        self.add_requested.emit(ordered, True, title)
+        self.model.clear_checked()
+        if left_out:
+            self._show_notes([f"{len(left_out)} doppelte Fassung(en) ausgelassen: "
+                              + ", ".join(e.title for e in left_out[:3]) + (" …" if len(left_out) > 3 else "")])
 
     def add_checked(self):
         """Alle angehakten Sendungen (aus allen Suchen) einzeln in die Warteliste legen."""

@@ -95,28 +95,47 @@ Links steht die **Seitenleiste** mit allen Bereichen, nach Arbeitsschritten geor
 
 Bereich **Suche**:
 
-1. Suchbegriff eingeben, z. B. `Tatort`, `Terra X` oder `Hörfassung`, und **Enter** drücken (oder **Suchen**). Das **×** im Suchfeld leert es.
-   Gesucht wird in Titel und Thema, auf Wunsch auch in der Beschreibung.
+1. Suchbegriff eingeben, z. B. `Tatort` oder `Terra X`, und **Enter** drücken (oder **Suchen**). Das **×** im Suchfeld leert es.
+   Gesucht wird in Titel und Thema, auf Wunsch auch in der Beschreibung. Mit `Tatort Hörfassung` erscheinen nur Hörfassungen.
+   Du kannst auch die **Adresse** einer Sendung oder Serie aus der Mediathek von ARD, ZDF, 3sat oder ARTE einfügen.
 2. **Filter**:
-   * **Sender**: Mit den Kästchen *Deutschland*, *Österreich*, *Schweiz* und *International* wählst du alle Sender eines Landes auf einmal. Über **Einzelne Sender ▸** stellst du beliebige Kombinationen zusammen. Ist nichts gewählt, wird in allen Sendern gesucht.
+   * **Sender**: Mit den Kästchen *Deutschland*, *Österreich*, *Schweiz* und *International* wählst du alle Sender eines Landes auf einmal. Über **Einzelne Sender ▸** stellst du beliebige Kombinationen zusammen. Ist nichts gewählt, wird in allen Sendern gesucht. Ausgegraute Sender (ORF, SRF, DW, ARTE auf Französisch und Englisch) gibt es nur über MediathekViewWeb, siehe [Wo gesucht wird](#wo-gesucht-wird).
    * **Laufzeit von … bis …** in Minuten, z. B. *80 bis beliebig* für Spielfilme.
    * **Dubletten ausblenden**: Dieselbe Sendung erscheint oft mehrfach (verschiedene Sender oder Fassungen). Angezeigt wird dann nur eine Version, bevorzugt die Hörfassung.
    * **Hörfassungen zuerst** und **nur Hörfassungen**.
 3. **Hörfassungen** (Titel mit „Hörfassung“ oder „Audiodeskription“) sind **dezent gelb hinterlegt, fett und mit ★ markiert**.
 4. Sendungen mit **✓** in der ersten Spalte liegen schon in der Warteliste oder im Archiv.
 5. Ein Klick auf eine Zeile zeigt die Beschreibung und einen Link zur Mediathek-Seite.
-6. **Weitere Treffer laden** holt die nächsten Ergebnisse (200 pro Seite). Links daneben steht die Zahl der Treffer.
+6. **Weitere Treffer laden** holt die nächsten Ergebnisse. Links daneben steht die Zahl der Treffer.
+7. Ein gelber Hinweis über der Liste sagt, wenn ein Sender gerade nicht antwortet oder Sendungen gesperrt sind (Jugendschutz: ab 16 erst ab 22 Uhr, ab 18 ab 23 Uhr, jeweils bis 6 Uhr). Die Treffer der übrigen Sender erscheinen trotzdem.
 
-Ergibt eine Suche genau **einen** Treffer, wandert er automatisch in die Warteliste. Das lässt sich in den Einstellungen abschalten.
+Ergibt eine Suche genau **einen** Treffer (und keine Serie), wandert er automatisch in die Warteliste. Das lässt sich in den Einstellungen abschalten.
+
+### Ganze Staffel laden
+
+Findet die Suche eine Serie, erscheint über der Liste die Zeile **Serie**:
+
+1. Serie und **Staffel** wählen. Die neueste Staffel steht oben. Dieselbe Serie kann bei ARD und ZDF auftauchen; nimm den Sender, von dem sie stammt.
+2. **Staffel laden** klicken. Alle verfügbaren Folgen stehen dann in der Liste und sind angehakt, wenn vorhanden als Hörfassung. Folgen, die schon in der Warteliste oder im Archiv liegen, bleiben ohne Häkchen.
+3. **Als ein Hörbuch** legt die Staffel fertig sortiert in die Warteliste.
+
+Reihen ohne Staffeln, z. B. Magazine, bieten stattdessen **Folgen laden** mit den neuesten Folgen (höchstens 96). Die ZDF-Mediathek hat manchmal Lücken: Staffeln, die dort fehlen, stehen nicht zur Auswahl.
+
+### Wo gesucht wird
+
+Seit Version 0.5.0 fragt tv2m4b die Mediatheken von ARD (mit den Dritten, ARD-alpha, ONE, KiKA, funk, phoenix), ZDF, 3sat und ARTE **direkt**. ZDFneo, ZDFinfo und ZDFtivi laufen dort unter „ZDF“.
+
+In den [Einstellungen](#9-einstellungen) unter **Suche** kannst du stattdessen **MediathekViewWeb** wählen. Das lohnt sich, wenn du Sendungen von ORF, SRF oder DW suchst, ganze Sender ohne Suchbegriff auflisten willst oder eine Mediathek gerade nicht antwortet. Ganze Staffeln und eingefügte Adressen gibt es dort nicht.
 
 ## 3. Zur Warteliste hinzufügen
 
 1. In der Ergebnisliste vor jeder Sendung, die du haben möchtest, das **Häkchen** setzen: Klick auf das Kästchen, **Doppelklick** auf die Zeile oder **Leertaste**. Die Kästchen zeichnet tv2m4b selbst, damit sie auf jeder macOS-Version und Bildschirmskalierung in jeder Zeile sichtbar sind (siehe [Probleme lösen](#10-probleme-lösen)).
 2. Die Häkchen **bleiben bei einer neuen Suche erhalten**. So sammelst du Sendungen aus mehreren Suchen. Unten steht, wie viele ausgewählt sind, z. B. „5 ausgewählt (davon 2 aus früheren Suchen)“.
-3. **Ausgewählte zur Warteliste hinzufügen** legt alle angehakten Sendungen in die Warteliste, in der Reihenfolge ihres Sendedatums. Danach sind die Häkchen gelöscht.
-4. **Auswahl leeren** entfernt alle Häkchen, auch die aus früheren Suchen.
+3. **Einzeln zur Warteliste** macht aus jeder angehakten Sendung ein eigenes Hörbuch, in der Reihenfolge ihres Sendedatums. Danach sind die Häkchen gelöscht.
+4. **Als ein Hörbuch** fasst alle angehakten Sendungen zu einem Hörbuch zusammen. Serien werden nach Staffel und Folge sortiert; ist eine Folge doppelt angehakt, bleibt eine Fassung übrig (bevorzugt die Hörfassung), und ein Hinweis nennt die ausgelassene.
+5. **Auswahl leeren** entfernt alle Häkchen, auch die aus früheren Suchen.
 
-Jede Sendung wird zunächst ein **eigenes Hörbuch**. Mehrere Folgen fasst du anschließend in der Warteliste zu einem Hörbuch zusammen (Abschnitt 4).
+Auch einzeln hinzugefügte Folgen lassen sich später in der Warteliste zu einem Hörbuch zusammenfassen (Abschnitt 4).
 
 **Rechtsklick** auf eine oder mehrere markierte Zeilen bietet: *Anhaken*, *Häkchen entfernen*, *Sofort zur Warteliste hinzufügen*, *Seite in der Mediathek öffnen*, *Titel kopieren*, *Mediathek-Adresse kopieren*, *Alle angezeigten anhaken* und *Auswahl leeren*.
 
@@ -209,6 +228,7 @@ Die **Vorschau** zeigt je Serie die vorgeschlagene Reihenfolge, bevor etwas ver�
 * **Staffeln getrennt**: je Staffel ein eigenes Hörbuch (Vorgabe). Ohne Häkchen wird alles ein Hörbuch.
 * Folgen ohne erkennbare Nummer (**?**) werden nach Sendedatum ans Ende gestellt.
 * **Doppelte Folgen**, z. B. normal und als Hörfassung: Die Hörfassung wird verwendet, die andere Fassung bleibt als einzelnes Hörbuch stehen (grau markiert).
+* **Zweiteiler** mit gleicher Folgennummer, z. B. „Herzschmerzen (1) (S18/E08)“ und „(2) (S18/E08)“, bleiben beide erhalten und stehen hintereinander.
 * **Lücken** werden gemeldet, z. B. „Es fehlen Folge(n) 3“. **Nach fehlenden Folgen suchen** startet eine Suche nach dem Thema.
 * **Übernehmen** setzt alle angehakten Vorschläge um. Mit ⌘Z lässt sich alles in einem Schritt zurücknehmen.
 
@@ -614,6 +634,7 @@ Bereich **Einstellungen**. Änderungen gelten nach **Einstellungen speichern** u
 | | Versuche pro Schritt | 3 |
 | | Zusätzliche Videobilder fürs Cover (pro Hörbuch) | 50 Bilder (0 = aus) |
 | | Kapitelbilder beschriften | an |
+| Suche | Suchen über | Direkt bei ARD, ZDF, 3sat und ARTE (Alternative: MediathekViewWeb) – siehe [Wo gesucht wird](#wo-gesucht-wird) |
 | | Eindeutigen Treffer automatisch hinzufügen | an |
 | Audio | Codec | HE-AAC v2 |
 | | Bitrate | 48 kbit/s |
@@ -638,7 +659,7 @@ Bereich **Einstellungen**. Änderungen gelten nach **Einstellungen speichern** u
 
 Unter der Auswahl zeigt eine **Vorschau** das Ergebnis am Beispiel der Sendung „Durch Mord zur absoluten Macht …“. Die Einstellung gilt für neue Hörbücher. **Auf vorhandene Hörbücher anwenden …** stellt alle Hörbücher im Archiv auf die gewählte Variante um (auch wenn du sie noch nicht gespeichert hast); tv2m4b wechselt dafür in den Bereich Archiv und zeigt dort den Fortschritt. Ausführliche Erklärung mit Beispiel: [Metadaten im Hörbuch](#metadaten-im-hörbuch).
 
-**Netzwerk – Namensauflösung (DNS)**: Damit legst du fest, wie Server-Namen wie `mediathekviewweb.de` in Adressen übersetzt werden.
+**Netzwerk – Namensauflösung (DNS)**: Damit legst du fest, wie Server-Namen wie `api.zdf.de` in Adressen übersetzt werden.
 
 * **Automatisch** (empfohlen): Zuerst wird der DNS deines Macs bzw. Routers gefragt. Schlägt das fehl, fragt die App verschlüsselt bei Cloudflare und danach bei Quad9 nach.
 * **Nur System-DNS**: Verhalten wie bei anderen Programmen.
@@ -663,13 +684,13 @@ Die Einstellungen zeigen außerdem Version, Projektseite und Lizenz in der Karte
 
 ### Datenschutz
 
-tv2m4b sammelt keine Nutzungsdaten und sendet nichts an den Entwickler – es gibt keine Telemetrie. Verbindungen entstehen nur für die eigentliche Arbeit: Suchanfragen gehen an MediathekViewWeb (mediathekviewweb.de), Downloads an die Server der Sender. Eigene Videos, die du importierst, bleiben auf deinem Mac und werden nur gelesen. Ist in den Einstellungen eine andere Namensauflösung gewählt, fragt tv2m4b bei Cloudflare (1.1.1.1) bzw. Quad9 (9.9.9.9) nach den Adressen der Server. Nur wenn du es einrichtest, verbindet sich tv2m4b mit deinem eigenen WebDAV- oder Audiobookshelf-Server; Passwörter und Schlüssel liegen im macOS-Schlüsselbund (oder auf Wunsch in der Einstellungsdatei). Protokolle bleiben auf deinem Mac.
+tv2m4b sammelt keine Nutzungsdaten und sendet nichts an den Entwickler – es gibt keine Telemetrie. Verbindungen entstehen nur für die eigentliche Arbeit: Suchanfragen gehen an die Mediatheken von ARD, ZDF, 3sat und ARTE – oder, wenn du das in den Einstellungen wählst, an MediathekViewWeb (mediathekviewweb.de) –, Downloads an die Server der Sender. Eigene Videos, die du importierst, bleiben auf deinem Mac und werden nur gelesen. Ist in den Einstellungen eine andere Namensauflösung gewählt, fragt tv2m4b bei Cloudflare (1.1.1.1) bzw. Quad9 (9.9.9.9) nach den Adressen der Server. Nur wenn du es einrichtest, verbindet sich tv2m4b mit deinem eigenen WebDAV- oder Audiobookshelf-Server; Passwörter und Schlüssel liegen im macOS-Schlüsselbund (oder auf Wunsch in der Einstellungsdatei). Protokolle bleiben auf deinem Mac.
 
 ### Haftungsausschluss
 
 tv2m4b wird kostenlos und ohne jede Gewährleistung bereitgestellt. Die Nutzung erfolgt auf eigene Verantwortung. Soweit gesetzlich zulässig, haften die Urheber nicht für Schäden, Datenverluste oder sonstige Folgen der Nutzung; ausgenommen sind Vorsatz, grobe Fahrlässigkeit und Schäden aus der Verletzung von Leben, Körper oder Gesundheit.
 
-tv2m4b ist ein privates Hobbyprojekt und steht in keiner Verbindung zu den Rundfunkanstalten (z. B. ARD, ZDF, ORF, SRF, ARTE, 3sat), zu MediathekViewWeb, Audiobookshelf oder Apple.
+tv2m4b ist ein privates Hobbyprojekt und steht in keiner Verbindung zu den Rundfunkanstalten (z. B. ARD, ZDF, ORF, SRF, ARTE, 3sat), zu MediathekView, MediathekViewWeb, Audiobookshelf oder Apple.
 
 Die Inhalte der Mediatheken und meist auch eigene Filmdateien sind urheberrechtlich geschützt. Die erzeugten Hörbücher sind nur für den privaten Gebrauch bestimmt und dürfen nicht weitergegeben oder veröffentlicht werden. Für die Einhaltung der geltenden Gesetze ist jede Nutzerin und jeder Nutzer selbst verantwortlich.
 
@@ -679,13 +700,15 @@ tv2m4b ist ein Vibe-Coding-Projekt: Der Programmcode entstand im Dialog mit eine
 
 ### Lizenz
 
-Der Quellcode von tv2m4b steht unter der MIT-Lizenz (Datei LICENSE). Die fertige App enthält zusätzlich Bestandteile unter der GPL (mutagen, FFmpeg). Wer die App weitergibt, muss deshalb den Quellcode mitgeben – er liegt in der DMG im Ordner „Quellcode“.
+Der Quellcode von tv2m4b steht unter der MIT-Lizenz (Datei LICENSE), ausgenommen die direkte Sendersuche im Ordner tv2m4b/providers: Sie beruht auf oerr-dl und MediathekView und steht unter der GPL-3.0. Die fertige App enthält zusätzlich Bestandteile unter der GPL (mutagen, FFmpeg). Wer die App weitergibt, muss deshalb den Quellcode mitgeben – er liegt in der DMG im Ordner „Quellcode“.
 
 ## 10. Probleme lösen
 
 | Problem | Lösung |
 |---|---|
 | „Werkzeuge fehlen“ beim Start | Nur in der Entwicklungsumgebung möglich: `scripts/fetch_ffmpeg.sh` ausführen |
+| Suche meldet „ZDF: unerwartete Antwort“ (oder ein anderer Sender) | Der Sender hat vermutlich seine Mediathek geändert. Bis zu einer neuen Version in den Einstellungen unter **Suche** auf MediathekViewWeb umstellen. |
+| „… nimmt gerade keine Anfragen an“ | Der Sender bremst zu viele Anfragen. Einige Minuten warten. |
 | ORF- oder SRF-Sendung schlägt fehl (HTTP 403) | Geosperre: Die Sendung ist nur in Österreich bzw. der Schweiz abrufbar |
 | Keine Kapitelnamen | Die Sendung bzw. das Video hat keine (lesbaren) Untertitel. Kapitel heißen dann „Kapitel n (Zeit)“ |
 | Cover zeigt ein Standbild | Die Mediathek-Seite lieferte keine verwertbaren Bilder |

@@ -44,7 +44,7 @@
    "description": "Kostenlose Mac-App: macht aus Sendungen von ARD, ZDF, ARTE und aus eigenen Videos Hörbücher (M4B) mit Kapiteln und Cover. Open Source, ohne Konto.",
    "applicationCategory": "MultimediaApplication",
    "operatingSystem": "macOS 15+",
-   "softwareVersion": "0.4.1",
+   "softwareVersion": "0.5.0",
    "downloadUrl": "https://github.com/cgdd-code/tv2m4b-pub/releases/latest",
    "license": "https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE",
    "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/og-de.jpg",
@@ -249,7 +249,7 @@
           <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>
           <h3>Suchen</h3>
           <p>
-            Sendung oder Reihe eingeben. Hörfassungen stehen oben und sind mit einem Stern markiert. Oder eigene Videos in die Warteliste ziehen.
+            Sendung oder Serie eingeben, auf Wunsch gleich die ganze Staffel laden. Hörfassungen stehen oben und sind mit einem Stern markiert. Oder eigene Videos in die Warteliste ziehen.
           </p>
         </li>
         <li>
@@ -410,7 +410,7 @@
           Woher die Sendungen kommen
         </h2>
         <p class="intro">
-          tv2m4b sucht über <a href="https://mediathekviewweb.de">MediathekViewWeb</a>. Das ehrenamtliche Projekt sammelt die Angebote der öffentlich-rechtlichen Mediatheken an einem Ort – ohne diese Arbeit gäbe es tv2m4b nicht. Danke! Folgende Sender sind dabei:
+          tv2m4b sucht direkt in den Mediatheken von ARD, ZDF, 3sat und ARTE und lädt auf Wunsch ganze Staffeln. ORF, SRF, DW und ARTE in anderen Sprachen findet es über <a href="https://mediathekviewweb.de">MediathekViewWeb</a>, das du in den Einstellungen wählen kannst. Ohne die ehrenamtliche Arbeit von MediathekView gäbe es tv2m4b nicht. Danke! Folgende Sender sind dabei:
         </p>
         <div class="channel-groups">
           <div>
@@ -590,10 +590,10 @@ scripts/fetch_ffmpeg.sh
       <div>
         <p class="footer-brand">
           <img src="./assets/icon.png" width="1024" height="1024" alt="">
-          <span>tv2m4b 0.4.1</span>
+          <span>tv2m4b 0.5.0</span>
         </p>
         <p>
-          Freie Software unter der <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT-Lizenz</a>. Die fertige App enthält zusätzlich Teile unter der GPL (mutagen, FFmpeg); deren Quellcode liegt in der DMG bei.
+          Freie Software unter der <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT-Lizenz</a>. Die fertige App enthält zusätzlich Teile unter der GPL (Sendersuche, mutagen, FFmpeg); deren Quellcode liegt in der DMG bei.
         </p>
         <p>
           Der Code entstand im Dialog mit einer KI; der Projektinhaber hat die Anforderungen gestellt und die Ergebnisse geprüft. Über tausend automatische Tests sichern ihn ab.
@@ -614,6 +614,11 @@ scripts/fetch_ffmpeg.sh
     <div class="wrap more-projects">
       <h2>Weitere Projekte</h2>
       <ul class="projects">
+        <li data-repo="oerr-dl">
+          <a href="https://cgdd-code.github.io/oerr-dl/">oerr-dl</a>
+          <a class="repo" href="https://github.com/cgdd-code/oerr-dl" aria-label="oerr-dl – GitHub">GitHub</a>
+          <span>Mediatheken durchsuchen, Serien laden und verkleinern. Mac und Windows.</span>
+        </li>
         <li data-repo="screentool">
           <a href="https://cgdd-code.github.io/screentool/">screentool</a>
           <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>

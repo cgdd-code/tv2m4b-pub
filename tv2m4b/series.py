@@ -10,6 +10,10 @@ Folgennummern
     Folge 2 · Teil 2 · Episode 2 · Ep. 2 · 2. Teil  → Folge
     Teil II · Folge IV                              → römische Zahl
     Zweiter Teil · Teil zwei                        → Zahlwort
+    Herzschmerzen (2) (S18/E08)                     → Staffel + Folge + Teil
+
+Der **Teil** (seit 0.5.0) zählt nur zusammen mit Staffel und Folge: Sender zerlegen lange
+Folgen in zwei Hälften, die beide dieselbe Folgennummer tragen.
 
 Gruppierung (``analyze``)
 -------------------------
@@ -24,7 +28,9 @@ Sendungen ohne Nummer kommen nur dazu, wenn ihr Titel einer nummerierten
 Folge ähnelt; sie werden nach Sendedatum hinten angestellt und mit „?“
 markiert. Staffeln werden auf Wunsch getrennt (je Staffel ein Hörbuch).
 Doppelte Folgennummern (z. B. Normalfassung + Hörfassung) → Warnung, die
-Hörfassung wird bevorzugt, die andere bleibt einzeln stehen.
+Hörfassung wird bevorzugt, die andere bleibt einzeln stehen. Die Teile einer
+Folge sind keine Doppelten; gibt es sie alle und zusätzlich die Folge am Stück
+(„… - Bergkino“), werden die Teile verwendet.
 """
 
 from __future__ import annotations
@@ -64,6 +70,10 @@ _PATTERNS: list[tuple[str, re.Pattern]] = [
 ]
 
 
+#: „(1)“ oder „(Teil 1)“ im Titel – nur neben Staffel und Folge als Teil einer Folge gedeutet
+_PART = re.compile(r"\(\s*(?:Teil\s*)?([1-9])\s*\)", re.I)
+
+
 @dataclass(frozen=True)
 class EpisodeNumber:
     """Erkannte Nummerierung einer Folge."""
@@ -71,12 +81,13 @@ class EpisodeNumber:
     episode: int
     season: int | None = None
     total: int | None = None
+    part: int | None = None  # Teil einer zerlegten Folge („Herzschmerzen (2) (S18/E08)“)
 
     @property
     def label(self) -> str:
         """Kurzform für Anzeige und Kapitelnamen, z. B. ``S1·E2``, ``Folge 2/6``."""
         if self.season is not None:
-            return f"S{self.season}·E{self.episode}"
+            return f"S{self.season}·E{self.episode}" + (f" ({self.part})" if self.part else "")
         if self.total:
             return f"Folge {self.episode}/{self.total}"
         return f"Folge {self.episode}"
@@ -100,7 +111,9 @@ def parse_number(text: str) -> EpisodeNumber | None:
         if not m:
             continue
         if kind == "se":
-            return EpisodeNumber(episode=int(m.group(2)), season=int(m.group(1)))
+            part = _PART.search(text)
+            return EpisodeNumber(episode=int(m.group(2)), season=int(m.group(1)),
+                                 part=int(part.group(1)) if part else None)
         if kind == "et":
             ep, tot = int(m.group(1)), int(m.group(2))
             if 0 < ep <= tot:
@@ -131,6 +144,8 @@ def strip_numbering(title: str) -> str:
     t = title
     for rx in _STRIP:
         t = rx.sub(" ", t)
+    if (n := parse_number(title)) and n.part:  # der Teil steht schon in der Nummer
+        t = _PART.sub(" ", t)
     t = _VARIANT_PATTERN.sub(" ", t)
     t = re.sub(r"\(\s*\)", " ", t)
     t = re.sub(r"\s+", " ", t)
@@ -178,7 +193,8 @@ class SeriesProposal:
 
 def _sort_key(item: SeriesItem):
     n = item.number
-    return (n is None, n.episode if n else 0, item.episode.timestamp)
+    return (n is None, (n.season or 0) if n else 0, n.episode if n else 0, (n.part or 0) if n else 0,
+            item.episode.timestamp)
 
 
 def analyze(candidates: list[tuple[str, Episode]], split_seasons: bool = True) -> list[SeriesProposal]:
@@ -225,6 +241,19 @@ def analyze(candidates: list[tuple[str, Episode]], split_seasons: bool = True) -
     return proposals
 
 
+def one_book(episodes: list[Episode]) -> tuple[str, list[Episode], list[Episode]]:
+    """Ausgewählte Sendungen zu **einem** Hörbuch ordnen: (Titel, Folgen in Reihenfolge, ausgelassene Doppelte)."""
+    cands = [(e.id, e) for e in episodes]
+    for split in (True, False):  # eine Staffel → „… – Staffel 18“; mehrere → nur der Serienname
+        found = analyze(cands, split_seasons=split)
+        if len(found) == 1 and len(found[0].items) + len(found[0].duplicates) == len(episodes):
+            p = found[0]
+            return p.title, [i.episode for i in p.items], [i.episode for i in p.duplicates]
+    # Keine erkennbare Serie: alles übernehmen, nach Nummer bzw. Sendedatum
+    items = sorted((SeriesItem(e.id, e, parse_number(e.title)) for e in episodes), key=_sort_key)
+    return series_name([i.episode for i in items]), [i.episode for i in items], []
+
+
 def _similar_cluster(items: list[SeriesItem]) -> list[SeriesItem]:
     """Größte Gruppe paarweise ähnlicher Titel."""
     best: list[SeriesItem] = []
@@ -237,37 +266,53 @@ def _similar_cluster(items: list[SeriesItem]) -> list[SeriesItem]:
 
 
 def _build(group: list[SeriesItem], season: int | None) -> SeriesProposal:
-    group = sorted(group, key=_sort_key)
+    # Nur bei mehreren Staffeln in einem Hörbuch gehört die Staffel zur Nummer (S1·E1 ≠ S2·E1); sonst
+    # sollen „Folge 2“ und „S1·E2“ als dieselbe Folge gelten.
+    several = len({i.number.season for i in group if i.number and i.number.season is not None}) > 1
+    group = sorted(group, key=lambda i: _sort_key(i) if several else _sort_key(i)[:1] + _sort_key(i)[2:])
     # Doppelte Nummern: Hörfassung bevorzugen, Rest als Duplikat ausweisen.
     kept: list[SeriesItem] = []
     dups: list[SeriesItem] = []
     warnings: list[str] = []
-    by_num: dict[int, list[SeriesItem]] = {}
+    # (Staffel, Folge) → Teil (0 = am Stück) → Fassungen
+    by_num: dict[tuple[int, int], dict[int, list[SeriesItem]]] = {}
     for i in group:
         if i.number:
-            by_num.setdefault(i.number.episode, []).append(i)
-    chosen = {n: max(v, key=lambda x: (x.episode.is_audio_description, x.episode.timestamp)).job_id
-              for n, v in by_num.items()}
+            key = ((i.number.season or 0) if several else 0, i.number.episode)
+            by_num.setdefault(key, {}).setdefault(i.number.part or 0, []).append(i)
+    chosen: set[str] = set()
+    for (s, e), parts in sorted(by_num.items()):
+        n = f"S{s}·E{e}" if several else str(e)
+        halves = sorted(p for p in parts if p)
+        # Lückenlose Teile ab 1 (mindestens zwei) ersetzen die Folge am Stück, sonst umgekehrt.
+        complete = len(halves) >= 2 and halves == list(range(1, len(halves) + 1))
+        use = halves if complete or 0 not in parts else [0]
+        if halves and not complete and 0 not in parts:
+            have = ", ".join(map(str, halves))
+            warnings.append(f"Folge {n} ist geteilt, vorhanden ist nur Teil {have}.")
+        for p in use:
+            v = parts[p]
+            chosen.add(max(v, key=lambda x: (x.episode.is_audio_description, x.episode.timestamp)).job_id)
+            if len(v) > 1:
+                name = f"Folge {n}" + (f", Teil {p}," if p else "")
+                warnings.append(f"{name} ist {len(v)}-mal vorhanden – verwendet wird "
+                                f"{'die Hörfassung' if any(x.episode.is_audio_description for x in v) else 'die neueste Fassung'}.")
+        if len(parts) > len(use):
+            warnings.append(f"Folge {n} gibt es am Stück und in Teilen – verwendet "
+                            f"{'werden die Teile' if use != [0] else 'wird die Folge am Stück'}.")
     for i in group:
-        if i.number and chosen[i.number.episode] != i.job_id:
-            dups.append(i)
-        else:
-            kept.append(i)
-    for n, v in sorted(by_num.items()):
-        if len(v) > 1:
-            warnings.append(f"Folge {n} ist {len(v)}-mal vorhanden – verwendet wird "
-                            f"{'die Hörfassung' if any(x.episode.is_audio_description for x in v) else 'die neueste Fassung'}.")
+        (kept if not i.number or i.job_id in chosen else dups).append(i)
     # Lücken: nur *zwischen* vorhandenen Folgen – bei bekannter Gesamtzahl („2/6“)
     # zusätzlich von 1 bis zum Ende. (Ohne Gesamtzahl wäre „Folge 1–9 fehlt“ bei
     # bewusst ausgewählten Einzelfolgen, z. B. ZDF-Jahresstaffeln, nur Rauschen.)
-    nums = sorted(by_num)
+    nums = sorted(e for _, e in by_num)
     totals = [i.number.total for i in kept if i.number and i.number.total]
-    if not nums:
+    if not nums or several:  # Lücken nur innerhalb einer Staffel sinnvoll
         missing = []
     elif totals:
-        missing = [n for n in range(1, max(totals) + 1) if n not in by_num]
+        missing = [n for n in range(1, max(totals) + 1) if n not in nums]
     else:
-        missing = [n for n in range(nums[0], nums[-1] + 1) if n not in by_num]
+        missing = [n for n in range(nums[0], nums[-1] + 1) if n not in nums]
     if missing:
         warnings.append("Es fehlen Folge(n) " + ", ".join(map(str, missing))
                         + (f" von {max(totals)}." if totals else " (zwischen den vorhandenen)."))

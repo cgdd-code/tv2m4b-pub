@@ -44,7 +44,7 @@
    "description": "Free Mac app: turns programmes from ARD, ZDF and ARTE and your own videos into M4B audiobooks with chapters and a cover. Open source, no account.",
    "applicationCategory": "MultimediaApplication",
    "operatingSystem": "macOS 15+",
-   "softwareVersion": "0.4.1",
+   "softwareVersion": "0.5.0",
    "downloadUrl": "https://github.com/cgdd-code/tv2m4b-pub/releases/latest",
    "license": "https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE",
    "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/og-en.jpg",
@@ -249,7 +249,7 @@
           <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>
           <h3>Search</h3>
           <p>
-            Type a programme or series. Audio-described versions come first, marked with a star. Or drag your own videos into the queue.
+            Type a programme or series, or load a whole season. Audio-described versions come first, marked with a star. Or drag your own videos into the queue.
           </p>
         </li>
         <li>
@@ -410,7 +410,7 @@
           Where the programmes come from
         </h2>
         <p class="intro">
-          tv2m4b searches through <a href="https://mediathekviewweb.de">MediathekViewWeb</a>. This volunteer project gathers the public-service media libraries in one place – without it, tv2m4b would not exist. Thank you! These channels are included:
+          tv2m4b searches the media libraries of ARD, ZDF, 3sat and ARTE directly and can load whole seasons. ORF, SRF, DW and ARTE in other languages are available through <a href="https://mediathekviewweb.de">MediathekViewWeb</a>, which you can choose in the settings. Without the volunteers behind MediathekView, tv2m4b would not exist. Thank you! These channels are included:
         </p>
         <div class="channel-groups">
           <div>
@@ -590,10 +590,10 @@ scripts/fetch_ffmpeg.sh
       <div>
         <p class="footer-brand">
           <img src="../assets/icon.png" width="1024" height="1024" alt="">
-          <span>tv2m4b 0.4.1</span>
+          <span>tv2m4b 0.5.0</span>
         </p>
         <p>
-          Free software under the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT License</a>. The finished app also contains GPL parts (mutagen, FFmpeg); their source is included in the DMG.
+          Free software under the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT License</a>. The finished app also contains GPL parts (broadcaster search, mutagen, FFmpeg); their source is included in the DMG.
         </p>
         <p>
           The code was written in dialogue with an AI; the project owner set the requirements and checked the results. More than a thousand automated tests back it up.
@@ -614,6 +614,11 @@ scripts/fetch_ffmpeg.sh
     <div class="wrap more-projects">
       <h2>More projects</h2>
       <ul class="projects">
+        <li data-repo="oerr-dl">
+          <a href="https://cgdd-code.github.io/oerr-dl/">oerr-dl</a>
+          <a class="repo" href="https://github.com/cgdd-code/oerr-dl" aria-label="oerr-dl – GitHub">GitHub</a>
+          <span>Search German media libraries, download and shrink series. Mac and Windows.</span>
+        </li>
         <li data-repo="screentool">
           <a href="https://cgdd-code.github.io/screentool/">screentool</a>
           <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>

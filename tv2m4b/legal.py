@@ -5,7 +5,8 @@ Benutzerhandbuch geben dieselben Texte wieder (``tests/test_legal.py`` prüft, d
 übereinstimmen). GUI-unabhängig, damit testbar.
 
 Lizenzentscheidung: Der eigene Quellcode steht unter der **MIT-Lizenz** – der freiesten
-Lizenz, die mit allen Bestandteilen verträglich ist. Weil die fertige App aber
+Lizenz, die mit allen Bestandteilen verträglich ist. Ausnahme seit 0.5.0: ``tv2m4b/providers/``
+ist aus oerr-dl bzw. MediathekView abgeleitet und steht unter der **GPL-3.0**. Weil die fertige App aber
 **mutagen** (GPL-2.0-or-later) einbindet und **ffmpeg** (GPL) mitliefert, gelten für die
 Weitergabe der App (DMG) als Ganzes die Bedingungen der GPL: Wer sie weitergibt, muss den
 Quellcode mitgeben bzw. anbieten. ``scripts/build_app.sh`` legt ihn deshalb als ZIP in die
@@ -40,7 +41,7 @@ DISCLAIMER = (
     "Datenverluste oder sonstige Folgen der Nutzung; ausgenommen sind Vorsatz, grobe "
     "Fahrlässigkeit und Schäden aus der Verletzung von Leben, Körper oder Gesundheit.",
     "tv2m4b ist ein privates Hobbyprojekt und steht in keiner Verbindung zu den Rundfunkanstalten "
-    "(z. B. ARD, ZDF, ORF, SRF, ARTE, 3sat), zu MediathekViewWeb, Audiobookshelf oder Apple.",
+    "(z. B. ARD, ZDF, ORF, SRF, ARTE, 3sat), zu MediathekView, MediathekViewWeb, Audiobookshelf oder Apple.",
     "Die Inhalte der Mediatheken und meist auch eigene Filmdateien sind urheberrechtlich geschützt. "
     "Die erzeugten Hörbücher sind nur für den privaten Gebrauch bestimmt und dürfen nicht weitergegeben oder veröffentlicht werden. "
     "Für die Einhaltung der geltenden Gesetze ist jede Nutzerin und jeder Nutzer selbst verantwortlich.",
@@ -50,8 +51,9 @@ DISCLAIMER = (
 #: Datenschutzhinweis (seit 0.3.3): welche Daten gehen an wen
 PRIVACY = (
     "tv2m4b sammelt keine Nutzungsdaten und sendet nichts an den Entwickler – es gibt keine Telemetrie. "
-    "Verbindungen entstehen nur für die eigentliche Arbeit: Suchanfragen gehen an MediathekViewWeb "
-    "(mediathekviewweb.de), Downloads an die Server der Sender. Eigene Videos, die du importierst, "
+    "Verbindungen entstehen nur für die eigentliche Arbeit: Suchanfragen gehen an die Mediatheken von "
+    "ARD, ZDF, 3sat und ARTE – oder, wenn du das in den Einstellungen wählst, an MediathekViewWeb "
+    "(mediathekviewweb.de) –, Downloads an die Server der Sender. Eigene Videos, die du importierst, "
     "bleiben auf deinem Mac und werden nur gelesen. Ist in den Einstellungen eine andere "
     "Namensauflösung gewählt, fragt tv2m4b bei Cloudflare (1.1.1.1) bzw. Quad9 (9.9.9.9) nach den "
     "Adressen der Server. Nur wenn du es einrichtest, verbindet sich tv2m4b mit deinem eigenen "
@@ -75,6 +77,7 @@ COMPONENTS: tuple[Component, ...] = (
     Component("mutagen", "GPL-2.0-or-later", "Metadaten lesen und schreiben"),
     Component("FFmpeg / ffprobe", "GPL", "eigenständige Programme (Build von ffmpeg.martin-riedl.de); "
                                          "Quellcode: ffmpeg.org"),
+    Component("Sendersuche (oerr-dl, MediathekView)", "GPL-3.0", "tv2m4b/providers, Lizenztext liegt dort"),
     Component("Pillow", "MIT-CMU", "Bildbearbeitung"),
     Component("httpx, httpcore, idna", "BSD-3-Clause", "Netzwerk"),
     Component("h2, hpack, hyperframe, anyio", "MIT", "HTTP/2, DNS-over-HTTPS"),
@@ -87,8 +90,9 @@ COMPONENTS: tuple[Component, ...] = (
 
 #: Kurzfassung der Lizenzlage für Über-Dialog, README und Handbuch
 LICENSE_SUMMARY = (
-    "Der Quellcode von tv2m4b steht unter der MIT-Lizenz (Datei LICENSE). Die fertige App enthält "
-    "zusätzlich Bestandteile unter der GPL (mutagen, FFmpeg). Wer die App weitergibt, muss deshalb "
+    "Der Quellcode von tv2m4b steht unter der MIT-Lizenz (Datei LICENSE), ausgenommen die direkte "
+    "Sendersuche im Ordner tv2m4b/providers: Sie beruht auf oerr-dl und MediathekView und steht unter der "
+    "GPL-3.0. Die fertige App enthält zusätzlich Bestandteile unter der GPL (mutagen, FFmpeg). Wer die App weitergibt, muss deshalb "
     "den Quellcode mitgeben – er liegt in der DMG im Ordner „Quellcode“."
 )
 

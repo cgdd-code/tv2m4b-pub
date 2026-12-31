@@ -13,7 +13,7 @@ from ..app_paths import find_tool, manual_path
 from ..config import Settings
 from ..logging_setup import current_log_file, setup_logging
 from ..pipeline import Event, Pipeline, QueueStore
-from ..tagging import read_mvw_ids
+from ..tagging import read_known_keys
 from .archive_tab import ArchiveTab
 from .import_dialog import ImportDialog
 from .queue_tab import QueueTab
@@ -166,12 +166,12 @@ class MainWindow(QMainWindow):
                                 "ffmpeg/ffprobe enthalten; in der Entwicklungsumgebung bitte scripts/fetch_ffmpeg.sh ausführen.")
 
     def _known_ids(self) -> set[str]:
-        return self.store.queued_episode_ids() | self._archived_ids
+        return self.store.queued_episode_ids() | self.store.queued_web_keys() | self._archived_ids
 
     def _scan_archive_ids(self):
         ids: set[str] = set()
         for f in self.archive_tab.files():
-            ids.update(read_mvw_ids(f))
+            ids.update(read_known_keys(f))
         self._archived_ids = ids
         self.search_tab.refresh_known()
 

@@ -1,6 +1,6 @@
 # tv2m4b – Technische Dokumentation
 
-Stand: Version 0.4.1 (Änderungen siehe `CHANGELOG.md`). Dieses Dokument beschreibt den aktuellen Aufbau, die verwendeten Komponenten und Formate. **Es wird bei jeder Änderung am Programm mit aktualisiert**, ebenso wie `BENUTZERHANDBUCH.md`.
+Stand: Version 0.5.0 (Änderungen siehe `CHANGELOG.md`). Dieses Dokument beschreibt den aktuellen Aufbau, die verwendeten Komponenten und Formate. **Es wird bei jeder Änderung am Programm mit aktualisiert**, ebenso wie `BENUTZERHANDBUCH.md`.
 
 ---
 
@@ -11,8 +11,8 @@ Stand: Version 0.4.1 (Änderungen siehe `CHANGELOG.md`). Dieses Dokument beschre
 │ Suche │ Warteliste │ Archiv │ Einstellungen│
 └───┬───────────┬──────────┬─────────┬──────┘
     │           │          │         │
- mvw_api    pipeline    tagging    config
- (HTTP)    (2 Threads)  mp4chapters (INI, Keyring)
+ providers  pipeline    tagging    config
+ mvw_api   (2 Threads)  mp4chapters (INI, Keyring)
     │           │        webdav
     │   ┌───────┴─────────┐
     │   │ Download-Thread │ downloader, webimages, ffmpeg_tools (HLS)
@@ -20,7 +20,7 @@ Stand: Version 0.4.1 (Änderungen siehe `CHANGELOG.md`). Dieses Dokument beschre
     │   │                 │ encoder (afconvert), mp4chapters, tagging, naming
     │   └─────────────────┘
     ▼
- MediathekViewWeb-API  ·  Mediathek-CDNs  ·  WebDAV-Server
+ Sender-APIs (ARD, ZDF, 3sat, ARTE) oder MediathekViewWeb  ·  Mediathek-CDNs  ·  WebDAV-Server
 ```
 
 | Schicht | Technik | Begründung |
@@ -50,7 +50,8 @@ tv2m4b/
 │   ├── logging_setup.py       rotierende Logdatei im Log-Ordner
 │   ├── models.py              Episode, EpisodeJob, QueueGroup, Zustände, JSON-(De)Serialisierung
 │   ├── mvw_api.py             MediathekViewWeb-Client, Sendergruppen, Dubletten
-│   ├── downloader.py          Video (kleinste Variante, Fortsetzen, HLS), Untertitel
+│   ├── providers/             Direkte Suche bei ARD, ZDF, 3sat, ARTE (GPL-3.0, eigene LICENSE; siehe 4.1a)
+│   ├── downloader.py          Video (kleinste Variante, Fortsetzen, HLS mit getrennter Tonspur), Untertitel
 │   ├── local_import.py        Eigene Videodateien: finden, Serie/Folge aus Namen, Spuren, Untertitel, Bilder
 │   ├── webimages.py           Bilder der Mediathek-Seite finden und die größten laden
 │   ├── subtitles.py           TTML/EBU-TT/WebVTT/SRT parsen, Zeitversatz, Sätze, Transkript
@@ -87,7 +88,7 @@ tv2m4b/
 ├── docs/screenshots/          README-Bilder (erzeugt von scripts/make_screenshots.py)
 ├── LICENSE                    MIT (eigener Code) + Hinweis auf GPL-Bestandteile der App
 ├── scripts/                   fetch_ffmpeg.sh, build_app.sh, sign_and_notarize.sh, make_screenshots.py,
-│                              make_icon.py, verify_chapters.swift,
+│                              make_icon.py, verify_chapters.swift, check_providers.py (Sender live prüfen),
 │                              build_docs.py (Doku → PDF), stage_docs.sh (Doku ins DMG),
 │                              make_dmg.sh + make_dmg_background.py (DMG mit Fenster)
 ├── tests/                     pytest-Tests (inkl. Prüfung mit AVFoundation)
@@ -133,7 +134,7 @@ Arbeitsordner:
 ```
 arbeit/
 ├── queue.json                 Warteliste (nach jeder Statusänderung atomar geschrieben)
-├── jobs/<job_id>/             je Sendung; job_id = sha1(MVW-ID)[:12]
+├── jobs/<job_id>/             je Sendung; job_id = sha1(ID der Sendung)[:12]
 │   ├── video.mp4(.part)       nur bis zur Aufbereitung
 │   ├── subtitle.txt           Original-Untertiteldatei
 │   ├── web_1.img … web_3.img  die größten Bilder der Mediathek-Seite (absteigend)
@@ -147,7 +148,9 @@ Sendungsordner sind unabhängig von der Gruppierung. Zusammenführen und Aufteil
 
 ## 4. Datenfluss im Detail
 
-### 4.1 Suche (`mvw_api.py`)
+### 4.1 Suche über MediathekViewWeb (`mvw_api.py`)
+
+Bis 0.4.1 die einzige Suche, seitdem wählbar (`search_source = mvw`). `SearchParams` und `SearchResult` nutzt auch die direkte Suche.
 
 * `POST https://mediathekviewweb.de/api/query`, Body als JSON mit `Content-Type: text/plain`.
 * `queries`: Suchtext auf `title`+`topic` (optional `description`). Für jeden Sender ein eigenes Query-Objekt mit Feld `channel`. **Gleiche Felder werden vom Server ODER-verknüpft, verschiedene UND-verknüpft** (empirisch geprüft). Sind alle Sender gewählt, entfällt der Senderfilter.
@@ -158,9 +161,29 @@ Sendungsordner sind unabhängig von der Gruppierung. Zusammenführen und Aufteil
 * Hörfassungen erkennt `Episode.is_audio_description` per regulärem Ausdruck (`Hörfassung`, `Hoerfassung`, `Audiodeskription`, `(AD)`, `mit AD`).
 * Dubletten: Schlüssel = Thema + Titel ohne Fassungszusätze + Dauer (auf 3 min gerundet). Bevorzugt wird Hörfassung > mit Untertiteln > länger > neuer.
 
+### 4.1a Direkte Suche (`providers/`, seit 0.5.0)
+
+Vorgabe (`search_source = direkt`). Python-Fassung der Anbieter aus [oerr-dl](https://github.com/cgdd-code/oerr-dl), die auf MediathekView 15.0.0 zurückgehen. **Der Ordner steht deshalb unter der GPL-3.0.** Die Schnittstellen sind nicht offiziell; `scripts/check_providers.py` prüft sie live.
+
+| Modul | Aufgabe |
+|---|---|
+| `client.py` | `DirectClient`: `search(SearchParams)` wie `MediathekClient`, dazu `load_season(link, staffel)` und `open_url(adresse)`. Fragt die Sender gleichzeitig; Fehler eines Senders landen in `SearchResult.notes`, nur wenn alle scheitern, gibt es eine Ausnahme. Filtert Sender und Laufzeit selbst, sortiert nach Titelübereinstimmung und Datum. `web_key` siehe unten. |
+| `base.py` | `Item`, `Variant`, `SeriesLink`, Fehlerklassen, Helfer (`dig` liest JSON, ohne an fehlenden Feldern zu scheitern; `map_concurrent` mit höchstens 6 Anfragen gleichzeitig) |
+| `http.py` | Gemeinsamer Client: Antworten 1 h merken (höchstens 100 MB), `api.zdf.de` auf 100 Anfragen sofort und danach 5/s begrenzen (sonst minutenlange Sperre), bei HTTP 429 höchstens 20 s Geduld |
+| `ard.py` | Suche und Staffeln über `api.ardmediathek.de`; Sendernamen → Namen der Senderauswahl |
+| `zdf.py` | GraphQL (`api.zdf.de`), Videoadressen über PTMD. Das Token steht im Quelltext der ZDF-Suchseite und wird bei 401/403 einmal erneuert. Ohne `content-type: application/json` antwortet der Server mit 400. Der Staffel-Index zählt absteigend und mit Lücken. |
+| `dreisat.py` | ältere Dokument-Schnittstelle des ZDF; keine Staffeln, höchstens 96 neueste Folgen |
+| `arte.py` | Suche, Sammlungen (`RC-…`), Player-Konfiguration; nur HLS |
+| `convert.py` | `Item` → `Episode`: die drei kleinsten MP4 als `url_video_low/url_video/url_video_hd`; Staffel und Folge als „(S18/E08)“ in den Titel, damit alle Stellen mit `series.parse_number` funktionieren; Hörfassung als **eigener** Eintrag „… (Audiodeskription)“ mit Kennung `zdf:<id>#ad` |
+
+* Weggelassen werden Trailer, Gebärdensprache und derzeit Gesperrtes (die Anzahl steht als Hinweis über der Liste).
+* **„✓ schon archiviert“ über beide Suchen**: MediathekViewWeb vergibt eigene IDs. `web_key(url_website)` bildet deshalb aus der Mediathek-Adresse eine gemeinsame Kennung (`web:zdf:bangkok-112`); `tagging.read_known_keys` liest sie aus `source_urls` vorhandener Hörbücher, `QueueStore.queued_web_keys` aus der Warteliste.
+* **Suchreiter**: `SearchResult.series` füllt die Serienzeile, `load_season` hakt je Folge eine Fassung an, `series.one_book` ordnet „Als ein Hörbuch“.
+
 ### 4.2 Download (`downloader.py`, `webimages.py`)
 
 * **Videovariante**: HEAD auf `url_video_low`, `url_video` und `url_video_hd`. Die kleinste `Content-Length` gewinnt. HLS (`.m3u8`): In der Master-Playlist wird die Variante mit der geringsten `BANDWIDTH` gewählt und per `ffmpeg -c copy` gespeichert.
+* **HLS mit getrennten Spuren** (ARTE, seit 0.5.0): `hls_streams` wertet `EXT-X-MEDIA` aus und gibt Bild und deutschen Ton als zwei Eingaben an ffmpeg. Ein Anhang an der Adresse wählt die Spur: `#ad` = Hörfassung (`describes-video`; fehlt sie, bricht der Download ab), `#ut` = deutsche Untertitel. „Klare Sprache“ wird nie genommen. ffmpeg bekommt die Stammzertifikate von certifi über `SSL_CERT_FILE`, weil das statische Programm keine kennt; bis 0.4.1 scheiterte deshalb jeder HLS-Download über https.
 * **Fortsetzen**: `.part`-Datei plus `Range: bytes=n-`. Antwortet der Server mit 200 statt 206, wird neu begonnen.
 * **Untertitel**: Die Datei wird roh gespeichert und erst bei der Aufbereitung geparst.
 * **Bilder der Mediathek-Seite**: Kandidaten aus `og:image`/`twitter:image`, Bilddiensten (ARD `image-service` mit `{width}`→1920, ZDF `~WxH`/`~original` → größte Variante je Bild, ORF), `srcset` (größter Eintrag), `img src` und sonstigen Bild-URLs. Logos und Icons werden per Name ausgefiltert. Höchstens 15 Kandidaten werden geladen, Bilder unter 300×200 verworfen, die drei größten nach Pixelfläche behalten.
@@ -522,7 +545,7 @@ Kopf- und Fußzeile stehen in `site/_kopf.html` und `site/_fuss.html`. Beide Spr
 
 **robots.txt**: Suchmaschinen lesen sie nur an der Wurzel einer Domain, hier `https://cgdd-code.github.io/robots.txt`. Eine Datei in `docs/` läge unter `/tv2m4b-pub/robots.txt` und bliebe wirkungslos; deshalb gibt es keine. Ohne Datei ist alles erlaubt. Die Sitemap wird stattdessen in den Bing Webmaster Tools bzw. der Google Search Console eingetragen.
 
-Zielgruppe sind Anwender, nicht Entwickler: kurze Sätze, keine Kommandozeilen-Doku. Reihenfolge: Kopf (Beispiel-Cover `assets/screens/cover.jpg` mit nachgebauter Kapitelliste in HTML), drei Schritte, Funktionen, Bildschirmfotos, Sender (MediathekViewWeb), Installation (Quellcode eingeklappt unter „Für Entwickler“), „Gut zu wissen“, Fragen. Symbole kommen aus einem SVG-Sprite am Anfang von `<body>` (`<symbol id="i-…">`, Einsatz per `<use>`), Texte stehen je Sprache in `[[…||…]]`. Sprache und Farbschema: Die Sprache ergibt sich aus der Adresse, Hell/Dunkel merkt sich `localStorage`, sonst gilt `prefers-color-scheme`.
+Zielgruppe sind Anwender, nicht Entwickler: kurze Sätze, keine Kommandozeilen-Doku. Reihenfolge: Kopf (Beispiel-Cover `assets/screens/cover.jpg` mit nachgebauter Kapitelliste in HTML), drei Schritte, Funktionen, Bildschirmfotos, Sender (direkt bzw. MediathekViewWeb), Installation (Quellcode eingeklappt unter „Für Entwickler“), „Gut zu wissen“, Fragen. Symbole kommen aus einem SVG-Sprite am Anfang von `<body>` (`<symbol id="i-…">`, Einsatz per `<use>`), Texte stehen je Sprache in `[[…||…]]`. Sprache und Farbschema: Die Sprache ergibt sich aus der Adresse, Hell/Dunkel merkt sich `localStorage`, sonst gilt `prefers-color-scheme`.
 
 Die Galerie zeigt echte Screenshots aus `docs/assets/screens/` (`suche`, `warteliste`, `cover-editor`, je mit `-dunkel`), erzeugt mit `scripts/make_screenshots.py --dark --landing` (siehe unten). `app.js` tauscht sie über `data-src-light`/`data-src-dark` passend zu Hell/Dunkel. Alle Bilder darin sind Perlin-Rauschen, alle Titel erfunden; das sagen die Leiste im Bild und jede Bildunterschrift. Alle Bilder der Projektseite sind WebP (gut ein Fünftel der PNG-Größe). `tests/test_landing.py` prüft, ob `docs/` zum Stand von `site/` und zur Version passt, dazu Verweise und Sprungmarken, Sprachverweise, Titellängen, JSON-LD, Sitemap, Senderliste (`mvw_api.ALL_CHANNELS`), die Platzhalter-Hinweise und den Footer.
 
@@ -553,7 +576,7 @@ Erzeugt `docs/screenshots/suche.png`, `warteliste.png`, `cover-editor.png` (mit 
 * **Unerwartete Fehler** (seit 0.2.16, `app.install_exception_logging`): `sys.excepthook` und `threading.excepthook` schreiben Fehler mit Aufrufstapel ins normale Protokoll (Logger `tv2m4b.fehler`). Ein Fehler in einem Qt-Slot bricht nur die Aktion ab und landete bisher nur auf stderr – in der gebündelten App unsichtbar.
 * **Mehrfachaktionen** (`QueueStore`): `merge_jobs(job_ids, title)` löst Sendungen auch aus verschiedenen Hörbüchern heraus und erzeugt daraus ein neues Hörbuch an der Position des ersten betroffenen. `split_jobs` macht Sendungen aus Serien zu Einzel-Hörbüchern, `remove_jobs` entfernt Sendungen. Alle drei lassen fertige und gerade aktive Hörbücher unangetastet. Die alten `merge_groups`/`split_group` bleiben für Tests und Kompatibilität erhalten.
 * **Folgennummer im ersten Kapitel** wird erst in `_encode_group` vergeben, nicht beim Aufbereiten: `series.chapter_title()` → „S1·E2 – Titel“ (Nummer ohne Dubletten im Titel), sonst „n. Titel“ nach Position. So stimmt sie auch nach Umgruppieren bereits aufbereiteter Folgen. Der Kommentar-Tag nennt pro Folge `[S1·E2]`.
-* **Serienerkennung** (`series.py`): `parse_number()` arbeitet mit nach Priorität geordneten regulären Ausdrücken (Staffel+Folge, Folge/Gesamt, Folge, römisch, Ordinal-/Kardinalzahlwörter). `analyze()` gruppiert nach Thema. Eine Gruppe entsteht nur bei ≥ 2 nummerierten Folgen oder sehr ähnlichen Titeln (`difflib`, Schwelle 0,72); Unnummerierte kommen nur bei Titelähnlichkeit dazu. Staffeln werden optional getrennt. Doppelte Nummern: die Hörfassung gewinnt, der Rest wird als `duplicates` geführt. Lücken: zwischen min und max, bei bekannter Gesamtzahl 1…n. Der Vorschau-Dialog liegt in `gui/series_dialog.py`; `QueueStore.series_candidates()` liefert nur offene, inaktive Sendungen (gemischte Mehrfolgen-Hörbücher werden nicht zerlegt). `apply_series()` setzt alles als ein Rückgängig-Schritt um.
+* **Serienerkennung** (`series.py`): `parse_number()` arbeitet mit nach Priorität geordneten regulären Ausdrücken (Staffel+Folge, Folge/Gesamt, Folge, römisch, Ordinal-/Kardinalzahlwörter). `analyze()` gruppiert nach Thema. Eine Gruppe entsteht nur bei ≥ 2 nummerierten Folgen oder sehr ähnlichen Titeln (`difflib`, Schwelle 0,72); Unnummerierte kommen nur bei Titelähnlichkeit dazu. Staffeln werden optional getrennt. Doppelte Nummern: die Hörfassung gewinnt, der Rest wird als `duplicates` geführt. Seit 0.5.0 gehört der Teil eines Zweiteilers („(2) (S18/E08)“, `EpisodeNumber.part`) und bei mehreren Staffeln in einem Hörbuch die Staffel zur Nummer; gibt es Teile und Folge am Stück, gelten die vollständigen Teile. Lücken: zwischen min und max, bei bekannter Gesamtzahl 1…n. Der Vorschau-Dialog liegt in `gui/series_dialog.py`; `QueueStore.series_candidates()` liefert nur offene, inaktive Sendungen (gemischte Mehrfolgen-Hörbücher werden nicht zerlegt). `apply_series()` setzt alles als ein Rückgängig-Schritt um.
 * **Serienname** (`series.series_name`): gemeinsamer Teil der Folgentitel ohne Nummern und Zusätze. Alle gleich → dieser Titel; sonst gemeinsamer Anfang an einer Wortgrenze (≥ 8 Zeichen); sonst die Rubrik (`topic`). Genutzt für den Titelvorschlag beim Zusammenführen, den Standardtitel von `merge_jobs`, die Vorschläge der Serienerkennung und `Pipeline.series_title()`. Letzteres liefert Dateiname, `©nam` und Cover-Titel: Wiederholt der Gruppentitel nur die Rubrik (`is_generic_title`), wird der Serienname bzw. „Rubrik – Folgen a–b“ verwendet. Hintergrund: Fehlerbericht „Doku-&-Reportage_2026-11-14_tv2m4b.m4b“, weil die Rubrik als Titel vorgeschlagen und vom Dateinamen wieder abgezogen wurde.
 * **Verschieben**: `move_group_to`, `move_job_to` (auch in ein anderes Hörbuch), `move_job_to_new_group`. Drag & Drop: `gui/queue_tab.QueueTree.dropEvent` lässt Qt nichts selbst bewegen (`IgnoreAction`). Der Drop wird als (Quelle, Ziel, Position) gemeldet und von `QueueTab.handle_drop` in eine Store-Operation übersetzt. Drops aus anderen Programmen (`event.source()` ist nicht der Baum) verschieben nie etwas: Dateien/Ordner öffnen den Import-Dialog, anderes wird abgelehnt. ⌥↑/⌥↓ per `QShortcut`.
 * **Rückgängig**: `QueueStore._snapshot()` legt vor jeder Strukturänderung eine JSON-Momentaufnahme auf einen Stapel (30 Schritte, nur im Speicher). `undo()` stellt die Struktur wieder her, übernimmt aber den **aktuellen** Bearbeitungsstand noch vorhandener Sendungen. Inzwischen entfernte kommen als „wartet“ zurück. Gesperrt ist Rückgängig, solange sich ein aktives Hörbuch dadurch ändern würde.
@@ -607,6 +630,7 @@ scripts/publish_release.sh   # DMG als GitHub-Release zum Tag vX.Y.Z veröffentl
 
 | Datei | Prüft |
 |---|---|
+| `test_providers.py` (0.5.0) | Direkte Suche mit aufgezeichneten Antworten (`fixtures/sender.zip`): Suche, Staffeln, Adressen je Sender, Token-Erneuerung, Ausfall eines Senders, HTTP 429, Hörfassung als eigener Eintrag, Jugendschutz, HLS-Tonspuren und Untertitel; Suchreiter: Staffel laden, als ein Hörbuch, Quelle umschalten |
 | `test_mp4chapters.py` | Kapitel und Bilder schreiben/lesen, mutagen-Kompatibilität nach Tag-Änderung, Neuschreiben, **AVFoundation erkennt Kapitelbilder** |
 | `test_subtitles_chapters.py` | EBU-TT mit 10-h-Versatz, ORF-Sekunden, WebVTT, Zeitformate, Sätze, Raster, Ausrichtung, Namen, Regression „Satzrest vor Kapitelgrenze“ |
 | `test_misc.py` | Dateinamen und `_V1`, API-Query, Hörfassungen und Dubletten, INI-Roundtrip, Warteliste und Fortsetzen, Cover/Quadrat, Bildkandidaten |
@@ -659,11 +683,12 @@ Geprüft wurden die Dateien mit ffprobe (keine doppelten Kapitel, Cover-Stream v
 
 ## 11. Lizenzen der Komponenten
 
-**Eigener Code: MIT-Lizenz** (Datei `LICENSE`, seit 0.3.1) – die freieste Lizenz, die mit allen Bestandteilen verträglich ist. Weil die App **mutagen** (GPL-2.0-or-later) importiert und **FFmpeg** (GPL) mitliefert, gelten für die Weitergabe der fertigen App (DMG) als Ganzes die GPL-Bedingungen: Quellcode mitgeben. `scripts/build_app.sh` legt deshalb den Ordner **Quellcode** in die DMG (`git archive` von `git stash create` bzw. `HEAD`, also passend zum Build, plus `LICENSE.txt` und „LIES MICH.txt“ mit den Quellen von mutagen und FFmpeg). Die Texte für Über-Dialog, README und Handbuch stehen in `tv2m4b/legal.py` (`COMPONENTS`, `LICENSE_SUMMARY`, `DISCLAIMER`, `VIBECODE`); `tests/test_legal.py` prüft, dass README und Handbuch sie wortgleich enthalten. Keine Rechtsberatung.
+**Eigener Code: MIT-Lizenz** (Datei `LICENSE`, seit 0.3.1) – die freieste Lizenz, die mit allen Bestandteilen verträglich ist. **Ausnahme: `tv2m4b/providers/` steht unter der GPL-3.0** (abgeleitet aus oerr-dl und MediathekView, Lizenztext im Ordner und in der App). Weil die App **mutagen** (GPL-2.0-or-later) importiert und **FFmpeg** (GPL) mitliefert, gelten für die Weitergabe der fertigen App (DMG) als Ganzes die GPL-Bedingungen: Quellcode mitgeben. `scripts/build_app.sh` legt deshalb den Ordner **Quellcode** in die DMG (`git archive` von `git stash create` bzw. `HEAD`, also passend zum Build, plus `LICENSE.txt` und „LIES MICH.txt“ mit den Quellen von mutagen und FFmpeg). Die Texte für Über-Dialog, README und Handbuch stehen in `tv2m4b/legal.py` (`COMPONENTS`, `LICENSE_SUMMARY`, `DISCLAIMER`, `VIBECODE`); `tests/test_legal.py` prüft, dass README und Handbuch sie wortgleich enthalten. Keine Rechtsberatung.
 
 | Komponente | Lizenz | Hinweis |
 |---|---|---|
 | PySide6 / Qt | LGPL v3 | dynamisch gelinkt (PyInstaller-Onedir), austauschbar |
+| `tv2m4b/providers/` (nach oerr-dl, MediathekView) | GPL v3 | eigener Ordner mit `LICENSE` |
 | Pillow | MIT-CMU | |
 | mutagen | GPL v2+ | Bei Weitergabe der App: Quellcode von tv2m4b mitliefern bzw. anbieten |
 | httpx | BSD | |
@@ -675,7 +700,7 @@ Geprüft wurden die Dateien mit ffprobe (keine doppelten Kapitel, Cover-Stream v
 
 ## 12. Bekannte Grenzen und offene Punkte
 
-* **HLS-Downloads** (ORF/SRF/ARTE liefern teils nur `.m3u8`) sind implementiert, aber noch nicht in einem Ende-zu-Ende-Lauf geprüft. Die getesteten Sendungen hatten MP4-Varianten.
+* **HLS-Downloads** sind mit ARTE Ende zu Ende geprüft (31.12.2026), mit ORF und SRF noch nicht.
 * **HE-AAC und VBR**: Freies VBR ignoriert bei Apples Encoder die Zielbitrate (siehe 4.4). Vorgabe ist deshalb eingeschränktes VBR (48 → ca. 53 kbit/s).
 * Geogesperrte ORF- und SRF-Inhalte schlagen außerhalb von AT bzw. CH mit HTTP 403 fehl. Das ist kein Programmfehler.
 * `chpl` fasst höchstens 255 Kapitel (bei 10 min also etwa 42 h). Die QuickTime-Kapitelspur hat keine Grenze.

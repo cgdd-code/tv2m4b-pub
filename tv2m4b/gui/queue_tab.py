@@ -177,7 +177,7 @@ class QueueTab(QWidget):
             hh.resizeSection(col, width)
         layout.addWidget(self.tree, 1)
         self.empty = theme.EmptyState(self.tree, "queue", "Die Warteliste ist leer",
-                                      "In der Suche Sendungen anhaken und „Zur Warteliste hinzufügen“ wählen – "
+                                      "In der Suche Sendungen anhaken und „Einzeln zur Warteliste“ oder „Als ein Hörbuch“ wählen – "
                                       "oder eigene Videos aus dem Finder hierher ziehen.")
         # Tastenkürzel: ⌥↑/⌥↓ verschieben, ⌘Z macht rückgängig
         for keys, delta in (("Alt+Up", -1), ("Alt+Down", 1)):

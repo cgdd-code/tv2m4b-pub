@@ -69,7 +69,8 @@ class Settings:
     # (siehe tagging.album_value; Vorgabe „titel“, weil Player das Album zuerst zeigen)
     album_field: str = "titel"
 
-    # [search]
+    # [search] – Quelle: direkt (ARD, ZDF, 3sat, ARTE selbst fragen, siehe providers/) | mvw (MediathekViewWeb)
+    search_source: str = "direkt"
     channels: str = ""  # kommagetrennt; leer = alle
     duration_min: int = 0  # Minuten; 0 = keine Untergrenze
     duration_max: int = 0  # Minuten; 0 = keine Obergrenze
@@ -153,7 +154,7 @@ SECTIONS = {
         "cover_frame_count", "chapter_image_caption",
     ],
     "search": [
-        "channels", "duration_min", "duration_max", "search_description",
+        "search_source", "channels", "duration_min", "duration_max", "search_description",
         "hide_duplicates", "auto_add_unique", "page_size",
     ],
     "webdav": ["webdav_url", "webdav_user", "webdav_target", "webdav_use_keyring", "webdav_password_ini"],
@@ -212,6 +213,8 @@ def load_settings(base: Path | None = None) -> Settings:
         s.codec = "he_aac_v2"
     if s.dns_mode not in ("auto", "system", "cloudflare", "quad9"):
         s.dns_mode = "auto"
+    if s.search_source not in ("direkt", "mvw"):
+        s.search_source = "direkt"
     if s.album_field not in ("titel", "thema", "thema_titel"):
         s.album_field = "titel"
     if s.strategy not in STRATEGIES:
@@ -233,6 +236,7 @@ def save_settings(s: Settings) -> None:
             "# Konfiguration von tv2m4b – wird von der Anwendung geschrieben.\n"
             "# Relative Pfade beziehen sich auf den Ordner dieser Datei.\n"
             "# codec: he_aac_v2 | he_aac | aac_lc ; strategy: vbr | vbr_constrained | abr | cbr\n"
+            "# search_source: direkt (ARD, ZDF, 3sat, ARTE) | mvw (MediathekViewWeb, auch ORF, SRF, DW)\n"
             "# dns_mode: auto | system | cloudflare | quad9\n"
             "# album_field: titel | thema | thema_titel (Inhalt des Album-Felds)\n\n"
         )

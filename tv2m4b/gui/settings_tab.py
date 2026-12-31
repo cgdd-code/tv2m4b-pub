@@ -156,9 +156,22 @@ class SettingsTab(QWidget):
         self.max_retries.setRange(1, 10)
         self.max_retries.setValue(settings.max_retries)
         f.addRow("Versuche pro Schritt:", self.max_retries)
+        layout.addWidget(g)
+
+        # Suche – Quelle (seit 0.5.0 direkt bei den Sendern, siehe providers/)
+        g = QGroupBox("Suche")
+        f = form(g)
+        self.search_source = QComboBox()
+        self.search_source.addItem("Direkt bei ARD, ZDF, 3sat und ARTE", "direkt")
+        self.search_source.addItem("MediathekViewWeb (auch ORF, SRF und DW)", "mvw")
+        self.search_source.setCurrentIndex(max(0, self.search_source.findData(settings.search_source)))
+        f.addRow("Suchen über:", self.search_source)
         self.auto_add = QCheckBox("Eindeutigen Suchtreffer automatisch in die Warteliste legen")
         self.auto_add.setChecked(settings.auto_add_unique)
         f.addRow("", self.auto_add)
+        f.addRow("", theme.hint_label(
+            "Die direkte Suche kann ganze Staffeln laden und findet auch die Dritten, KiKA, funk und phoenix. "
+            "MediathekViewWeb kennt mehr Sender und ist die Alternative, wenn eine Mediathek gerade nicht antwortet."))
         layout.addWidget(g)
 
         # Metadaten – Belegung des Album-Felds (siehe tagging.album_value)
@@ -372,6 +385,7 @@ class SettingsTab(QWidget):
             auto_add_unique=self.auto_add.isChecked(), codec=self.codec.currentData(),
             bitrate_kbps=self.bitrate.value(), strategy=self.strategy.currentData(), mono=self.mono.isChecked(),
             loudnorm=self.loudnorm.isChecked(), loudnorm_dynamic=self.loudnorm_dynamic.isChecked(),
+            search_source=self.search_source.currentData(),
             dns_mode=self.dns_mode.currentData(), album_field=self.album_field.currentData(),
         )
 

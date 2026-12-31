@@ -21,6 +21,8 @@ MANUAL = ROOT / "build" / "docs" / "Benutzerhandbuch.pdf"
 if not MANUAL.exists():
     raise SystemExit(f"{MANUAL} fehlt – bitte zuerst: .venv/bin/python scripts/build_docs.py build/docs")
 datas.append((str(MANUAL), "resources/docs"))
+# providers/ steht unter der GPL-3.0 – der Lizenztext gehört in die App
+datas.append((str(ROOT / "tv2m4b" / "providers" / "LICENSE"), "tv2m4b/providers"))
 
 a = Analysis(
     [str(ROOT / "run_tv2m4b.py")],

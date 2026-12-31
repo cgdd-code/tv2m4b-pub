@@ -6,7 +6,7 @@ einzeln testbar.
 """
 
 #: Programmversion – wird in Metadaten (©too) und im Fenstertitel verwendet.
-__version__ = "0.4.1"
+__version__ = "0.5.0"
 
 #: Kurzname, z. B. für Dateinamen und den Schlüsselbund-Dienstnamen.
 APP_NAME = "tv2m4b"

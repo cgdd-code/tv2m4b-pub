@@ -74,12 +74,43 @@ def test_analyze_groups_sorts_and_ignores_tatort():
     assert not p.missing and not p.duplicates
 
 
+def test_two_part_episodes_are_not_duplicates():
+    """Zweiteiler tragen dieselbe Folgennummer („Der Bergdoktor“, bis 0.4.1 fiel je ein Teil weg)."""
+    assert series.parse_number("Herzschmerzen (2) (S18/E08)").label == "S18·E8 (2)"
+    assert series.parse_number("Durch eisige Höhen (Teil 1) (S03/E01)").label == "S3·E1 (1)"
+    assert series.parse_number("Der Fall (2)") is None  # ohne Folge keine Deutung als Teil
+    e = ep("x", "Herzschmerzen (2) (S18/E08) (Audiodeskription)", "Der Bergdoktor")
+    assert series.chapter_title(e) == "S18·E8 (2) – Herzschmerzen"
+    names = ["B (2) (S18/E02)", "B (1) (S18/E02)", "A - Bergkino (S18/E01)", "A (1) (S18/E01)",
+             "A (2) (S18/E01)", "A (2) (S18/E01) (Audiodeskription)"]  # ungeordnet wie vom ZDF
+    p, = series.analyze([(n, ep(n, n, "Berg")) for n in names])
+    assert p.job_ids == ["A (1) (S18/E01)", "A (2) (S18/E01) (Audiodeskription)", "B (1) (S18/E02)", "B (2) (S18/E02)"]
+    assert {i.job_id for i in p.duplicates} == {"A - Bergkino (S18/E01)", "A (2) (S18/E01)"}
+    assert not p.missing and any("am Stück und in Teilen" in w for w in p.warnings)
+    # nur ein Teil vorhanden: die Folge am Stück gewinnt, sonst Warnung
+    p, = series.analyze([(n, ep(n, n, "Berg")) for n in ("A (2) (S1/E01)", "A (S1/E01)", "B (1) (S1/E02)")])
+    assert p.job_ids == ["A (S1/E01)", "B (1) (S1/E02)"]
+    assert any("nur Teil 1" in w for w in p.warnings)
+
+
 def test_analyze_seasons_split_or_joined():
     cands = [("a", ep("a", "X S01E01", "X")), ("b", ep("b", "X S01E02", "X")),
              ("c", ep("c", "X S02E01", "X")), ("d", ep("d", "X S02E02", "X"))]
     assert [p.title for p in series.analyze(cands, split_seasons=True)] == ["X – Staffel 1", "X – Staffel 2"]
     joined = series.analyze(cands, split_seasons=False)
     assert len(joined) == 1 and joined[0].title == "X"
+    # bis 0.4.1 galten S01E01 und S02E01 als doppelt, die erste Staffel fiel weg
+    assert joined[0].job_ids == ["a", "b", "c", "d"] and not joined[0].duplicates
+
+
+def test_one_book_orders_selection():
+    names = ["B (S1/E02)", "A (S1/E01) (Audiodeskription)", "A (S1/E01)"]
+    title, eps, left = series.one_book([ep(n, n, "X") for n in names])
+    assert title == "X – Staffel 1" and [e.id for e in left] == ["A (S1/E01)"]
+    assert [e.id for e in eps] == ["A (S1/E01) (Audiodeskription)", "B (S1/E02)"]
+    # keine Serie: nichts geht verloren, Reihenfolge nach Sendedatum
+    title, eps, left = series.one_book([ep("b", "Der Schrei", "Tatort", ts=2), ep("a", "Die Welle", "Tatort", ts=1)])
+    assert [e.id for e in eps] == ["a", "b"] and not left and title == "Tatort"
 
 
 def test_analyze_duplicates_gaps_and_unnumbered():

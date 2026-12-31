@@ -50,7 +50,7 @@
     {
      "@type": "HowToStep",
      "name": "Search the media library",
-     "text": "Open Suche (search), type the title and press Return. Through MediathekViewWeb, tv2m4b searches the media libraries of ARD, ZDF, ARTE, 3sat and other broadcasters at once. To see a single broadcaster only, pick it under Einzelne Sender (individual channels), here ZDF. Tick all four parts and click Ausgewählte zur Warteliste hinzufügen (add selected to queue). Your ticks survive a new search, in case one part is listed under a different title. Tip: yellow rows with a star are audio-described versions. A voice explains what happens on screen, which usually makes them the better choice for listening.",
+     "text": "Open Suche (search), type the title and press Return. tv2m4b searches the media libraries of ARD, ZDF, 3sat and ARTE at once. To see a single broadcaster only, pick it under Einzelne Sender (individual channels), here ZDF. Tick all four parts and click Einzeln zur Warteliste (add to queue individually). Your ticks survive a new search, in case one part is listed under a different title. Tip: yellow rows with a star are audio-described versions. A voice explains what happens on screen, which usually makes them the better choice for listening. Tip: for series, a Serie selector appears above the list. Pick a season, click Staffel laden (load season), then Als ein Hörbuch (as one audiobook) – this saves you the next step.",
      "url": "https://cgdd-code.github.io/tv2m4b-pub/en/german-tv-documentary-to-audiobook/#suchen",
      "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-suche.webp"
     },
@@ -250,17 +250,18 @@
 
       <section class="guide-step" id="suchen">
         <h2>Search the media library</h2>
-        <p>Open <strong>Suche</strong> (search), type the title and press Return. Through MediathekViewWeb, tv2m4b searches the media libraries of ARD, ZDF, ARTE, 3sat and other broadcasters at once. To see a single broadcaster only, pick it under <strong>Einzelne Sender</strong> (individual channels), here ZDF.</p>
-        <p>Tick all four parts and click <strong>Ausgewählte zur Warteliste hinzufügen</strong> (add selected to queue). Your ticks survive a new search, in case one part is listed under a different title.</p>
+        <p>Open <strong>Suche</strong> (search), type the title and press Return. tv2m4b searches the media libraries of ARD, ZDF, 3sat and ARTE at once. To see a single broadcaster only, pick it under <strong>Einzelne Sender</strong> (individual channels), here ZDF.</p>
+        <p>Tick all four parts and click <strong>Einzeln zur Warteliste</strong> (add to queue individually). Your ticks survive a new search, in case one part is listed under a different title.</p>
         <figure class="shot">
         <button type="button" class="zoom">
-          <img src="../../assets/guide/a-suche.webp" width="1600" height="1068" loading="lazy" decoding="async"
+          <img src="../../assets/guide/a-suche.webp" width="1250" height="831" loading="lazy" decoding="async"
             data-src-light="../../assets/guide/a-suche.webp" data-src-dark="../../assets/guide/a-suche-dunkel.webp"
             alt="Search in tv2m4b: four episodes of a ZDF documentary are ticked, audio-described versions are highlighted in yellow.">
         </button>
         <figcaption>All four parts found and ticked. <em>Placeholders: images are Perlin noise, titles are invented – no media-library content.</em></figcaption>
       </figure>
         <p class="tip"><strong>Tip:</strong> yellow rows with a star are audio-described versions. A voice explains what happens on screen, which usually makes them the better choice for listening.</p>
+        <p class="tip"><strong>Tip:</strong> for series, a <strong>Serie</strong> selector appears above the list. Pick a season, click <strong>Staffel laden</strong> (load season), then <strong>Als ein Hörbuch</strong> (as one audiobook) – this saves you the next step.</p>
       </section>
 
       <section class="guide-step" id="zusammenfassen">
@@ -391,10 +392,10 @@
       <div>
         <p class="footer-brand">
           <img src="../../assets/icon.png" width="1024" height="1024" alt="">
-          <span>tv2m4b 0.4.1</span>
+          <span>tv2m4b 0.5.0</span>
         </p>
         <p>
-          Free software under the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT License</a>. The finished app also contains GPL parts (mutagen, FFmpeg); their source is included in the DMG.
+          Free software under the <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT License</a>. The finished app also contains GPL parts (broadcaster search, mutagen, FFmpeg); their source is included in the DMG.
         </p>
         <p>
           The code was written in dialogue with an AI; the project owner set the requirements and checked the results. More than a thousand automated tests back it up.
@@ -415,6 +416,11 @@
     <div class="wrap more-projects">
       <h2>More projects</h2>
       <ul class="projects">
+        <li data-repo="oerr-dl">
+          <a href="https://cgdd-code.github.io/oerr-dl/">oerr-dl</a>
+          <a class="repo" href="https://github.com/cgdd-code/oerr-dl" aria-label="oerr-dl – GitHub">GitHub</a>
+          <span>Search German media libraries, download and shrink series. Mac and Windows.</span>
+        </li>
         <li data-repo="screentool">
           <a href="https://cgdd-code.github.io/screentool/">screentool</a>
           <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>

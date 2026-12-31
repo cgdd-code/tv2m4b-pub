@@ -22,6 +22,10 @@ SOFTWARE.
 
 ---
 
+Ausnahme: Der Ordner tv2m4b/providers/ (direkte Suche bei den Sendern) ist aus
+oerr-dl und MediathekView abgeleitet und steht unter der GNU General Public
+License 3.0, siehe tv2m4b/providers/LICENSE.
+
 Hinweis zu den Bestandteilen der fertigen App (DMG): Sie enthält zusätzlich
 mutagen (GPL-2.0-or-later) und FFmpeg (GPL). Für die Weitergabe der App als
 Ganzes gelten deshalb die Bedingungen der GNU General Public License; der

@@ -50,7 +50,7 @@
     {
      "@type": "HowToStep",
      "name": "Die Dokumentation in der Mediathek suchen",
-     "text": "Öffne den Bereich Suche, gib den Titel ein und drücke die Eingabetaste. tv2m4b durchsucht über MediathekViewWeb die Mediatheken von ARD, ZDF, ARTE, 3sat und weiteren Sendern auf einmal. Willst du nur einen Sender sehen, wähle ihn unter Einzelne Sender, hier ZDF. Setze vor allen vier Teilen ein Häkchen und klicke auf Ausgewählte zur Warteliste hinzufügen. Die Häkchen bleiben auch bei einer neuen Suche erhalten, falls ein Teil unter einem anderen Titel steht. Tipp: Gelbe Zeilen mit Stern sind Hörfassungen. Darin beschreibt eine Stimme, was im Bild passiert. Zum reinen Zuhören sind sie meist die bessere Wahl.",
+     "text": "Öffne den Bereich Suche, gib den Titel ein und drücke die Eingabetaste. tv2m4b durchsucht die Mediatheken von ARD, ZDF, 3sat und ARTE auf einmal. Willst du nur einen Sender sehen, wähle ihn unter Einzelne Sender, hier ZDF. Setze vor allen vier Teilen ein Häkchen und klicke auf Einzeln zur Warteliste. Die Häkchen bleiben auch bei einer neuen Suche erhalten, falls ein Teil unter einem anderen Titel steht. Tipp: Gelbe Zeilen mit Stern sind Hörfassungen. Darin beschreibt eine Stimme, was im Bild passiert. Zum reinen Zuhören sind sie meist die bessere Wahl. Tipp: Bei Serien erscheint über der Liste die Auswahl Serie. Staffel wählen, Staffel laden und dann Als ein Hörbuch klicken – das spart den nächsten Schritt.",
      "url": "https://cgdd-code.github.io/tv2m4b-pub/mediathek-doku-als-hoerbuch/#suchen",
      "image": "https://cgdd-code.github.io/tv2m4b-pub/assets/guide/a-suche.webp"
     },
@@ -250,17 +250,18 @@
 
       <section class="guide-step" id="suchen">
         <h2>Die Dokumentation in der Mediathek suchen</h2>
-        <p>Öffne den Bereich <strong>Suche</strong>, gib den Titel ein und drücke die Eingabetaste. tv2m4b durchsucht über MediathekViewWeb die Mediatheken von ARD, ZDF, ARTE, 3sat und weiteren Sendern auf einmal. Willst du nur einen Sender sehen, wähle ihn unter <strong>Einzelne Sender</strong>, hier ZDF.</p>
-        <p>Setze vor allen vier Teilen ein Häkchen und klicke auf <strong>Ausgewählte zur Warteliste hinzufügen</strong>. Die Häkchen bleiben auch bei einer neuen Suche erhalten, falls ein Teil unter einem anderen Titel steht.</p>
+        <p>Öffne den Bereich <strong>Suche</strong>, gib den Titel ein und drücke die Eingabetaste. tv2m4b durchsucht die Mediatheken von ARD, ZDF, 3sat und ARTE auf einmal. Willst du nur einen Sender sehen, wähle ihn unter <strong>Einzelne Sender</strong>, hier ZDF.</p>
+        <p>Setze vor allen vier Teilen ein Häkchen und klicke auf <strong>Einzeln zur Warteliste</strong>. Die Häkchen bleiben auch bei einer neuen Suche erhalten, falls ein Teil unter einem anderen Titel steht.</p>
         <figure class="shot">
         <button type="button" class="zoom">
-          <img src="../assets/guide/a-suche.webp" width="1600" height="1068" loading="lazy" decoding="async"
+          <img src="../assets/guide/a-suche.webp" width="1250" height="831" loading="lazy" decoding="async"
             data-src-light="../assets/guide/a-suche.webp" data-src-dark="../assets/guide/a-suche-dunkel.webp"
             alt="Suche in tv2m4b: vier Folgen einer Dokumentation vom ZDF sind angehakt, die Hörfassungen gelb markiert.">
         </button>
         <figcaption>Vier Teile gefunden und angehakt. <em>Platzhalter: Bilder aus Perlin-Rauschen, Titel erfunden – keine Mediathek-Inhalte.</em></figcaption>
       </figure>
         <p class="tip"><strong>Tipp:</strong> Gelbe Zeilen mit Stern sind Hörfassungen. Darin beschreibt eine Stimme, was im Bild passiert. Zum reinen Zuhören sind sie meist die bessere Wahl.</p>
+        <p class="tip"><strong>Tipp:</strong> Bei Serien erscheint über der Liste die Auswahl <strong>Serie</strong>. Staffel wählen, <strong>Staffel laden</strong> und dann <strong>Als ein Hörbuch</strong> klicken – das spart den nächsten Schritt.</p>
       </section>
 
       <section class="guide-step" id="zusammenfassen">
@@ -391,10 +392,10 @@
       <div>
         <p class="footer-brand">
           <img src="../assets/icon.png" width="1024" height="1024" alt="">
-          <span>tv2m4b 0.4.1</span>
+          <span>tv2m4b 0.5.0</span>
         </p>
         <p>
-          Freie Software unter der <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT-Lizenz</a>. Die fertige App enthält zusätzlich Teile unter der GPL (mutagen, FFmpeg); deren Quellcode liegt in der DMG bei.
+          Freie Software unter der <a href="https://github.com/cgdd-code/tv2m4b-pub/blob/main/LICENSE">MIT-Lizenz</a>. Die fertige App enthält zusätzlich Teile unter der GPL (Sendersuche, mutagen, FFmpeg); deren Quellcode liegt in der DMG bei.
         </p>
         <p>
           Der Code entstand im Dialog mit einer KI; der Projektinhaber hat die Anforderungen gestellt und die Ergebnisse geprüft. Über tausend automatische Tests sichern ihn ab.
@@ -415,6 +416,11 @@
     <div class="wrap more-projects">
       <h2>Weitere Projekte</h2>
       <ul class="projects">
+        <li data-repo="oerr-dl">
+          <a href="https://cgdd-code.github.io/oerr-dl/">oerr-dl</a>
+          <a class="repo" href="https://github.com/cgdd-code/oerr-dl" aria-label="oerr-dl – GitHub">GitHub</a>
+          <span>Mediatheken durchsuchen, Serien laden und verkleinern. Mac und Windows.</span>
+        </li>
         <li data-repo="screentool">
           <a href="https://cgdd-code.github.io/screentool/">screentool</a>
           <a class="repo" href="https://github.com/cgdd-code/screentool" aria-label="screentool – GitHub">GitHub</a>
