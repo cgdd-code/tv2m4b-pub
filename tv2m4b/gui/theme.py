@@ -735,15 +735,18 @@ class EmptyState(QWidget):
 
     Wird als Kind des Viewports angelegt und blendet sich selbst ein bzw. aus, sobald das
     Modell Zeilen bekommt oder verliert. Mausklicks gehen durch (Kontextmenü bleibt nutzbar).
+    Ist die Liste zu niedrig für alles, wird der Hinweis kompakter statt abgeschnitten (``_fit``).
     """
+
+    TEXT_WIDTH = 460  # angenehme Zeilenlänge, solange genug Höhe da ist
 
     def __init__(self, view: QAbstractItemView, icon_name: str, title: str, text: str = ""):
         super().__init__(view.viewport())
         self.view = view
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         lay = QVBoxLayout(self)
-        lay.setAlignment(Qt.AlignmentFlag.AlignCenter)
         lay.setSpacing(SPACE_S)
+        lay.setSizeConstraint(QVBoxLayout.SizeConstraint.SetNoConstraint)  # nie größer als die Liste
         self._icon_name = icon_name
         self.icon_label = QLabel()
         self.icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -753,8 +756,15 @@ class EmptyState(QWidget):
         self.text.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.text.setWordWrap(True)
         self.text.setVisible(bool(text))
-        for w in (self.icon_label, self.title, self.text):
+        lay.addStretch(1)
+        for w in (self.icon_label, self.title):
             lay.addWidget(w)
+        row = QHBoxLayout()  # hält den Text bei begrenzter Breite in der Mitte
+        row.addStretch(1)
+        row.addWidget(self.text)
+        row.addStretch(1)
+        lay.addLayout(row)
+        lay.addStretch(1)
         self._update_icon()
         view.viewport().installEventFilter(self)
         self.attach(view.model())
@@ -770,7 +780,26 @@ class EmptyState(QWidget):
     def set_text(self, title: str, text: str = "") -> None:
         self.title.setText(title)
         self.text.setText(text)
-        self.text.setVisible(bool(text))
+        self._fit()
+
+    def _fit(self) -> None:
+        """Hinweis an die Höhe der Liste anpassen: erst breiterer Text, dann ohne Symbol, zuletzt nur der Titel."""
+        m = self.layout().contentsMargins()
+        width = max(1, self.width() - m.left() - m.right())
+        gap = self.layout().spacing()
+        room = self.height() - m.top() - m.bottom() - 2 * gap  # Abstand auch zu den Dehnflächen oben/unten
+        head = self.title.sizeHint().height()
+        text = bool(self.text.text())
+        for symbol, limit in ((True, min(self.TEXT_WIDTH, width)), (True, width), (False, width)):
+            need = head + (self.icon_label.sizeHint().height() + gap if symbol else 0)
+            need += self.text.heightForWidth(limit) + gap if text else 0
+            if need <= room:
+                break
+        else:
+            text = False
+        self.icon_label.setVisible(symbol)
+        self.text.setVisible(text)
+        self.text.setFixedWidth(limit)
 
     def _update_icon(self) -> None:
         pm = icon(self._icon_name, "text_secondary").pixmap(QSize(40, 40))
@@ -782,11 +811,13 @@ class EmptyState(QWidget):
         self.setVisible(empty)
         if empty:
             self.setGeometry(self.view.viewport().rect())
+            self._fit()
             self.raise_()
 
     def eventFilter(self, obj, event) -> bool:
         if event.type() == QEvent.Type.Resize:
             self.setGeometry(self.view.viewport().rect())
+            self._fit()
         return False
 
     def changeEvent(self, event) -> None:

@@ -2,7 +2,7 @@
 
 **Fernsehen zum Zuhören.** tv2m4b macht aus Sendungen der öffentlich-rechtlichen Mediatheken Hörbücher für unterwegs – besonders gut aus **Hörfassungen** (Audiodeskription), in denen eine Stimme beschreibt, was im Bild passiert.
 
-Version 0.5.1 · macOS 15 oder neuer, Mac mit Apple-Chip · Änderungen: [CHANGELOG.md](CHANGELOG.md)
+Version 0.5.2 · macOS 15 oder neuer, Mac mit Apple-Chip · Änderungen: [CHANGELOG.md](CHANGELOG.md)
 
 Projektseite: https://cgdd-code.github.io/tv2m4b-pub/ ([English](https://cgdd-code.github.io/tv2m4b-pub/en/))
 

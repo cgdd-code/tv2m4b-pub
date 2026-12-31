@@ -170,8 +170,6 @@ class SearchTab(QWidget):
         # Suchzeile
         row = QHBoxLayout()
         self.query = QLineEdit()
-        self.query.setPlaceholderText("Suchbegriff, z. B. „Tatort Hörfassung“ oder „Terra X“")
-        self.query.setToolTip("Enter startet die Suche")
         self.query.setClearButtonEnabled(True)
         self.query.addAction(theme.icon("search", "text_secondary"), QLineEdit.ActionPosition.LeadingPosition)
         self.query.returnPressed.connect(self.search)
@@ -276,9 +274,7 @@ class SearchTab(QWidget):
         self.table.selectionModel().selectionChanged.connect(self._show_details)
         self.model.checked_changed.connect(self._update_checked_label)
         split.addWidget(self.table)
-        self.empty = theme.EmptyState(self.table, "search", "Noch keine Suche",
-                                      "Suchbegriff oben eingeben und Enter drücken. Treffer anhaken und "
-                                      "zur Warteliste hinzufügen.")
+        self.empty = theme.EmptyState(self.table, "search", "Noch keine Suche")  # Text: _apply_source
         self.details = QTextBrowser()
         self.details.setPlaceholderText("Details zur markierten Sendung erscheinen hier.")
         self.details.setOpenExternalLinks(True)
@@ -345,6 +341,13 @@ class SearchTab(QWidget):
         """Bedienelemente an die Suchquelle anpassen."""
         self.channels.set_unavailable(UNSUPPORTED if self.direct else (),
                                       "Nur über MediathekViewWeb (Einstellungen → Suche)")
+        self.query.setPlaceholderText(
+            "Suchbegriff, z. B. „Terra X“, oder Adresse (URL) einer Sendung oder Serie aus der Mediathek"
+            if self.direct else "Suchbegriff, z. B. „Tatort Hörfassung“ oder „Terra X“")
+        if self._params is None and not self._all:  # noch nichts gesucht
+            self.empty.set_text("Noch keine Suche", "Suchbegriff" + (
+                " oder die Adresse einer Mediathek-Seite" if self.direct else "")
+                + " oben eingeben und Enter drücken. Treffer anhaken und zur Warteliste hinzufügen.")
         self.query.setToolTip("Enter startet die Suche" + (
             "\nAuch möglich: Adresse einer Sendung oder Serie aus der Mediathek von ARD, ZDF, 3sat oder ARTE"
             if self.direct else ""))

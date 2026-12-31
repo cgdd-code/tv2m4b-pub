@@ -1,5 +1,13 @@
 # Änderungen an tv2m4b
 
+## 0.5.2 – 31.12.2026
+
+### Geändert
+- **Suchfeld**: Der Hinweis im leeren Feld nennt jetzt auch die Adresse (URL) einer Sendung oder Serie aus der Mediathek.
+
+### Behoben
+- **„Noch keine Suche“ war abgeschnitten**, wenn wenig Platz blieb, etwa bei aufgeklappten Sendern. Der Hinweis wird jetzt kompakter: erst breiterer Text, dann ohne Symbol. Das gilt für alle leeren Listen.
+
 ## 0.5.1 – 31.12.2026
 
 ### Neu

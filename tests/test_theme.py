@@ -136,6 +136,39 @@ def test_empty_states(qapp, tmp_path, monkeypatch):
     win.close()
 
 
+def test_empty_state_is_never_cut_off(qapp, tmp_path, monkeypatch):
+    """Niedrige Liste (z. B. „Einzelne Sender“ aufgeklappt): kompakter statt abgeschnitten."""
+    win = _window(tmp_path, monkeypatch)
+    win.resize(1100, 800)
+    win.show()
+    table, empty = win.search_tab.table, win.search_tab.empty
+    seen = set()
+    for width in (1000, 500):
+        for height in range(70, 400, 10):
+            table.setFixedSize(width, height)
+            qapp.processEvents()
+            view = table.viewport().rect()
+            assert empty.geometry() == view
+            shown = [w for w in (empty.icon_label, empty.title, empty.text) if w.isVisible()]
+            for w in shown:
+                need = w.heightForWidth(w.width()) if w is empty.text else w.sizeHint().height()
+                assert w.height() >= need and view.contains(w.geometry()), (width, height, w.text())
+            assert empty.title in shown
+            seen.add(len(shown))
+    assert seen == {1, 2, 3}
+    win.close()
+
+
+def test_search_field_mentions_address(qapp, tmp_path, monkeypatch):
+    """Der Hinweis auf Mediathek-Adressen gilt nur für die direkte Suche."""
+    from dataclasses import replace
+
+    tab = _window(tmp_path, monkeypatch).search_tab
+    assert "Adresse (URL)" in tab.query.placeholderText() and "Adresse" in tab.empty.text.text()
+    tab.update_settings(replace(tab.settings, search_source="mvw"))
+    assert "Adresse" not in tab.query.placeholderText() + tab.empty.text.text()
+
+
 def test_primary_actions_and_no_emoji(qapp, tmp_path, monkeypatch):
     """Pro Bereich genau eine Hauptaktion; keine Emoji auf Knöpfen und in der Navigation."""
     import re
